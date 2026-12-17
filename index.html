@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мэргэжил сонголт</title>
+<meta name="claude:search" content="Ахлах ангийн сурагчдад мэргэжлийн чиг баримжаа олгох вэб систем. Сурагч, эцэг эхийн судалгаа бөглөж, Холландын сонирхлын хэв шинж, ур чадвар, хичээлийн амжилтад тулгуурласан 3–5 мэргэжлийн санал, хиймэл оюун ухааны тайлбартай тайлан авна. Нүүрэнд асуулга бөглөх, AI санал авах, сургууль ба босго харах, тайлангаа хадгалах гэсэн 4 алхамтай зам бий. Багш нар туршилтын өмнөх ба дараах үр дүнг самбараар харна. Career advisor, RIASEC тест, мэргэжлийн зөвлөх.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* VOICE everyday school tool from Түнхэл ЕБС, warm and trustworthy
+   IDEA the school's own emblem: an open green book, a pen, a rising yellow sun
+   PICTURE the school emblem on a deep green hero with sun rays and book lines, beside a sample report
+   COLOUR school green #17853a leads, deep green #0b3a1e hero and bands, sun yellow #f6c400 accent, pencil orange #f0a020
+   TYPE Manrope 800 + Inter
+   LAYOUT sticky nav with emblem, full-bleed green hero split, sections stacked; one column under 800px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f0,#0a150d);--surface:light-dark(#fff,#112117);--ink:light-dark(#122016,#e8f2ea);--muted:light-dark(#566357,#9db3a2);--line:light-dark(#dbe3d6,#22372a);--accent:light-dark(#17853a,#5ccf84);--accent-ink:light-dark(#fff,#062010);--accent-soft:light-dark(#e3f3e6,#15331f);--band:light-dark(#0b3a1e,#06180c);--band-ink:#eef7ef;--sun:#f6c400;--pencil:#f0a020;--good:light-dark(#137a4b,#5fd49b);--good-soft:light-dark(#def3e7,#12301f);--warn:light-dark(#8a5a00,#f0c261);--warn-soft:light-dark(#fbefd0,#3a2d0d);--fd:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"Inter","Segoe UI",system-ui,sans-serif;--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}ul{margin:0;padding-left:1.1em}li{margin:2px 0}a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,5vw)}
+@media(min-width:1180px){.wrap{padding-inline:16px}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px var(--fb);min-height:44px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#1b1a06}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sa #dashboard,.sa #thedit,.sa #kedit,.sa .ratebox,.sa a[href="#dashboard"],.sa .regmail{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+header.nav{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:10px;flex-wrap:wrap}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff;flex:none}
+.brand b{display:block;font:800 19px/1.1 var(--fd)}
+.brand small{display:block;font:500 12.5px/1.3 var(--fb);color:var(--muted)}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;font-weight:500;color:var(--muted);margin-left:auto}
+.nav nav a{text-decoration:none;padding:6px 0}.nav nav a:hover{color:var(--ink)}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img id="brandlogo" src="logo.jpg" alt="Түнхэл ЕБС-ийн бэлгэ тэмдэг" width="42" height="42"><span><b>Мэргэжил сонголт</b><small>Түнхэл ЕБС</small></span></a>
+  <nav aria-label="Үндсэн цэс">
+    <a href="#road">4 алхам</a><a href="#why">Үндэслэл</a><a href="#advisor">Зөвлөх</a><a href="#research">Судалгаа</a><a href="#thresholds">Босго оноо</a><a href="#sorilgo">ЭЕШ сорилго</a><a href="#dashboard">Самбар</a><a href="#ethics">Ёс зүй</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 18% 0%,#14562c 0%,#0b3a1e 55%,#082c16 100%);color:#fff;padding-block:48px 56px;margin-bottom:36px}
+.hero .deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.emblem{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.emblem .ring{position:relative;flex:none;width:clamp(104px,13vw,140px);aspect-ratio:1;border-radius:50%;background:#fff;padding:5px;box-shadow:0 0 0 4px rgba(246,196,0,.85),0 14px 34px rgba(0,0,0,.35)}
+.emblem .ring img{width:100%;height:100%;border-radius:50%;display:block}
+.emblem p{font:600 15px/1.4 var(--fb);color:#d9ecdc;max-width:24ch}
+.emblem p b{display:block;font:800 19px/1.2 var(--fd);color:#fff;margin-top:2px}
+.hero h1{font-size:clamp(32px,4.8vw,50px);font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .lead{margin-top:16px;font-size:18px;color:#d3e6d6;max-width:52ch}
+.hero .actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .by{margin-top:22px;font-size:14px;color:#a9c7af}
+.sample{background:#fff;color:#122016;border-radius:16px;padding:22px 22px 14px;box-shadow:0 24px 50px rgba(0,0,0,.35);border-top:6px solid var(--sun)}
+.sample .muted{color:#566357}
+.sample .tag{display:inline-block;font:600 12.5px var(--fb);background:#e3f3e6;color:#17853a;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.sample h3{font-size:16px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600}.row .num{font:700 15px var(--fd);color:#17853a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{grid-column:1/-1;height:8px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--accent);border-radius:4px}
+.row .why{font-size:14px;color:#566357;grid-column:1/-1}
+.sample .bar{background:#e3f3e6}.sample .bar b{background:linear-gradient(90deg,#17853a,#3fae5b)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.emblem{margin-bottom:20px}}
+</style>
+<main id="top">
+<section class="hero">
+  <svg class="deco" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6c400" stroke-width="10" stroke-linecap="round" opacity=".16"><path d="M1000 210 1010 120"/><path d="M1060 222 1100 140"/><path d="M940 222 900 140"/><path d="M1110 255 1170 195"/><path d="M890 255 830 195"/></g><path d="M870 300a130 70 0 0 1 260 0" fill="none" stroke="#f6c400" stroke-width="22" opacity=".14"/><g fill="none" stroke="#3fae5b" stroke-width="14" opacity=".18"><path d="M700 380v190l300 30"/><path d="M740 340v190l260 30"/><path d="M1300 380v190l-300 30"/><path d="M1260 340v190l-260 30"/></g></svg>
+  <div class="wrap">
+  <div>
+    <div class="emblem"><span class="ring"><img src="logo.jpg" alt="Баатар ван С.Наваан-Юндэнгийн нэрэмжит Түнхэл ерөнхий боловсролын сургуулийн бэлгэ тэмдэг"></span><p>Баатар ван С.Наваан-Юндэнгийн нэрэмжит<b>Түнхэл ерөнхий боловсролын сургууль</b></p></div>
+    <h1>Мэргэжлээ <em>бодит мэдээлэлд</em> тулгуурлан өөрөө сонго.</h1>
+    <p class="lead">Сурагчийн сонирхол, ур чадвар, хичээлийн амжилт, эцэг эхийн санал болон хөдөлмөрийн зах зээлийн эрэлтийг нэгтгэн шинжилж, тохирох 3–5 чиглэлийг яагаад тохирохтой нь хамт санал болгоно.</p>
+    <div class="actions"><a class="btn sun" href="#advisor">Судалгаа эхлүүлэх</a><a class="btn ghost" href="#road">4 алхам</a></div>
+    <p class="by">«Өгөгдөл, хиймэл оюун ухааныг багшлахуй, суралцахуйд үр дүнтэй ашиглах нь» илтгэлийн туршилтын систем, 2027</p>
+  </div>
+  <div class="sample" aria-label="Жишээ үр дүн">
+    <span class="tag">Жишээ тайлан</span>
+    <p class="muted" style="font-size:13.5px">Холландын код: I–R–C (Судлаач, Практик, Зохион байгуулагч)</p>
+    <div class="row"><span class="nm">Мэдээллийн технологи, программ</span><span class="num">86%</span><div class="bar"><b style="width:86%"></b></div><span class="why">Судлах сонирхол, логик сэтгэлгээ хүчтэй. Математик, мэдээлэл зүйд сайн.</span></div>
+    <div class="row"><span class="nm">Инженер, барилга, техник</span><span class="num">79%</span><div class="bar"><b style="width:79%"></b></div><span class="why">Гар ур, техникийн сонирхол давхцана.</span></div>
+    <div class="row"><span class="nm">Уул уурхай, эрчим хүчний техникч</span><span class="num">72%</span><div class="bar"><b style="width:72%"></b></div><span class="why">Практик ажил, физикийн мэдлэг тохирно.</span></div>
+  </div>
+</div></section>
+
+<style>
+.jr{padding-block:8px 36px}
+.jr .wrap>h2{font:800 clamp(24px,3.4vw,32px) var(--fd)}
+.jr .wrap>p{color:var(--muted);margin-top:8px;max-width:62ch}
+.jsteps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:j}
+.jsteps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;margin:0}
+.jsteps li:not(:last-child)::after{content:"";position:absolute;top:38px;right:-14px;width:14px;height:2px;background:var(--accent)}
+.jsteps .n{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 60%,transparent);background:var(--accent);color:var(--accent-ink);font:800 18px var(--fd);display:grid;place-items:center}
+.jsteps h3{font-size:18px;margin-top:4px}
+.jsteps p{color:var(--muted);font-size:14.5px;flex:1}
+.jsteps .t{font:600 13px var(--fb);color:var(--accent)}
+.jsteps a.btn{margin-top:6px;align-self:flex-start;min-height:40px;padding:8px 14px;font-size:14px}
+@media(max-width:900px){.jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.jsteps li::after{display:none}}
+@media(max-width:520px){.jsteps{grid-template-columns:1fr}}
+</style>
+<section class="jr" id="road"><div class="wrap">
+  <h2>Мэргэжлээ олох 4 алхам</h2>
+  <p>Асуулга бөглөхөөс эхлээд тайлангаа эцэг эхтэйгээ ярилцах хүртэл нийт 15–20 минут.</p>
+  <ol class="jsteps">
+    <li><span class="n">1</span><h3>Асуулга бөглөх</h3><p>Сонирхлын 31 асуулт, ур чадвар, хичээлийн дүнгээ оруулна. Эцэг эх нь хүүхдийнхээ чадварыг тусад нь үнэлнэ.</p><span class="t">10–15 минут</span><a class="btn primary" href="#advisor">Эхлэх</a></li>
+    <li><span class="n">2</span><h3>AI-ийн санал авах</h3><p>Тохирох 3–5 чиглэл, яагаад тохирох шалтгаан, анхаарах ЭЕШ-ийн хичээл, хөгжүүлэх чадварыг тайлбартай нь гаргана.</p><span class="t">Хувь хүний тайлан</span><a class="btn" href="#advisor">Тайлан харах</a></li>
+    <li><span class="n">3</span><h3>Сургууль, босго харах</h3><p>Чиглэл бүрт тохирох их, дээд сургууль, хөтөлбөр, элсэлтийн босго оноог шүүж харна.</p><span class="t">Хөтөлбөр, босго оноо</span><a class="btn" href="#thresholds">Босго оноо</a></li>
+    <li><span class="n">4</span><h3>Хадгалж ярилцах</h3><p>Тайлангаа A4 хэлбэрээр хэвлэж, «Миний дараагийн алхам» хэсгийг эцэг эх, анги удирдсан багштайгаа хамт бөглөнө.</p><span class="t">PDF тайлан</span><a class="btn" href="#advisor">Хэвлэх тайлан</a></li>
+  </ol>
+</div></section>
+
+<style>
+section.block{padding-block:44px}
+.head{margin-bottom:22px}
+.head h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+.head p{color:var(--muted);max-width:66ch;margin-top:10px;font-size:17px;line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 8px 22px rgba(11,58,30,.08)}
+.head h2{position:relative;padding-left:16px}
+.head h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--sun),var(--pencil))}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p,.card ul{color:var(--muted);font-size:15px}
+.problem{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px}
+.problem p{font-size:16.5px}
+@media(max-width:800px){.problem{grid-template-columns:1fr}}
+</style>
+<section class="block" id="why" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Яагаад ийм систем хэрэгтэй вэ</h2></div>
+  <div class="problem">
+    <p>Ахлах ангийн олон сурагч өөрийн авьяас, сонирхол, ур чадвараа бүрэн танин мэдээгүй, хөдөлмөрийн зах зээлийн мэдээлэл дутмаг байдгаас мэргэжлээ гэр бүл, найз нөхөд, нэр хүндийг түлхүү харгалзан сонгодог.</p>
+    <p class="muted">Ингэж өөрт тохироогүй мэргэжил сонгох нь суралцах идэвх, ажлын бүтээмж, мэргэжлийн сэтгэл ханамжид сөргөөр нөлөөлдөг. Тиймээс сонголтыг таамаглал бус өгөгдөлд тулгуурлан, шинжлэх ухаанч байдлаар хийх шаардлагатай.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Нийгмийн хэрэгцээ</h3><p>Залуучуудын мэргэжил сонголт хөдөлмөрийн зах зээлийн бодит эрэлттэй нийцэх ёстой.</p></div>
+    <div class="card"><h3>Боловсролын хэрэгцээ</h3><p>Сурагч бүрийн авьяас, сонирхол, чадварт тохирсон чиг баримжаа олгох, аль хичээлдээ анхаарахаа мэдэх.</p></div>
+    <div class="card"><h3>Технологийн боломж</h3><p>Өгөгдөл, хиймэл оюун ухаанаар мэргэжил сонголтыг илүү бодитой, хүртээмжтэй болгох.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="how" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Систем хэрхэн ажилладаг вэ</h2><p>Мэдээллийг дөрвөн шатаар цуглуулж, шинжилж, сурагч болон эцэг эхэд ойлгомжтой тайлан болгоно.</p></div>
+  <div class="grid4">
+    <div class="card"><h3>1. Сурагчийн судалгаа</h3><ul><li>Сонирхол, хүсэл мөрөөдөл</li><li>Авьяас, ур чадвар</li><li>Хичээлийн амжилт</li><li>Зан төлөв, ажлын хэв маяг</li></ul></div>
+    <div class="card"><h3>2. Эцэг эхийн судалгаа</h3><ul><li>Хүүхдийн давуу талын үнэлгээ</li><li>Ирээдүйн хүлээлт</li><li>Санхүүгийн боломж</li><li>Сонголтыг дэмжих байдал</li></ul></div>
+    <div class="card"><h3>3. Өгөгдөл ба AI шинжилгээ</h3><ul><li>Холландын хэв шинжийг тодорхойлох</li><li>Мэргэжлийн чиглэлтэй харьцуулах</li><li>Давуу, хөгжүүлэх чадвар</li><li>Зах зээлийн эрэлттэй холбох</li></ul></div>
+    <div class="card"><h3>4. Хувь хүний тайлан</h3><ul><li>Тохирох 3–5 чиглэл</li><li>Яагаад тохирох тайлбар</li><li>Анхаарах хичээл</li><li>Хаана суралцах, ямар чадвар хөгжүүлэх</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.advisor{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,3.4vw,36px) 4px;box-shadow:0 10px 30px rgba(11,58,30,.07)}
+.phead{position:sticky;top:62px;z-index:4;background:var(--surface);margin:0 calc(-1*clamp(16px,3.4vw,36px)) 18px;padding:14px clamp(16px,3.4vw,36px) 12px;border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+.phead .pt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.phead .pt b{font:800 15px var(--fd);color:var(--accent)}
+.phead .pt span{font-size:13.5px;color:var(--muted)}
+.pbar{height:8px;border-radius:4px;background:var(--accent-soft);overflow:hidden;margin-top:8px}
+.pbar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3fae5b);border-radius:4px;transition:width .3s}
+.steps{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.steps span{font:600 12.5px var(--fb);padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.steps span.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps span.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}
+@media(max-width:600px){.steps{display:none}.phead{top:58px}}
+.advisor h3{font-size:clamp(22px,3vw,26px);margin-bottom:6px}
+.advisor h4{font-size:16.5px;margin:22px 0 10px}
+.intro{background:var(--accent-soft);border-radius:12px;padding:12px 16px;color:var(--ink);font-size:15px;margin:10px 0 4px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px clamp(14px,2.4vw,20px) 18px;margin-top:14px;background:var(--surface)}
+.q.done{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font:800 14px/28px var(--fd);text-align:center;color:var(--muted)}
+.q.done .qn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qh h4{margin:3px 0 0;font-size:16.5px;line-height:1.35}
+.qh p{font-size:14px;color:var(--muted);margin-top:3px}
+.advisor h4 small{font:500 13px var(--fb);color:var(--muted);margin-left:6px}
+.sub{color:var(--muted);font-size:14.5px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.chip{text-align:left;font:500 15px var(--fb);min-height:44px;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip small{display:block;color:var(--muted);font-size:13px}
+.scale{display:flex;gap:8px;flex-wrap:wrap}.scale .chip{min-width:52px;text-align:center}
+.skill{display:grid;grid-template-columns:1fr 2fr 28px;gap:12px;align-items:center;padding:6px 0}
+.skill output{font:700 16px var(--fd);text-align:right;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,textarea{font:16px var(--fb);width:100%;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.consent{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);margin-top:14px}
+.consent input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.advisor>.nav2{position:sticky;bottom:0;z-index:3;background:var(--surface);margin:22px calc(-1*clamp(16px,3.4vw,36px)) 0;padding:12px clamp(16px,3.4vw,36px);border-top:1px solid var(--line)}
+.advisor>.nav2 .btn.primary{min-width:150px}
+.nav2 span{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+.warn{color:var(--warn)}
+.prof{display:grid;gap:8px;margin-top:8px}
+.prof .pr{display:grid;grid-template-columns:minmax(0,11em) 1fr 3em;gap:10px;align-items:center;font-size:14.5px}
+.prof .pr b{font:700 14px var(--fd);text-align:right;color:var(--accent)}
+.prof .bar{height:10px}
+.res{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px;background:var(--bg)}
+.res .top{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+.res h4{margin:0;font-size:18px}
+.res .num{font:800 20px var(--fd);color:var(--accent);white-space:nowrap}
+.res dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:14px 0 0;font-size:15px}
+.res dt{color:var(--muted);font-weight:600}.res dd{margin:0}
+.pill{font:600 12.5px var(--fb);padding:2px 10px;border-radius:999px;display:inline-block;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.box{border:1px solid var(--accent);border-radius:var(--r);padding:18px;margin-top:20px;background:var(--accent-soft)}
+.box h4{margin:0 0 8px}.box p{margin-top:8px;font-size:15px}
+.ai{white-space:pre-wrap;font-size:15.5px;line-height:1.65;margin-top:10px}
+.ratebox{background:var(--surface);border-color:var(--line);border-top:5px solid var(--sun)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 24px;margin-top:12px}
+.ritem{display:grid;gap:4px;font-size:15px}
+.stars{display:flex;align-items:center;gap:2px}
+.star{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--line);cursor:pointer;padding:0}
+.star.on{color:var(--sun)}.star:hover{color:var(--pencil)}
+.stars .sv{font:700 14px var(--fd);color:var(--muted);margin-left:8px;white-space:nowrap}
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:8px}
+.nps .chip{min-width:0;padding:10px 0;text-align:center}
+@media(max-width:520px){.nps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.rcm{border-left:3px solid var(--sun);padding:6px 10px;margin:8px 0;font-size:14.5px}
+.prog{height:6px;background:var(--accent-soft);border-radius:3px;overflow:hidden;margin:4px 0 10px}.prog b{display:block;height:100%;background:var(--accent)}
+.likhead{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);padding:10px 14px;border-radius:10px;background:var(--bg);margin:6px 0 10px}
+.likhead b{color:var(--accent)}
+.lik{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:16px}
+.lik.todo{border-left:4px solid var(--sun)}
+.lik:not(.todo){background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.lik .ix{color:var(--muted);font-weight:600;margin-right:6px}
+.lik .opts{display:flex;gap:6px}
+.lik .opts button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font:600 15px var(--fb);color:var(--ink);cursor:pointer}
+.lik .opts button:hover{border-color:var(--accent)}
+.lik .opts button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 16px}
+.grades label{display:block;font-size:14.5px;margin-bottom:4px}
+.tin{width:100%;font:16px var(--fb);padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mailt{width:100%;border-collapse:collapse;font-size:14.5px}.mailt td,.mailt th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.mailt th{color:var(--muted);font-weight:600;font-size:13.5px}
+.ok{color:var(--good);font-weight:600}
+@media(max-width:600px){.lik{grid-template-columns:1fr}.lik .opts{justify-content:space-between}}
+@media(max-width:800px){.skill{grid-template-columns:1fr 28px}.skill input{grid-column:1/-1;grid-row:2}.res dl{grid-template-columns:1fr;gap:2px}.res dt{margin-top:8px}}
+</style>
+<section class="block" id="advisor" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Мэргэжлийн зөвлөх</h2><p>Сурагч 31 асуулттай сонирхлын тест, чадвар, хичээлийн дүнгээ бөглөөд, эцэг эх хүүхдийнхээ чадварыг бие даан үнэлнэ. 15–20 минут. Систем хариултын чанарыг автоматаар шалгана. Систем мэргэжил оноож өгөхгүй, тохирох чиглэлүүдийг тайлбартай нь санал болгоно.</p></div>
+  <div class="advisor" id="app" aria-live="polite"></div>
+</div></section>
+
+<style>
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.res2 ol{margin:0;padding-left:1.3em}.res2 li{margin:6px 0}
+.hyp{border-left:4px solid var(--accent);padding:6px 0 6px 16px;font-size:16.5px}
+@media(max-width:800px){.res2{grid-template-columns:1fr}}
+</style>
+<section class="block" id="research" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Судалгааны зорилго, таамаглал</h2></div>
+  <div class="res2">
+    <div class="card">
+      <h3>Зорилго</h3>
+      <p>Өгөгдөл цуглуулах, шинжлэх болон хиймэл оюун ухааны технологиор сурагчдын авьяас, сонирхол, ур чадвар, зан төлөв, эцэг эхийн хүлээлт, хөдөлмөрийн зах зээлийн эрэлтэд үндэслэн тохирох мэргэжлийн чиглэл тодорхойлох цахим зөвлөх системийн загвар боловсруулж, туршин хэрэгжүүлэх.</p>
+      <h3 style="margin-top:20px">Таамаглал</h3>
+      <p class="hyp">Сурагчийн онцлог болон эцэг эхийн санал бодлыг өгөгдөлд тулгуурлан нэгтгэж, хиймэл оюун ухаанаар шинжилбэл мэдээлэл хайх хугацаа, зардал буурч, шийдвэр гаргалтын чанар сайжирна.</p>
+      <p class="note">Систем үүнийг шалгахын тулд сурагчийн шийдвэртээ итгэх байдлыг тест өгөхийн өмнө ба дараа, мөн зарцуулсан хугацааг автоматаар хэмждэг.</p>
+    </div>
+    <div class="card">
+      <h3>Зорилт</h3>
+      <ol class="muted" style="font-size:15px">
+        <li>Мэргэжил сонголтод нөлөөлж буй хүчин зүйлс, тулгамдсан асуудлыг тодорхойлох</li>
+        <li>Сурагч, эцэг эхээс судалгаа авч өгөгдлийн сан бүрдүүлэх</li>
+        <li>Авьяас, сонирхол, чадвар, хичээлийн амжилтад дүн шинжилгээ хийх</li>
+        <li>Хөдөлмөрийн зах зээлийн эрэлт, чиг хандлагыг судлах</li>
+        <li>AI-аар мэргэжлийн чиглэл санал болгох аргачлал боловсруулах</li>
+        <li>Цахим зөвлөх системийн загвар бүтээж турших</li>
+        <li>Үр дүнг үнэлж, цаг хугацаа, зардал хэмнэх боломжийг тодорхойлох</li>
+      </ol>
+      <h3 style="margin-top:20px">Арга</h3>
+      <p>Ажиглалт · Асуулга · Харьцуулалт · Туршилт. Сонирхлыг Ж.Холландын RIASEC загварын 30 асуулттай (хэв шинж бүрт 5) Ликертийн 5 түвшний хэмжүүрээр тодорхойлно. Чанарын хяналт: анхаарлын асуулт, нэг хэвийн хариулт, хэт хурдан бөглөлт, хэв шинжийн ялгарал. Эцэг эх хүүхдийн чадварыг ижил хэмжүүрээр бие даан үнэлж, нийцлийг тооцно.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.thrule{border-left:4px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 var(--r) var(--r) 0;margin-bottom:16px}
+.thbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.thbar select,.thbar input{width:auto;flex:1 1 220px;font:16px var(--fb);padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.tht{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
+.tht th,.tht td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tht th{font-weight:600;color:var(--muted);font-size:13.5px}
+.tht td.sc{font-weight:700;color:var(--accent);white-space:nowrap}
+.mini{font:600 13px var(--fb);padding:6px 10px;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:2px}
+details.ed{margin-top:16px}
+details.ed summary{cursor:pointer;font-weight:600;padding:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px}
+.fgrid label{font-size:14px;display:block;margin-bottom:3px}
+.fgrid input,.fgrid select{width:100%;font:16px var(--fb);padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;margin:10px 0}
+.ck{font-size:14.5px;display:flex;gap:8px;align-items:center;min-height:32px}
+.ck input{width:18px;height:18px;accent-color:var(--accent)}
+@media(max-width:700px){.tht thead{display:none}.tht tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tht td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em 1fr;gap:8px}.tht td::before{content:attr(data-l);color:var(--muted);font-size:13px}.tht td[colspan]{display:block}}
+</style>
+<section class="block" id="thresholds" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Элсэлтийн босго оноо</h2><p>Их, дээд сургуулиудын хөтөлбөр тус бүрийн босго оноо. Тайлан дахь мэргэжлийн чиглэл бүрт тохирох мөрүүд автоматаар гарна. Багш нар сургуулиудын албан ёсны элсэлтийн журмаас шалгаж шинэчилнэ.</p></div>
+  <div class="thrule"><b>Ерөнхий журам.</b> 2026–2027 оны хичээлийн жилд Боловсролын яамнаас томоохон их, дээд сургуулийн бакалаврын хөтөлбөрт 450–500, орон нутгийн салбар сургуульд 430 оноо гэж тогтоосон. Сургууль, хөтөлбөр бүр үүнээс өндөр босго тогтоож болно.<br><br><b>Хөтөлбөр тус бүрийн босго.</b> Боловсролын сайдын 2026 оны А/34 тушаалын 1-р хавсралтын дагуу Улаанбаатар дахь бүх дээд сургуульд (улсын, хувийн аль аль нь) хамаарах дэд бакалаврын 107 хөтөлбөрийн элсэлтийн шалгалт, босго оноо доор орсон. «450 / 490» гэдэг нь 1-р шалгалт 450, 2-р шалгалт 490 гэсэн үг. Бакалаврын хөтөлбөр тус бүрийн 2-р хавсралт олон нийтэд нийтлэгдээгүй тул сургуулиудын элсэлтийн журмаас нэмж оруулна.</div>
+  <div class="thbar"><select id="thdir" aria-label="Чиглэлээр шүүх"></select><input id="thq" type="search" placeholder="Сургууль, хөтөлбөрөөр хайх" aria-label="Хайх"><span class="muted" id="thcount" style="font-size:14px"></span></div>
+  <div class="scroll" style="border:1px solid var(--line);border-radius:var(--r)"><table class="tht"><thead><tr><th>Сургууль</th><th>Өмч</th><th>Хөтөлбөр</th><th>Чиглэл</th><th>Шалгалт</th><th>Босго</th><th>Он</th><th>Эх сурвалж</th><th></th></tr></thead><tbody id="thbody"></tbody></table></div>
+  <p class="note" id="thmsg" aria-live="polite"></p>
+  <details class="ed" id="thedit"><summary>Багшид: мэдээлэл нэмэх, засах</summary>
+    <p class="note">Зөвхөн хуудасны эзэн, засварлагч багш өөрчилнө.</p>
+    <form id="thform"><div class="fgrid">
+      <div><label for="fu">Сургууль</label><input id="fu" placeholder="МУИС"></div>
+      <div><label for="fo">Өмчийн хэлбэр</label><select id="fo"><option>Улсын</option><option>Хувийн</option></select></div>
+      <div><label for="fp">Хөтөлбөр</label><input id="fp" placeholder="Программ хангамж"></div>
+      <div><label for="fs">Шалгалтын хичээл</label><input id="fs" placeholder="Математик, Физик"></div>
+      <div><label for="fsc">Босго оноо</label><input id="fsc" placeholder="550 эсвэл 480–520"></div>
+      <div><label for="fy">Он</label><input id="fy" placeholder="2026–2027"></div>
+      <div style="grid-column:1/-1"><label for="fsrc">Эх сурвалж (холбоос эсвэл тайлбар)</label><input id="fsrc" placeholder="https://..."></div>
+    </div>
+    <p style="margin-top:12px;font-weight:600">Мэргэжлийн чиглэл</p><div class="cks" id="thdirs"></div>
+    <div class="nav2" style="margin-top:8px"><button type="button" class="btn" id="thclear">Цэвэрлэх</button><button class="btn primary" id="thsave">Нэмэх</button></div></form>
+    <p style="margin-top:18px;font-weight:600">Google Sheets-ээс бөөнөөр оруулах</p>
+    <p class="note" style="margin-top:2px">Багануудын дараалал: Сургууль · Өмч · Хөтөлбөр · Чиглэл (; тусгаарлана, жишээ нь «Инженер; Мэдээллийн технологи») · Шалгалтын хичээл · Босго · Он · Эх сурвалж.</p>
+    <textarea id="thpaste" style="margin-top:8px" placeholder="Хүснэгтээс мөрүүдээ хуулж энд буулгана уу"></textarea>
+    <div class="nav2" style="margin-top:8px"><span></span><button type="button" class="btn" id="thimport">Импортлох</button></div>
+  </details>
+</div></section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.exbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.exbar select{flex:1 1 260px;font:16px var(--fb);padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.sheet2{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px clamp(12px,2.4vw,22px)}
+.sheet2 h3{font-size:18px;margin:6px 0 10px}
+.mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 18px}
+.mc{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.mc .no{width:2.2em;font:700 14px var(--fd);color:var(--muted);text-align:right;flex:none}
+.mc .pt{font-size:11.5px;color:var(--muted);width:2.6em;flex:none}
+.mc button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--fb);cursor:pointer;flex:none}
+.mc button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mc.ok button.key{box-shadow:0 0 0 3px #3fae5b}
+.mc.bad button[aria-pressed=true]{background:#c2412d;border-color:#c2412d;color:#fff}
+.mc.nokey{opacity:.45}
+.p2{display:grid;gap:12px;margin-top:6px}
+.p2 .pr2{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.p2 .pr2 b{font:800 14px var(--fd)}
+.blanks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.blanks label{display:flex;align-items:center;gap:4px;font:600 14px var(--fb)}
+.blanks input{width:64px;font:16px var(--fb);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.blanks input.ok{border-color:#3fae5b;background:color-mix(in srgb,#3fae5b 14%,var(--bg))}
+.blanks input.bad{border-color:#c2412d;background:color-mix(in srgb,#c2412d 12%,var(--bg))}
+.side{position:sticky;top:76px;display:grid;gap:12px}
+.timer{font:800 clamp(30px,4vw,40px) var(--fd);font-variant-numeric:tabular-nums;color:var(--accent);text-align:center}
+.score{text-align:center}
+.score b{display:block;font:800 clamp(34px,5vw,48px) var(--fd);color:var(--accent)}
+.sbars .hb{grid-template-columns:minmax(0,7em) 1fr 4em}
+@media(max-width:860px){.ex{grid-template-columns:1fr}.side{position:static;order:-1}}
+.pdfv{display:none;background:#525659;border-radius:16px;overflow:hidden;min-height:0}
+.ex.withpdf{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 260px}
+.ex.withpdf .pdfv{display:flex;flex-direction:column;position:sticky;top:76px;height:calc(100vh - 96px)}
+.pdfv .pv{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#3b3e40;color:#fff;font-size:14px}
+.pdfv .pv button,.pdfv .pv label{font:600 14px var(--fb);min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center}
+.pdfv .pv span{margin:0 6px;opacity:.85}
+.pdfv .pages{flex:1;overflow:auto;padding:12px;display:grid;gap:12px;justify-items:center}
+.pdfv canvas{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4);max-width:none}
+.pdfv .pmsg{color:#fff;padding:24px;text-align:center}
+.exopen{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;background:var(--accent-soft);margin-bottom:14px;font-size:15px}
+.exopen .btn{min-height:40px}
+#sorilgo.exmode{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:10px 0 0}
+#sorilgo.exmode .head,#sorilgo.exmode #kedit{display:none}
+#sorilgo.exmode .ex.withpdf .pdfv{top:10px;height:calc(100vh - 20px)}
+#sorilgo.exmode .side{top:10px}
+@media(max-width:1100px){.ex.withpdf{grid-template-columns:minmax(0,1fr) 260px}.ex.withpdf .pdfv{grid-column:1/-1;position:relative;top:0;height:72vh}}
+@media(max-width:860px){.ex.withpdf{grid-template-columns:1fr}}
+</style>
+<section class="block" id="sorilgo" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2 id="exh2">ЭЕШ-ын сорилго: математик</h2><p>Өмнөх жилүүдийн элсэлтийн шалгалтын даалгаврыг сайт дотроо нээж, хажууд нь хариултын хуудсаа бөглөнө. «Шалгалтын горим» дарвал бусад хэсэг нуугдаж, даалгавар, хариултын хуудас, цаг гурав л дэлгэцэнд үлдэнэ. Систем албан ёсны түлхүүрээр оноог автоматаар бодож, алдсан даалгаврыг харуулна.</p></div>
+  <div class="exbar"><select id="exsel" aria-label="Сорил сонгох"></select><button class="btn primary" id="exmodebtn">Шалгалтын горим</button><a class="btn" id="exsrc" href="#" target="_blank" rel="noopener">Эх сурвалж</a></div>
+  <div class="exopen" id="exopen"><span id="exopentxt">Даалгаврын PDF-ийг энд нээж, хариултын хуудастайгаа зэрэгцүүлэн бодно.</span><button class="btn primary" id="exatt" hidden>Даалгаврыг энд нээх</button><label class="btn" for="exfile">PDF файл сонгох</label><input type="file" id="exfile" accept="application/pdf,.pdf" hidden></div>
+  <p class="note" id="exinfo" style="margin:-4px 0 14px"></p>
+  <div class="ex" id="exgrid">
+    <div class="pdfv" id="pdfv"><div class="pv"><button id="pzo" aria-label="Жижигрүүлэх">−</button><span id="pzl">100%</span><button id="pzi" aria-label="Томруулах">+</button><span id="pinfo"></span><label for="exfile">Өөр файл</label><button id="pclose" style="margin-left:auto">Хаах</button></div><div class="pages" id="pdfpages"></div></div>
+    <div class="sheet2" id="exsheet"></div>
+    <aside class="side">
+      <div class="card"><h3 style="margin-bottom:4px">Хугацаа</h3><div class="timer" id="extime">100:00</div><div class="nav2" style="margin-top:10px;justify-content:center"><button class="btn" id="exstart">Эхлүүлэх</button><button class="btn" id="exreset">Шинээр</button></div></div>
+      <div class="card score" id="exscore"><h3>Оноо</h3><p class="muted" style="font-size:14px">Хариултаа бөглөөд «Дуусгах» дарна уу.</p><div class="nav2" style="justify-content:center"><button class="btn primary" id="exgrade">Дуусгах</button></div></div>
+      <div class="card" id="exhist"></div>
+    </aside>
+  </div>
+  <details class="ed" id="kedit"><summary>Багшид: шинэ сорилын түлхүүр нэмэх</summary>
+    <p class="note">Түлхүүрийг албан ёсны эх сурвалжаас шалгаж оруулна. Зөвхөн хуудасны эзэн, засварлагч багш хадгална.</p>
+    <form id="kform"><div class="fgrid">
+      <div><label for="ksub">Хичээл</label><select id="ksub"><option>Математик</option><option>Физик</option><option>Монгол хэл</option><option>Англи хэл</option><option>Орос хэл</option><option>Хими</option><option>Биологи</option><option>Газарзүй</option><option>Түүх</option><option>Нийгэм судлал</option></select></div>
+      <div><label for="kt">Нэр</label><input id="kt" placeholder="ЭШ 2025 · B хувилбар"></div>
+      <div><label for="ksrc">Даалгаврын холбоос</label><input id="ksrc" placeholder="https://..."></div>
+      <div style="grid-column:1/-1"><label for="kkey">Сонгох даалгаврын түлхүүр (үсгүүд дарааллаар, түлхүүргүй бол -). Даалгаврын тоо хичээлээс хамаарна, жишээ нь физик 46, математик 36, монгол хэл 40.</label><input id="kkey" placeholder="BADBBECADBADAEBDADADEDA-------------"></div>
+      <div><label for="kmin">Хугацаа (минут)</label><input id="kmin" type="number" min="10" max="240" value="80"></div>
+      <div style="grid-column:1/-1"><label for="ksch">Оноо (тоо×оноо, таслалаар)</label><input id="ksch" value="8x1,20x2,8x3"></div>
+    </div><div class="nav2"><span></span><button class="btn primary">Хадгалах</button></div></form>
+    <p class="note" id="kmsg"></p>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><p style="font-weight:600">Сонгосон сорилд даалгаврын PDF хавсаргах</p><p class="note" style="margin-top:2px">Хавсаргасан файл бүх сурагчид «Даалгаврыг энд нээх» товчоор нээгдэнэ. Зөвхөн түгээх эрхтэй материалаа оруулна уу.</p>
+    <div class="nav2" style="margin-top:8px;justify-content:flex-start"><label class="btn" for="attfile">PDF хавсаргах</label><input type="file" id="attfile" accept="application/pdf,.pdf" hidden><button type="button" class="btn" id="attdel" hidden>Хавсралтыг устгах</button></div><p class="note" id="attmsg"></p></div>
+  </details>
+</div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.kpi b{display:block;font:800 clamp(26px,4vw,34px) var(--fd);color:var(--accent);white-space:nowrap}
+.kpi span{font-size:14px;color:var(--muted)}
+.dash2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hb{display:grid;grid-template-columns:minmax(0,13em) 1fr 3.2em;gap:10px;align-items:center;font-size:14.5px;padding:4px 0}
+.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.hb .bar{height:12px}
+.dumb{display:grid;gap:12px;margin-top:6px}
+.dumb .ln{position:relative;height:28px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.dumb .seg{position:absolute;top:12px;height:4px;background:var(--accent)}
+.dumb .dot{position:absolute;top:6px;width:16px;height:16px;border-radius:50%;margin-left:-8px}
+.dumb .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.tag{font:600 13px var(--fb);background:var(--warn-soft);color:var(--warn);padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:14px}
+@media(max-width:800px){.dash2{grid-template-columns:1fr}}
+</style>
+<section class="block" id="dashboard" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Судлаачийн самбар</h2><p>Хадгалсан хариултуудыг нэгтгэж, илтгэлийн «Туршилт судалгаа, үр дүн» бүлэгт ашиглах үзүүлэлтүүдийг гаргана. Зөвхөн хуудасны эзэн, засварлагч багш нар бодит өгөгдлийг харна.</p></div>
+  <div id="dash"></div>
+  <div id="ratedash" style="margin-top:14px"></div>
+</div></section>
+
+<style>
+.road{padding:0;margin:0}
+.road li{list-style:none;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.road li:last-child{border-bottom:0}
+.road .n{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:800 15px var(--fd);display:grid;place-items:center}
+.road small{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.road li.now .n{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:600px){.road li{grid-template-columns:40px 1fr}.road li .pill{grid-column:2;justify-self:start}}
+</style>
+<section class="block" id="roadmap" style="padding-top:8px"><div class="wrap">
+  <div class="head"><h2>Хөгжүүлэх үе шат</h2><p>Эхлээд Түнхэл ЕБС-ийн сурагчдад туршиж, үр дүнг баталгаажуулсны дараа бусад сургууль, орон нутагт нэвтрүүлнэ.</p></div>
+  <div class="card"><ol class="road">
+    <li><span class="n">1</span><span>Сурагч, эцэг эхийн асуулга боловсруулах</span><span class="pill good">Хийгдсэн</span></li>
+    <li><span class="n">2</span><span>Google Forms-оор судалгаа авах</span><span class="pill good">Хийгдсэн</span></li>
+    <li><span class="n">3</span><span>Өгөгдлийн сан бүрдүүлэх<small>Хариулт бүр нэргүйгээр хадгалагдана: сонирхлын 31 асуулт, чадвар, хичээлийн дүн, эцэг эхийн үнэлгээ, итгэлийн өмнөх ба дараах түвшин, зарцуулсан хугацаа. Самбараас CSV-ээр Google Sheets руу гаргана.</small></span><span class="pill good">Хийгдсэн</span></li>
+    <li><span class="n">4</span><span>Мэргэжлийн ангилал, шалгуур (RIASEC) боловсруулах<small>Холландын загвараар 30 асуулт (хэв шинж бүрт 5), 12 мэргэжлийн чиглэлийг 3 үсэгт кодоор ангилсан. Тохироо: сонирхол, чадвар 60%, хичээлийн дүн 30%, ажлын хэв маяг 10%. Хариултын чанарын 4 шалгуур.</small></span><span class="pill good">Хийгдсэн</span></li>
+    <li><span class="n">5</span><span>AI шинжилгээ холбох<small>Claude хиймэл оюун ухаан сурагчийн бүх өгөгдөл, эцэг эхийн саналыг нэгтгэж, хувь хүнд тохирсон дэлгэрэнгүй зөвлөмж бичнэ. Зөвлөмж хэвлэх тайланд орно.</small></span><span class="pill good">Хийгдсэн</span></li>
+    <li class="now"><span class="n">6</span><span>Вэб сайт бүтээх</span><span class="pill good">Энэ хуудас</span></li>
+    <li><span class="n">7</span><span>Сурагчдад туршиж, үр дүнг үнэлэх</span><span class="pill warn">Дараагийн шат</span></li>
+  </ol></div>
+</div></section>
+
+<style>
+.band{background:var(--band);color:var(--band-ink);padding-block:52px;border-top:6px solid var(--sun)}
+.band .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start}
+.band h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+.band p{margin-top:12px;opacity:.82;max-width:46ch}
+.tasks{display:grid;gap:10px}
+.task{border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:14px 16px}
+.task b{display:block}.task span{opacity:.78;font-size:14.5px}
+footer{padding-block:32px;color:var(--muted);font-size:14px;background:var(--surface);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:start}
+footer img{grid-row:span 3;width:84px;height:84px;border-radius:50%}
+@media(max-width:600px){footer .wrap{grid-template-columns:1fr}footer img{grid-row:auto}}
+@media(max-width:800px){.band .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ethics"><div class="wrap">
+  <div><h2>Сонголт хүүхдийнх хэвээр үлдэнэ</h2><p>Систем хүүхдэд нэг мэргэжил оноож өгөхгүй. Тохирох чиглэлүүд, тэдгээрийн шалтгааныг тайлбарлаж, шийдвэрийг сурагч эцэг эхтэйгээ хамт гаргана.</p></div>
+  <div class="tasks">
+    <div class="task"><b>Хэд хэдэн чиглэл санал болгоно</b><span>Нэг мэргэжил биш, тайлбартай 3–5 чиглэл.</span></div>
+    <div class="task"><b>Хүсэл, чадвар хоёрыг тулгана</b><span>Эцэг эхийн хүлээлт хүүхдийн хүсэлтэй зөрж байгаа эсэхийг харуулна.</span></div>
+    <div class="task"><b>Бодит нөхцөлийг тооцно</b><span>Эрэлтээс гадна суралцах зардал, байршил, боловсролын боломж.</span></div>
+    <div class="task"><b>Хувийн мэдээллийг хамгаална</b><span>Нэр, регистр асуухгүй. Зөвшөөрөлтэй, нэргүйгээр хадгална. Хувь хүний мэдээлэл хамгаалах тухай хуульд нийцүүлнэ.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="logo.jpg" alt="" width="84" height="84">
+  <p><b>Баатар ван С.Наваан-Юндэнгийн нэрэмжит Түнхэл ерөнхий боловсролын сургууль</b></p>
+  <p>Багийн ахлагч: Н.Үүрийнтуяа (Нийгмийн ухааны багш, заах аргач) · Л.Нарангэрэл (Монгол хэл, уран зохиолын багш) · Б.Доржбат (Мэдээлэл зүйн багш) · Б.Наранцацрал (Сургалтын менежер)</p>
+  <p>Мэргэжлийн эрэлт, сургууль, зардлын мэдээлэл урьдчилсан бөгөөд ХНХЯ-ны «Ажиллах хүчний эрэлтийн барометр» судалгаа, сургуулиудын албан ёсны мэдээллээр шинэчилнэ.</p>
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,20,20,.6);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.modal[hidden]{display:none}
+.mbar{background:var(--surface);display:flex;gap:10px;padding:10px max(16px,3vw);flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.mbar h3{font-size:18px;margin-right:auto}
+.mbar p{flex-basis:100%;font-size:14px;color:var(--muted);margin:0}
+.mbar p:empty{display:none}
+.mscroll{overflow:auto;padding:20px 12px}
+.mscroll .rp{margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.35)}
+</style>
+<div class="modal" id="pv" hidden role="dialog" aria-modal="true" aria-label="Хэвлэх тайлан">
+  <div class="mbar"><h3>Хэвлэх тайлан · A4</h3><button class="btn primary" id="pdfbtn">PDF татах</button><button class="btn" id="htmlbtn">Хэвлэх файл (HTML)</button><button class="btn" id="pvclose">Хаах</button><p id="pvmsg" aria-live="polite"></p></div>
+  <div class="mscroll"><div id="sheet"></div></div>
+</div>
+
+<script>
+{
+const SA=!window.claude;if(SA)document.documentElement.classList.add("sa");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CODES={R:"Практик",I:"Судлаач",A:"Бүтээлч",S:"Нийгмийн",E:"Удирдагч",C:"Зохион байгуулагч"};
+const HEX="RIASEC";
+const RAW={
+ R:["Тоног төхөөрөмж, машин засах","Мод, төмрөөр эд зүйл хийх","Гадаа, талбай дээр ажиллах","Мал, ургамал арчлах","Багаж хэрэгслээр юм угсрах, барих"],
+ I:["Шинжлэх ухааны туршилт хийх","Аливаа зүйл яагаад ингэж болдгийг судлах","Хүнд математик бодлого бодох","Компьютерийн программ бичих","Байгалийн үзэгдэл, амьд биеийг судлах"],
+ A:["Зураг зурах, дизайн хийх","Хөгжим тоглох, дуулах","Өгүүллэг, шүлэг, нийтлэл бичих","Жүжиглэх, видео бүтээх","Шинэ санаа гаргаж өвөрмөц зүйл бүтээх"],
+ S:["Найздаа хичээл тайлбарлаж өгөх","Өвчтэй, ахмад хүнд туслах, асрах","Бусдын санаа зовсон асуудлыг сонсох","Сайн дурын ажилд оролцох","Бага насны хүүхэдтэй ажиллах"],
+ E:["Багийг удирдаж ажил хуваарилах","Бараа зарах, жижиг бизнес эхлүүлэх","Олны өмнө илтгэл тавих","Бусдыг өөрийн санаанд итгүүлэх","Арга хэмжээ санаачилж зохион байгуулах"],
+ C:["Мэдээллийг хүснэгтэд цэгцлэх","Мөнгө, орлого зарлага бүртгэх","Бичиг баримтыг эмх цэгцтэй хадгалах","Тогтсон журмын дагуу нягт ажиллах","Компьютерт өгөгдөл алдаагүй оруулах"]};
+const ITEMS=[];for(let k=0;k<5;k++)for(const c of HEX)ITEMS.push({id:c+k,c,n:RAW[c][k]});
+ITEMS.splice(15,0,{id:"chk",c:"",n:"Анхаарлын асуулт: энэ мөрөнд «2»-ыг сонгоно уу"});
+const LIK=["Огт дургүй","Дургүй","Мэдэхгүй","Дуртай","Маш дуртай"];
+const SKILLS=[
+ {id:"logic",n:"Логик, тооцоо",c:"I"},{id:"hands",n:"Гар ур, техник",c:"R"},{id:"create",n:"Бүтээлч сэтгэлгээ",c:"A"},
+ {id:"language",n:"Бичих, ярих",c:"A"},{id:"people",n:"Хүмүүстэй харилцах",c:"S"},{id:"leadk",n:"Манлайлах, ятгах",c:"E"},{id:"organize",n:"Зохион байгуулалт, нягт нямбай",c:"C"}];
+const SUBJECTS=[{id:"math",n:"Математик"},{id:"physics",n:"Физик"},{id:"chembio",n:"Хими, биологи"},{id:"mongol",n:"Монгол хэл, уран зохиол"},{id:"english",n:"Англи хэл"},{id:"social",n:"Түүх, нийгэм"},{id:"it",n:"Мэдээлэл зүй"},{id:"art",n:"Дүрслэх урлаг, хөгжим"}];
+const GR=[["5","A (90–100)"],["4","B (80–89)"],["3","C (70–79)"],["2","D (60–69)"],["1","F (60-аас доош)"]];
+const COST={1:"Харьцангуй бага",2:"Дунд",3:"Өндөр"};
+const CAREERS=[
+ {id:"it",n:"Мэдээллийн технологи, программ",code:"IRC",subj:["math","it","english"],team:.5,out:0,cost:2,dem:"Өндөр",study:"МУИС, ШУТИС-ийн мэдээллийн технологи, программ хангамжийн хөтөлбөр",dev:["Алгоритм, бодлого бодох","Нэг програмчлалын хэлийг гүнзгий сурах","Англи хэлээр баримт бичиг унших"]},
+ {id:"eng",n:"Инженер, барилга, техник",code:"RIC",subj:["math","physics","it"],team:1,out:.5,cost:2,dem:"Өндөр",study:"ШУТИС-ийн инженерийн хөтөлбөрүүд",dev:["Геометр, физикийн суурь","Техникийн зураг, 3D загварчлал","Багаар ажиллах"]},
+ {id:"mine",n:"Уул уурхай, эрчим хүчний техникч",code:"RCI",subj:["physics","math","chembio"],team:1,out:1,cost:1,dem:"Өндөр",study:"Политехник коллеж, МСҮТ, ШУТИС-ийн уул уурхайн хөтөлбөр",dev:["Аюулгүй ажиллагааны дэг","Техник засвар","Биеийн тэсвэр"]},
+ {id:"health",n:"Эмч, сувилагч, эрүүл мэнд",code:"ISR",subj:["chembio","english"],team:1,out:0,cost:3,dem:"Өндөр",study:"АШУҮИС болон анагаахын коллежийн хөтөлбөрүүд",dev:["Хими, биологийн суурь","Урт хугацааны тэсвэр","Хүнтэй харилцах"]},
+ {id:"teach",n:"Багш, боловсрол",code:"SAE",subj:["mongol","social","english"],team:1,out:0,cost:1,dem:"Дунд",study:"МУБИС болон бусад багшийн хөтөлбөрүүд",dev:["Ойлгомжтой тайлбарлах","Хүүхэдтэй ажиллах арга зүй","Олны өмнө ярих"]},
+ {id:"biz",n:"Бизнес, санхүү, нягтлан",code:"ECS",subj:["math","english","social"],team:1,out:0,cost:2,dem:"Дунд",study:"СЭЗИС, МУИС-ийн эдийн засаг, бизнесийн хөтөлбөрүүд",dev:["Хүснэгт, тооцоо","Хэлэлцээр хийх","Төсөв төлөвлөх"]},
+ {id:"law",n:"Хууль зүй, төрийн алба",code:"ECS",subj:["social","mongol","english"],team:.5,out:0,cost:2,dem:"Дунд",study:"МУИС болон бусад хууль зүйн хөтөлбөрүүд",dev:["Албан бичиг уншиж ойлгох","Үндэслэж маргах","Олны өмнө ярих"]},
+ {id:"design",n:"Дизайн, архитектур",code:"AIR",subj:["art","math","it"],team:.5,out:.5,cost:2,dem:"Дунд",study:"ШУТИС, урлагийн их сургуулийн дизайн, архитектурын хөтөлбөр",dev:["График програм","Портфолио бүрдүүлэх","Орон зайн сэтгэлгээ"]},
+ {id:"media",n:"Хэл, орчуулга, сэтгүүл зүй",code:"AES",subj:["mongol","english","social"],team:.5,out:.5,cost:1,dem:"Дунд",study:"МУИС, ШУТИС-ийн хэл шинжлэл, сэтгүүл зүй, орчуулгын хөтөлбөр",dev:["Гадаад хэл гүнзгийрүүлэх","Тогтмол бичих дадал","Эх сурвалж шалгах"]},
+ {id:"social",n:"Сэтгэл зүй, нийгмийн ажил",code:"SIA",subj:["social","mongol","chembio"],team:1,out:0,cost:1,dem:"Дунд",study:"МУИС, МУБИС-ийн сэтгэл зүй, нийгмийн ажлын хөтөлбөр",dev:["Сонсох чадвар","Тайван дүгнэх","Нууцлалын ёс зүй"]},
+ {id:"agri",n:"Мал эмнэлэг, газар тариалан",code:"RIS",subj:["chembio","math"],team:.5,out:1,cost:1,dem:"Өндөр",study:"ХААИС болон аймгийн МСҮТ-ийн хөтөлбөрүүд",dev:["Биологи, хөрс судлал","Орчин үеийн техник","Төсөл бичих"]},
+ {id:"tour",n:"Аялал жуулчлал, үйлчилгээ",code:"ESR",subj:["english","social","mongol"],team:1,out:1,cost:1,dem:"Дунд",study:"МУИС, хувийн их сургууль, МСҮТ-ийн аялал жуулчлалын хөтөлбөр",dev:["Англи хэлээр харилцах","Үйлчилгээний соёл","Зохион байгуулалт"]}];
+const SIDE={solo:0,mix:.5,team:1,indoor:0,outdoor:1};
+const sk3=()=>({logic:3,hands:3,create:3,language:3,people:3,leadk:3,organize:3});
+const r0=()=>({overall:0,ease:0,accuracy:0,design:0,nps:-1,comment:""});
+const fresh=()=>({ip:0,step:1,consent:false,rate:r0(),rateSent:"",reg:{name:"",cls:"",email:"",pemail:""},grade:"",preConf:0,hours:"",sources:[],items:{},skills:sk3(),grades:{},team:"",place:"",dream:"",pSkills:sk3(),pRated:false,pWants:[],pMoney:"",pSupport:"",pLoc:"",parentDone:false,postConf:0,useful:0,t0:0,tItems:0,mins:0,ai:"",aiState:"",saved:"",msg:""});
+const hd=window.claude?.hot?.data?.st;let st=Object.assign(fresh(),hd&&hd.items&&hd.reg&&hd.rate?hd:{});
+window.claude?.hot?.snapshot?.(()=>({st}));
+const app=document.getElementById("app");
+let focusKey=null,sample=null,db=null,uid=null;
+const nameOf=(l,id)=>(l.find(x=>x.id===id)||{}).n||id;
+const has=(a,v)=>a.indexOf(v)>-1;
+function toggle(a,v,max){const i=a.indexOf(v);if(i>-1){a.splice(i,1);return true}if(a.length>=max)return false;a.push(v);return true}
+const realItems=()=>ITEMS.filter(i=>i.c);
+const answered=()=>ITEMS.filter(i=>st.items[i.id]).length;
+
+function profile(){
+  const p={};
+  for(const c of HEX){
+    const it=realItems().filter(i=>i.c===c&&st.items[i.id]).map(i=>st.items[i.id]);
+    const ia=it.length?(it.reduce((a,b)=>a+b,0)/it.length-1)/4:0;
+    const sk=SKILLS.filter(s=>s.c===c),sa=(sk.reduce((a,s)=>a+st.skills[s.id],0)/sk.length-1)/4;
+    p[c]=Math.round(100*(0.7*ia+0.3*sa));
+  }
+  return p;
+}
+const order=p=>HEX.split("").sort((a,b)=>p[b]-p[a]);
+const hcode=p=>order(p).slice(0,3).join("");
+function consistency(p){const o=order(p),d=Math.abs(HEX.indexOf(o[0])-HEX.indexOf(o[1])),k=Math.min(d,6-d);return k===1?["Өндөр","эхний хоёр хэв шинж зургаан өнцөгт дээр зэргэлдээ"]:k===2?["Дунд","эхний хоёр хэв шинж нэг завсартай"]:["Бага","эхний хоёр хэв шинж эсрэг талд байрлана"]}
+function quality(){
+  const p=profile(),f=[];const vals=realItems().map(i=>st.items[i.id]).filter(Boolean);
+  if(st.items.chk&&st.items.chk!==2)f.push("Анхаарлын асуултад буруу хариулсан");
+  if(vals.length&&new Set(vals).size===1)f.push("Бүх асуултад ижил хариулт өгсөн");
+  if(st.tItems&&st.tItems<90)f.push("Сонирхлын 31 асуултыг 1.5 минутаас бага хугацаанд бөглөсөн");
+  const v=Object.values(p),diff=Math.max(...v)-Math.min(...v);
+  if(diff<15)f.push("Хэв шинжүүдийн ялгарал бага ("+diff+" оноо): сонирхол хараахан тодорхой бус байж болно");
+  const graded=SUBJECTS.filter(s=>st.grades[s.id]).length;if(graded<5)f.push("Хичээлийн дүн "+graded+"/8 оруулсан");
+  return {ok:f.length===0,flags:f,diff};
+}
+function compute(){
+  const p=profile();
+  return CAREERS.map(c=>{
+    const w=[3,2,1];let r=0;c.code.split("").forEach((k,i)=>r+=w[i]*p[k]);r=r/600;
+    const g=c.subj.map(s=>+st.grades[s.id]||0).filter(Boolean);const u=g.length?(g.reduce((a,b)=>a+b,0)/g.length-1)/4:.5;
+    const sty=1-(Math.abs(SIDE[st.team||"mix"]-c.team)+Math.abs(SIDE[st.place||"mix"]-c.out))/2;
+    const total=Math.max(5,Math.min(98,Math.round(100*(0.6*r+0.3*u+0.1*sty))));
+    const hits=realItems().filter(i=>has(c.code.slice(0,2),i.c)&&st.items[i.id]>=4).map(i=>i.n);
+    const strong=SKILLS.filter(s=>has(c.code,s.c)&&st.skills[s.id]>=4).map(s=>s.n);
+    const sh=c.subj.filter(s=>+st.grades[s.id]>=4).map(s=>nameOf(SUBJECTS,s));
+    const weak=c.subj.filter(s=>st.grades[s.id]&&+st.grades[s.id]<=2).map(s=>nameOf(SUBJECTS,s));
+    return {c,total,hits,strong,sh,weak};
+  }).sort((a,b)=>b.total-a.total).slice(0,5);
+}
+function pAgree(){if(!st.parentDone||!st.pRated)return null;const d=SKILLS.reduce((a,s)=>a+Math.abs(st.skills[s.id]-st.pSkills[s.id]),0)/SKILLS.length;return Math.round(100*(1-d/4))}
+
+const chips=(l,sel,key)=>'<div class="chips">'+l.map(x=>`<button type="button" class="chip" data-k="${key}:${x.id}" data-t="${key}" data-id="${x.id}" aria-pressed="${has(sel,x.id)}">${esc(x.n)}</button>`).join("")+"</div>";
+const single=(l,cur,key)=>'<div class="chips">'+l.map(x=>`<button type="button" class="chip" data-k="${key}:${x[0]}" data-t="${key}" data-id="${x[0]}" aria-pressed="${cur===x[0]}">${x[1]}</button>`).join("")+"</div>";
+const scale=(cur,key,lo,hi)=>'<div class="scale">'+[1,2,3,4,5].map(n=>`<button type="button" class="chip" data-k="${key}:${n}" data-t="${key}" data-id="${n}" aria-pressed="${cur===n}">${n}</button>`).join("")+`</div><p class="note" style="margin-top:6px">1 — ${lo}, 5 — ${hi}</p>`;
+const sliders=(obj,pre)=>SKILLS.map(s=>`<div class="skill"><label for="${pre}-${s.id}">${s.n}</label><input type="range" id="${pre}-${s.id}" data-${pre}="${s.id}" min="1" max="5" step="1" value="${obj[s.id]}"><output id="${pre}o-${s.id}">${obj[s.id]}</output></div>`).join("");
+const SN=["Бүртгэл","Сонирхол","Чадвар, дүн","Эцэг эх","Тайлан","Үнэлгээ"];
+function stepper(){const sub=st.step===2?(st.ip||0)/5:0,pct=Math.round(((st.step-1)+sub)/5*100);
+  return `<div class="phead"><div class="pt"><b>Алхам ${st.step}/6 · ${SN[st.step-1]}${st.step===2?` (${(st.ip||0)+1}/5)`:""}</b><span>${Math.min(100,pct)}% дууссан</span></div><div class="pbar"><b style="width:${Math.min(100,pct)}%"></b></div><div class="steps">`+SN.map((x,i)=>{const k=i+1;return `<span class="${k===st.step?"on":k<st.step?"done":""}">${k}. ${x}</span>`}).join("")+"</div></div>"}
+let qn=0;const Q=(t,hint,body,done)=>`<div class="q${done?" done":""}"><div class="qh"><span class="qn">${done?"✓":++qn}</span><div><h4>${t}</h4>${hint?`<p>${hint}</p>`:""}</div></div>${body}</div>`;
+const msg=()=>st.msg?`<p class="note warn">${esc(st.msg)}</p>`:"";
+
+const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||"").trim());
+const canStart=()=>st.consent&&st.reg.name.trim().length>=2&&(SA||okMail(st.reg.email))&&(SA||!st.reg.pemail.trim()||okMail(st.reg.pemail));
+function vConsent(){
+  return `<h3>Эхлэхийн өмнө</h3><p class="sub">Судалгаа 3 хэсэгтэй, 15–20 минут үргэлжилнэ. Оролцох нь сайн дурын. Регистрийн дугаар асуухгүй. Судалгааны нэгтгэлд хариултыг нэргүйгээр ашиглана.</p>
+  <ul class="sub" style="margin-top:10px"><li>Зөв, буруу хариулт гэж байхгүй. Бусдын хүсэл биш, өөрийнхөө бодлоор хариулна уу.</li><li>Хичээлийн дүнгээ сурагчийн дэвтэр, e-school-оос харж оруулбал тайлан илүү оновчтой болно.</li><li>Систем хариултын чанарыг автоматаар шалгаж, анхаарах зүйл байвал тайланд бичнэ.</li></ul>
+  <h4>Бүртгэл</h4><p class="sub">${SA?"Нэр тань хэвлэх тайланд гарна.":"Тайланг доорх имэйл хаяг руу багш баталгаажуулсны дараа илгээнэ."}</p>
+  <div class="grades" style="margin-top:10px">
+    <div><label for="rn">Овог, нэр</label><input id="rn" class="tin" autocomplete="name" value="${esc(st.reg.name)}" placeholder="Б.Тэмүүлэн"></div>
+    <div><label for="rc">Анги, бүлэг</label><input id="rc" class="tin" value="${esc(st.reg.cls)}" placeholder="11а"></div>
+    <div class="regmail"><label for="re">Сурагчийн имэйл</label><input id="re" class="tin" type="email" autocomplete="email" value="${esc(st.reg.email)}" placeholder="name@gmail.com"></div>
+    <div class="regmail"><label for="rpe">Эцэг эхийн имэйл <small class="muted">(заавал биш)</small></label><input id="rpe" class="tin" type="email" value="${esc(st.reg.pemail)}" placeholder="parent@gmail.com"></div>
+  </div>
+  <label class="consent"><input type="checkbox" id="consent"${st.consent?" checked":""}><span>Судалгааны зорилгыг ойлгосон, оролцохыг зөвшөөрч байна. Нэр, имэйл хаягийг зөвхөн тайлан илгээх зорилгоор хадгалж, зөвхөн хариуцсан багш нар харна. 18 нас хүрээгүй сурагч эцэг эх, асран хамгаалагчийн зөвшөөрөлтэйгээр бөглөнө.</span></label>
+  <p class="note warn" id="regmsg">${canStart()||!st.consent?"":(SA?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}</p>
+  <div class="nav2"><span></span><button class="btn primary" data-go="2"${canStart()?"":" disabled"}>Эхлэх</button></div>`;
+}
+const CH=[[0,8],[8,16],[16,24],[24,31]];
+function vInterest(){
+  const ip=st.ip||0,a=answered();qn=0;
+  let h=`<h3>1-р хэсэг. Сонирхол</h3>`;
+  if(ip===0){
+    const ok=st.grade&&st.preConf&&st.hours!=="";
+    h+=`<p class="intro">Эхлээд 4 богино асуулт, дараа нь 31 үйл ажиллагааг 4 хуудсаар үнэлнэ.</p>`;
+    h+=Q("Хэддүгээр ангид сурдаг вэ?","",single([["9","9-р анги"],["10","10-р анги"],["11","11-р анги"],["12","12-р анги"]],st.grade,"grade"),!!st.grade);
+    h+=Q("Одоо мэргэжлээ сонгоход хэр итгэлтэй байна вэ?","",scale(st.preConf,"pre","огт шийдээгүй","бүрэн итгэлтэй"),!!st.preConf);
+    h+=Q("Мэргэжлийн мэдээлэл хайхад өнөөг хүртэл нийт хэр их цаг зарцуулсан бэ?","",single([["0","Хайгаагүй"],["1","1 цаг хүртэл"],["3","1–5 цаг"],["7","5–10 цаг"],["12","10-аас дээш"]],st.hours,"hours"),st.hours!=="");
+    h+=Q("Мэргэжлийн талаар голдуу хаанаас мэдээлэл авдаг вэ?","3 хүртэл сонгоно, заавал биш",chips([{id:"family",n:"Гэр бүл"},{id:"friends",n:"Найз нөхөд"},{id:"web",n:"Интернет, сошиал"},{id:"teacher",n:"Багш, сургууль"},{id:"uni",n:"Их сургуулийн танилцуулга"}],st.sources,"src"),st.sources.length>0);
+    h+=msg();if(!ok)h+=`<p class="note">Анги, итгэлийн түвшин, хайсан хугацаагаа сонгоно уу.</p>`;
+    h+=`<div class="nav2"><button class="btn" data-go="1">Буцах</button><button class="btn primary" data-ip="1"${ok?"":" disabled"}>Үргэлжлүүлэх</button></div>`;
+    return h;
+  }
+  const [s,e]=CH[ip-1],part=ITEMS.slice(s,e),left=part.filter(i=>!st.items[i.id]).length,last=ip===4;
+  h+=`<p class="intro">Эдгээр үйл ажиллагааг хийх хэр дуртай вэ? Хийж үзээгүй бол төсөөлж хариулна уу. Нийт ${a}/${ITEMS.length} хариулсан.</p>`;
+  h+=`<div class="likhead">${LIK.map((l,i)=>`<span><b>${i+1}</b> ${l}</span>`).join("")}</div>`;
+  h+=part.map((it,k)=>`<div class="lik${st.items[it.id]?"":" todo"}"><span><span class="ix">${s+k+1}.</span>${esc(it.n)}</span><span class="opts" role="group" aria-label="${esc(it.n)}">${[1,2,3,4,5].map(n=>`<button type="button" data-k="it:${it.id}:${n}" data-t="it" data-id="${it.id}" data-v="${n}" aria-pressed="${st.items[it.id]===n}" title="${LIK[n-1]}" aria-label="${n} — ${LIK[n-1]}">${n}</button>`).join("")}</span></div>`).join("");
+  h+=msg();if(left)h+=`<p class="note">Энэ хуудсанд ${left} асуулт үлдсэн.</p>`;
+  h+=`<div class="nav2"><button class="btn" data-ip="-1">Буцах</button>${last?`<button class="btn primary" data-go="3"${left||a<ITEMS.length?" disabled":""}>Үргэлжлүүлэх</button>`:`<button class="btn primary" data-ip="1"${left?" disabled":""}>Дараагийн хуудас</button>`}</div>`;
+  return h;
+}
+function vSkills(){
+  const g=SUBJECTS.filter(s=>st.grades[s.id]).length,ok=g>=5&&st.team&&st.place;qn=0;
+  let h=`<h3>2-р хэсэг. Чадвар, хичээлийн дүн</h3><p class="intro">Чадвараа ангийнхантайгаа харьцуулж үнэлнэ үү. 3 бол дундаж. Хичээлийн дүнгээ сурагчийн дэвтэр, e-school-оос харж оруулбал илүү оновчтой.</p>`;
+  h+=Q("Ур чадвараа үнэлнэ үү","1 дунджаас нэлээд доогуур, 5 нэлээд дээгүүр",sliders(st.skills,"sk"),true);
+  h+=Q("Өнгөрсөн улирлын хичээлийн дүн",`Дор хаяж 5 хичээл · ${g}/8 оруулсан`,`<div class="grades">`+SUBJECTS.map(s=>`<div><label for="gr-${s.id}">${s.n}</label><select id="gr-${s.id}" data-gr="${s.id}"><option value="">Сонгох</option>${GR.map(o=>`<option value="${o[0]}"${st.grades[s.id]===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></div>`).join("")+`</div>`,g>=5);
+  h+=Q("Ажлын хэв маяг","Хоёр асуултад хоёуланд нь хариулна",single([["solo","Ганцаараа ажиллах"],["mix","Аль нь ч болно"],["team","Багаар ажиллах"]],st.team,"team")+'<div style="height:10px"></div>'+single([["indoor","Өрөөнд, оффист"],["mix","Аль нь ч болно"],["outdoor","Гадаа, талбай дээр"]],st.place,"place"),!!(st.team&&st.place));
+  h+=Q(`<label for="dream">Хүсэл мөрөөдлийн мэргэжил, шалтгаан</label>`,"Заавал биш",`<textarea id="dream" maxlength="300" placeholder="Жишээ нь: малын эмч болж нутагтаа ажиллах, учир нь амьтанд хайртай">${esc(st.dream)}</textarea>`,!!st.dream.trim());
+  h+=msg();if(!ok)h+=`<p class="note">Дор хаяж 5 хичээлийн дүн (${g}/5), ажлын хэв маягийн хоёр асуултад хариулна уу.</p>`;
+  h+=`<div class="nav2"><button class="btn" data-go="2">Буцах</button><button class="btn primary" data-go="4"${ok?"":" disabled"}>Үргэлжлүүлэх</button></div>`;
+  return h;
+}
+function vParent(){
+  qn=0;let h=`<h3>3-р хэсэг. Эцэг эхийн судалгаа</h3><p class="intro">Эцэг эх, асран хамгаалагч бөглөнө. Хүүхдийн хариултыг харалгүйгээр бие даан үнэлбэл харьцуулалт илүү бодитой гарна. Боломжгүй бол «Алгасах»-ыг дарна.</p>`;
+  h+=Q("Хүүхдийнхээ чадварыг үнэлнэ үү","Ангийнхантай нь харьцуулж, 3 бол дундаж",sliders(st.pSkills,"ps"),st.pRated);
+  h+=Q("Хүүхдээ ямар чиглэлээр суралцаасай гэж хүсдэг вэ?","2 хүртэл",chips(CAREERS.map(c=>({id:c.id,n:c.n})),st.pWants,"pw"),st.pWants.length>0);
+  h+=Q("Суралцуулах санхүүгийн боломж","",single([["low","Хязгаарлагдмал"],["mid","Дунд зэрэг"],["high","Боломжтой"]],st.pMoney,"pm"),!!st.pMoney);
+  h+=Q("Хаана суралцуулахыг илүүд үзэх вэ?","",single([["local","Аймагтаа, ойрхон"],["ub","Улаанбаатарт"],["abroad","Гадаадад"],["any","Хамаагүй"]],st.pLoc,"pl"),!!st.pLoc);
+  h+=Q("Хүүхдийн сонголтыг хэрхэн дэмжих вэ?","",single([["full","Бүрэн дэмжинэ"],["talk","Ярилцаж хамт шийднэ"],["guide","Би чиглүүлэхийг хүснэ"]],st.pSupport,"psu"),!!st.pSupport);
+  h+=msg()+`<div class="nav2"><button class="btn" data-go="3">Буцах</button><span><button class="btn" data-skip="1">Алгасах</button><button class="btn primary" data-go="5">Тайлан гаргах</button></span></div>`;
+  return h;
+}
+function parentBlock(res){
+  if(!st.parentDone)return"";
+  const top=res.map(r=>r.c.id);let h=`<div class="box"><h4>Сурагч ба эцэг эхийн харьцуулалт</h4>`;
+  const ag=pAgree();
+  if(ag!==null){const diff=SKILLS.filter(s=>Math.abs(st.skills[s.id]-st.pSkills[s.id])>=2);
+    h+=`<p>Чадварын үнэлгээний нийцэл: <b>${ag}%</b>. ${diff.length?"Хамгийн их зөрүүтэй: "+diff.map(s=>`${s.n} (хүүхэд ${st.skills[s.id]}, эцэг эх ${st.pSkills[s.id]})`).join("; ")+". Энэ талаар хамтдаа ярилцаарай.":"Хоёр талын үнэлгээ ойролцоо байна."}</p>`}
+  if(st.pWants.length){const m=st.pWants.filter(w=>has(top,w));
+    h+=m.length?`<p><span class="pill good">Давхцаж байна</span> Эцэг эхийн хүлээлт хүүхдэд тохирох чиглэлтэй нийцэж байна: ${m.map(x=>nameOf(CAREERS,x)).join(", ")}.</p>`
+    :`<p><span class="pill warn">Зөрж байна</span> Эцэг эхийн хүссэн чиглэл (${st.pWants.map(x=>nameOf(CAREERS,x)).join(", ")}) хүүхдэд хамгийн тохирох чиглэлүүдэд ороогүй. Энэ нь алдаа биш, ярилцлага эхлэх сэдэв.</p>`}
+  if(st.pMoney==="low"){const pr=res.filter(r=>r.c.cost===3);if(pr.length)h+=`<p>Санхүүгийн боломж хязгаарлагдмал тул ${pr.map(r=>r.c.n).join(", ")} чиглэлийн зардал, тэтгэлэг, хөнгөлөлттэй зээлийн боломжийг эртнээс судлаарай.</p>`}
+  if(st.pLoc==="local")h+=`<p>Ойрхон суралцуулахыг илүүд үзсэн тул аймгийн МСҮТ, коллежийн хөтөлбөрүүдийг давхар харна уу.</p>`;
+  return h+"</div>";
+}
+function vResult(){
+  const res=compute(),p=profile(),code=hcode(p),cs=consistency(p),q=quality();
+  let h=`<h3>Хувь хүний тайлан</h3><p class="sub">Энэ бол мэргэжил оноолт биш, тохироогоор эрэмбэлсэн санал. Тохироо = сонирхол, чадвар 60%, хичээлийн дүн 30%, ажлын хэв маяг 10%.</p><div class="nav2" style="margin-top:12px"><span></span><button class="btn primary" data-print="1">Хэвлэх тайлан (A4, PDF)</button></div>`;
+  h+=`<div class="box" style="margin-top:14px;background:${q.ok?"var(--good-soft)":"var(--warn-soft)"};border-color:${q.ok?"var(--good)":"var(--warn)"}"><h4>Хариултын чанар: ${q.ok?"сайн":"анхаарах зүйлтэй"}</h4>${q.ok?"<p>Хариулт найдвартай, тайланг итгэлтэй ашиглаж болно.</p>":"<ul>"+q.flags.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul><p>Тайланг болгоомжтой ашиглах, шаардлагатай бол дахин бөглөхийг зөвлөж байна.</p>"}</div>`;
+  h+=`<h4>Сонирхлын хэв шинж: ${code.split("").map(c=>CODES[c]).join(", ")} (${code})</h4><p class="sub">Нийцтэй байдал: <b>${cs[0]}</b> (${cs[1]}). Ялгарал: ${q.diff} оноо.</p><div class="prof">`+order(p).map(c=>`<div class="pr"><span>${CODES[c]} (${c})</span><div class="bar"><b style="width:${p[c]}%"></b></div><b>${p[c]}</b></div>`).join("")+"</div>";
+  h+=`<h4>Тохирох ${res.length} чиглэл</h4>`+res.map(r=>{const c=r.c,w=[];
+    if(r.hits.length)w.push("дуртай үйл ажиллагаа: "+r.hits.slice(0,2).join(", ").toLowerCase());
+    if(r.strong.length)w.push("хүчтэй чадвар: "+r.strong.slice(0,2).join(", ").toLowerCase());
+    if(r.sh.length)w.push("сайн дүнтэй хичээл: "+r.sh.join(", "));
+    return `<div class="res"><div class="top"><h4>${c.n}</h4><span class="num">${r.total}%</span><div class="bar"><b style="width:${r.total}%"></b></div></div><dl>
+    <dt>Яагаад тохирох вэ</dt><dd>${w.length?w.map(x=>esc(x)).join(". ")+".":"Таны хэв шинж ("+code+") энэ чиглэлийн код ("+c.code+")-той хэсэгчлэн нийцэж байна."}</dd>
+    <dt>Анхаарах хичээл</dt><dd>${c.subj.map(s=>nameOf(SUBJECTS,s)).join(", ")}${r.weak.length?` <span class="pill warn">${r.weak.join(", ")}: дүнгээ ахиулах</span>`:""}</dd>
+    <dt>Хаана суралцах</dt><dd>${c.study}</dd>
+    ${thHTML(c.id)}
+    <dt>Хөгжүүлэх чадвар</dt><dd><ul>${c.dev.map(d=>"<li>"+d+"</li>").join("")}</ul></dd>
+    <dt>Зах зээлийн эрэлт</dt><dd><span class="pill ${c.dem==="Өндөр"?"good":"warn"}">${c.dem}</span> <span class="muted" style="font-size:13.5px">урьдчилсан үнэлгээ</span></dd>
+    <dt>Суралцах зардал</dt><dd>${COST[c.cost]}</dd></dl></div>`}).join("");
+  h+=parentBlock(res);
+  h+=`<div class="box" id="aibox"><h4>Хиймэл оюун ухааны тайлбар</h4><p>Бүх хариултыг нэгтгэж, сурагч болон эцэг эхэд зориулсан дэлгэрэнгүй зөвлөмж бичнэ.</p>
+  <div class="ai" id="aitext">${esc(st.ai)}</div><p class="note" id="aimsg">${esc(st.aiState)}</p>
+  <div class="nav2" style="margin-top:10px"><span></span><button class="btn primary" id="aibtn"${sample?"":" hidden"}>${st.ai?"Дахин бичүүлэх":"AI зөвлөмж гаргах"}</button></div>
+  ${sample?"":`<p class="note">AI тайлбар энэ төхөөрөмж дээр одоогоор нээгдээгүй. Дээрх тайлан бүрэн ашиглагдана.</p>`}</div>`;
+  h+=rateBox();
+  h+=`<div class="nav2"><button class="btn" data-go="4">Буцах</button><span><button class="btn" id="copy">Тайланг хуулах</button><button class="btn" data-print="1">Хэвлэх тайлан</button><button class="btn primary" data-go="6">Үнэлгээ өгөх</button></span></div><p class="note" id="copymsg"></p>`;
+  return h;
+}
+const RATE=[["overall","Сайтад өгөх ерөнхий үнэлгээ"],["ease","Ашиглахад хялбар байсан уу"],["accuracy","Санал болгосон чиглэлүүд надад тохирсон уу"],["design","Дизайн, харагдах байдал"]];
+const stars=(k,v)=>'<div class="stars" role="group">'+[1,2,3,4,5].map(n=>`<button type="button" class="star${n<=v?" on":""}" data-k="rt:${k}:${n}" data-t="rt" data-id="${k}" data-v="${n}" aria-pressed="${n===v}" aria-label="${n} од">★</button>`).join("")+`<span class="sv">${v?v+"/5":""}</span></div>`;
+function rateBox(){const r=st.rate,ok=RATE.every(([k])=>r[k])&&r.nps>=0;
+  return `<div class="box ratebox" id="ratebox"><h4>Манай сайтыг үнэлнэ үү</h4><p>Таны үнэлгээ системийг сайжруулах, илтгэлийн судалгаанд ашиглагдана. 1 минут.</p>
+  <div class="rgrid">${RATE.map(([k,n])=>`<div class="ritem"><span>${n}</span>${stars(k,r[k])}</div>`).join("")}</div>
+  <p style="margin-top:14px;font-weight:600">Энэ сайтыг найз, ангийнхандаа санал болгох уу?</p>
+  <div class="nps">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" class="chip" data-k="np:${n}" data-t="np" data-id="${n}" aria-pressed="${r.nps===n}">${n}</button>`).join("")}</div>
+  <div class="ax" style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px"><span>0 огт үгүй</span><span>10 заавал</span></div>
+  <p style="margin-top:14px;font-weight:600"><label for="rcm">Санал, сэтгэгдэл</label> <small class="muted">(заавал биш)</small></p>
+  <textarea id="rcm" maxlength="500" placeholder="Юу таалагдсан, юуг сайжруулах вэ?">${esc(r.comment)}</textarea>
+  <p class="note ${st.rateSent.startsWith("Баярлалаа")?"ok":"warn"}" id="ratemsg">${esc(st.rateSent)}</p>
+  <div class="nav2" style="margin-top:8px"><span></span><button class="btn primary" id="ratesend"${ok?"":" disabled"}>Үнэлгээ илгээх</button></div></div>`}
+async function saveRating(){
+  const rec=Object.assign({at:new Date().toISOString(),grade:st.grade,code:hcode(profile()),top:compute()[0]?.c.id||"",quality:quality().ok},st.rate,{comment:st.rate.comment.trim().slice(0,500)});
+  if(!db||!uid){st.rateSent="Энэ төхөөрөмжөөс үнэлгээ хадгалах боломжгүй байна (Claude-д нэвтэрсэн, хуудсанд оролцох эрхтэй байх шаардлагатай).";render();return}
+  try{const ref=db.doc("ratings/"+uid);const s=await ref.get();const prev=s.exists?(s.data().list||[]):[];await ref.set({list:prev.concat([rec]).slice(-60)});st.rateSent="Баярлалаа! Таны үнэлгээ хадгалагдлаа.";loadRatings()}
+  catch(e){st.rateSent="Үнэлгээ хадгалж чадсангүй. Хуудсанд оролцох эрх шаардлагатай."}
+  const y=window.scrollY;render();window.scrollTo(0,y);
+}
+function vEval(){
+  let h=`<h3>Системийг үнэлнэ үү</h3><p class="sub">Энэ хариулт судалгааны таамаглалыг шалгахад ашиглагдана. Та ${st.mins} минут зарцуулсан байна.</p>`;
+  h+=`<h4>Одоо мэргэжлээ сонгоход хэр итгэлтэй байна вэ?</h4>`+scale(st.postConf,"post","огт шийдээгүй","бүрэн итгэлтэй");
+  h+=`<h4>Энэ тайлан танд хэр хэрэгтэй байсан бэ?</h4>`+scale(st.useful,"use","огт хэрэггүй","маш хэрэгтэй");
+  if(st.saved)h+=`<p class="note ${st.saved.startsWith("Хадгалла")?"":"warn"}">${esc(st.saved)}</p>`;
+  h+=`<div class="nav2"><button class="btn" data-go="5">Тайлан руу буцах</button><span><button class="btn" id="again">Шинэ сурагч</button><button class="btn primary" id="save"${st.postConf&&st.useful?"":" disabled"}>Хариултаа илгээх</button></span></div>`;
+  return h;
+}
+function render(){
+  app.innerHTML=stepper()+[vConsent,vInterest,vSkills,vParent,vResult,vEval][st.step-1]();
+  if(focusKey){const el=app.querySelector(`[data-k="${focusKey}"]`);if(el)try{el.focus({preventScroll:true})}catch(e){}focusKey=null}
+}
+function go(n){st.msg="";const now=Date.now();
+  if(n===2&&!st.t0)st.t0=now;
+  if(n===3&&st.step===2&&!st.tItems)st.tItems=Math.round((now-(st.t0||now))/1000);
+  if(n===5&&st.step<5){st.parentDone=st.parentDone||st.step===4;st.mins=Math.max(1,Math.round((now-(st.t0||now))/60000))}
+  st.step=n;render();app.scrollIntoView({block:"start"})}
+
+function reportText(){
+  const res=compute(),p=profile(),q=quality();
+  const L=["Мэргэжил сонголт — хувь хүний тайлан","Сонирхлын хэв шинж: "+hcode(p)+" ("+order(p).map(c=>c+" "+p[c]).join(", ")+")","Хариултын чанар: "+(q.ok?"сайн":"анхаарах: "+q.flags.join("; ")),""];
+  res.forEach((r,i)=>{L.push(`${i+1}. ${r.c.n} (${r.total}%)`);L.push("   Анхаарах хичээл: "+r.c.subj.map(s=>nameOf(SUBJECTS,s)).join(", "));L.push("   Хаана: "+r.c.study);L.push("   Хөгжүүлэх: "+r.c.dev.join("; "))});
+  if(st.ai)L.push("","AI зөвлөмж:",st.ai);
+  L.push("","Энэ нь санал болгосон чиглэл бөгөөд мэргэжил оноолт биш.");return L.join("\n");
+}
+const RPCSS=`.rp{font:10.5pt/1.45 Inter,"Segoe UI",Arial,sans-serif;color:#111;background:#fff;padding:14mm 14mm 12mm;width:210mm;max-width:100%;box-sizing:border-box;text-align:left}
+.rp *{box-sizing:border-box}
+.rp.pdf{padding:0;width:186mm;max-width:none}
+.rp h1{font:800 17pt/1.15 Manrope,Inter,Arial,sans-serif;margin:4mm 0 3mm;color:#0b3a1e}
+.rp h2{font:700 11.5pt/1.2 Manrope,Inter,Arial,sans-serif;margin:6mm 0 2.5mm;padding-bottom:1.2mm;border-bottom:1.5px solid #17853a;color:#0b3a1e}
+.rp p{margin:1.2mm 0}
+.rp .hd{display:flex;justify-content:space-between;align-items:center;gap:4mm;font-size:9pt;color:#555;border-bottom:1px solid #ccc;padding-bottom:2mm}
+.rp table{width:100%;border-collapse:collapse;font-size:9.5pt}
+.rp td,.rp th{border:1px solid #bbb;padding:1.6mm 2mm;text-align:left;vertical-align:top}
+.rp th{background:#eef6ee;font-weight:600}
+.rp td.n{text-align:center;white-space:nowrap}
+.rp .info td:nth-child(odd){background:#f5f7f7;width:22%;font-weight:600}
+.rp .pr{display:flex;align-items:center;gap:3mm;margin:1.3mm 0;font-size:9.5pt}
+.rp .pr span{width:46mm}
+.rp .pr i{flex:1;height:3.2mm;background:#e3f3e6;border-radius:2mm;overflow:hidden;display:block}
+.rp .pr i b{display:block;height:100%;background:#17853a}
+.rp .pr em{width:10mm;text-align:right;font-style:normal;font-weight:700}
+.rp .cr{border:1px solid #bbb;border-radius:2mm;padding:2.5mm 3mm;margin:2.5mm 0;break-inside:avoid;page-break-inside:avoid}
+.rp .cr .t{display:flex;justify-content:space-between;gap:4mm;font-weight:700;font-size:10.5pt}
+.rp .cr .t b{color:#17853a;white-space:nowrap}
+.rp .cr dl{display:grid;grid-template-columns:34mm 1fr;gap:.8mm 3mm;margin:1.5mm 0 0;font-size:9.3pt}
+.rp .cr dt{color:#555}.rp .cr dd{margin:0}
+.rp .note{font-size:8.5pt;color:#555}
+.rp .ok{color:#137a4b;font-weight:700}.rp .bad{color:#8a5a00;font-weight:700}
+.rp .ai{white-space:pre-wrap;font-size:9.8pt}
+.rp .lines div{border-bottom:1px solid #999;height:8mm}
+.rp .sig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;margin-top:12mm;font-size:9pt;text-align:center}
+.rp .sig div{border-top:1px solid #333;padding-top:1.5mm}
+.rp .avoid{break-inside:avoid;page-break-inside:avoid}
+.rp .ft{margin-top:6mm;font-size:8pt;color:#666;border-top:1px solid #ccc;padding-top:2mm}
+@media print{@page{size:A4;margin:0}html,body{margin:0;background:#fff!important}.rp{width:auto;max-width:none;box-shadow:none!important;margin:0!important}}`;
+{const s=document.createElement("style");s.textContent=RPCSS;document.head.appendChild(s)}
+const pad=n=>String(n).padStart(2,"0");
+let LOGO="";function logoData(){if(LOGO)return LOGO;try{const i=document.getElementById("brandlogo");if(!i||!i.complete||!i.naturalWidth)return"";const c=document.createElement("canvas");c.width=c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,240,240);x.drawImage(i,0,0,240,240);LOGO=c.toDataURL("image/jpeg",.9)}catch(e){LOGO=""}return LOGO}
+const today=()=>{const d=new Date();return d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())};
+function printHTML(pdfMode){
+  const res=compute(),p=profile(),code=hcode(p),cs=consistency(p),q=quality(),ag=pAgree();
+  const lg=logoData();let h=`<div class="rp${pdfMode?" pdf":""}"><div class="hd"><span style="display:flex;align-items:center;gap:3mm">${lg?`<img src="${lg}" alt="" style="width:14mm;height:14mm;border-radius:50%">`:""}<span>Баатар ван С.Наваан-Юндэнгийн нэрэмжит<br><b style="color:#0b3a1e">Түнхэл ерөнхий боловсролын сургууль</b> · «Мэргэжил сонголт»</span></span><span>${today()}</span></div>
+  <h1>Мэргэжлийн чиг баримжааны хувь хүний тайлан</h1>
+  <table class="info"><tr><td>Сурагчийн нэр</td><td>${esc(st.reg.name)}</td><td>Анги</td><td>${esc(st.reg.cls||st.grade+"-р анги")}</td></tr>
+  <tr><td>Холландын код</td><td><b>${code}</b> (${code.split("").map(c=>CODES[c]).join(", ")})</td><td>Хариултын чанар</td><td>${q.ok?'<span class="ok">Сайн</span>':'<span class="bad">Анхаарах зүйлтэй</span>'}</td></tr></table>
+  ${q.ok?"":`<p class="note">Анхаарах: ${q.flags.map(esc).join("; ")}.</p>`}
+  <h2>1. Сонирхлын хэв шинж (RIASEC)</h2>`;
+  h+=order(p).map(c=>`<div class="pr"><span>${CODES[c]} (${c})</span><i><b style="width:${p[c]}%"></b></i><em>${p[c]}</em></div>`).join("");
+  h+=`<p class="note">Оноо 0–100: сонирхлын 30 асуулт 70%, өөрийн чадварын үнэлгээ 30%. Нийцтэй байдал: ${cs[0]} (${cs[1]}). Ялгарал: ${q.diff} оноо.</p>`;
+  h+=`<h2>2. Тохирох чиглэлүүд</h2><p class="note">Тохироо = сонирхол, чадвар 60% + хичээлийн дүн 30% + ажлын хэв маяг 10%. Энэ бол мэргэжил оноолт биш, санал.</p>`;
+  h+=res.map((r,i)=>{const c=r.c,w=[];
+    if(r.hits.length)w.push("Дуртай үйл ажиллагаа: "+r.hits.slice(0,2).join(", ").toLowerCase());
+    if(r.strong.length)w.push("Хүчтэй чадвар: "+r.strong.slice(0,2).join(", ").toLowerCase());
+    if(r.sh.length)w.push("Сайн дүнтэй хичээл: "+r.sh.join(", "));
+    return `<div class="cr"><div class="t"><span>${i+1}. ${c.n}</span><b>${r.total}%</b></div><dl>
+    <dt>Яагаад тохирох</dt><dd>${w.length?esc(w.join(". "))+".":"Хэв шинж ("+code+") энэ чиглэлийн код ("+c.code+")-той хэсэгчлэн нийцнэ."}</dd>
+    <dt>Анхаарах хичээл</dt><dd>${c.subj.map(s=>nameOf(SUBJECTS,s)).join(", ")}${r.weak.length?" (дүнгээ ахиулах: "+r.weak.join(", ")+")":""}</dd>
+    <dt>Хаана суралцах</dt><dd>${c.study}</dd>
+    ${thHTML(c.id)}
+    <dt>Хөгжүүлэх чадвар</dt><dd>${c.dev.join("; ")}</dd>
+    <dt>Эрэлт · зардал</dt><dd>${c.dem} (урьдчилсан) · ${COST[c.cost]}</dd></dl></div>`}).join("");
+  h+=`<h2>3. Чадвар ба хичээлийн дүн</h2><div class="avoid"><table><tr><th>Чадвар</th><th>Сурагч</th>${st.parentDone&&st.pRated?"<th>Эцэг эх</th>":""}</tr>`+
+    SKILLS.map(s=>`<tr><td>${s.n}</td><td class="n">${st.skills[s.id]}/5</td>${st.parentDone&&st.pRated?`<td class="n">${st.pSkills[s.id]}/5</td>`:""}</tr>`).join("")+`</table></div>`;
+  const gl={5:"A",4:"B",3:"C",2:"D",1:"F"};
+  h+=`<div class="avoid" style="margin-top:3mm"><table><tr>${SUBJECTS.map(s=>`<th style="font-size:8.5pt">${s.n}</th>`).join("")}</tr><tr>${SUBJECTS.map(s=>`<td class="n">${st.grades[s.id]?gl[st.grades[s.id]]:"—"}</td>`).join("")}</tr></table></div>`;
+  if(st.parentDone){const top=res.map(r=>r.c.id),L=[];
+    if(ag!==null){const diff=SKILLS.filter(s=>Math.abs(st.skills[s.id]-st.pSkills[s.id])>=2);L.push(`Чадварын үнэлгээний нийцэл: <b>${ag}%</b>.${diff.length?" Их зөрүүтэй: "+diff.map(s=>s.n.toLowerCase()).join(", ")+".":""}`)}
+    if(st.pWants.length){const m=st.pWants.filter(w=>has(top,w));L.push(m.length?"Эцэг эхийн хүлээлт тохирох чиглэлтэй давхцаж байна: "+m.map(x=>nameOf(CAREERS,x)).join(", ")+".":"Эцэг эхийн хүссэн чиглэл ("+st.pWants.map(x=>nameOf(CAREERS,x)).join(", ")+") хамгийн тохирох чиглэлүүдэд ороогүй. Хамтдаа ярилцах нь зүйтэй.")}
+    if(st.pMoney==="low"){const pr=res.filter(r=>r.c.cost===3);if(pr.length)L.push("Санхүүгийн боломж хязгаарлагдмал тул "+pr.map(r=>r.c.n).join(", ")+" чиглэлийн тэтгэлэг, зээлийн боломжийг судлах.")}
+    if(st.pLoc==="local")L.push("Ойрхон суралцуулахыг илүүд үзсэн тул аймгийн МСҮТ, коллежийн хөтөлбөрийг давхар харах.");
+    h+=`<div class="avoid"><h2>4. Эцэг эхийн санал, харьцуулалт</h2>${L.map(x=>"<p>"+x+"</p>").join("")||"<p>Нэмэлт тэмдэглэл алга.</p>"}</div>`}
+  const n=st.parentDone?5:4;
+  if(st.ai)h+=`<h2>${n}. Хиймэл оюун ухааны зөвлөмж</h2><div class="ai">${esc(st.ai)}</div>`;
+  h+=`<div class="avoid"><h2>${st.ai?n+1:n}. Миний дараагийн алхам</h2><p class="note">Тайлантай танилцсаны дараа сурагч эцэг эхтэйгээ хамт гараар бөглөнө.</p>
+  <div class="lines"><div>Сонирхож буй чиглэл:</div><div>Анхаарах хичээл:</div><div>Ойрын 3 сард хийх ажил:</div></div>
+  <div class="sig"><div>Сурагч</div><div>Эцэг эх, асран хамгаалагч</div><div>Анги удирдсан багш</div></div></div>
+  <div class="ft">Түнхэл ЕБС · «Өгөгдөл, хиймэл оюун ухааныг багшлахуй, суралцахуйд үр дүнтэй ашиглах нь» төсөл, 2027. Мэргэжлийн эрэлт, зардлын мэдээлэл урьдчилсан. Эцсийн шийдвэрийг сурагч өөрөө гаргана.</div></div>`;
+  return h;
+}
+const fname=ext=>`Мэргэжлийн тайлан ${st.grade||""}-р анги ${today()}.${ext}`;
+let downloads=null;
+const pv=document.getElementById("pv"),pvmsg=document.getElementById("pvmsg");
+function openPrint(){document.getElementById("sheet").innerHTML=printHTML(false);pvmsg.textContent=downloads?"":"Энэ төхөөрөмж дээр файл татах боломжгүй байна. Компьютерийн хөтчөөр claude.ai-д нэвтэрч нээнэ үү.";
+  document.getElementById("pdfbtn").hidden=!downloads;document.getElementById("htmlbtn").hidden=!downloads;pv.hidden=false;document.body.style.overflow="hidden";document.getElementById("pvclose").focus()}
+function closePrint(){pv.hidden=true;document.body.style.overflow=""}
+const saveErr=e=>{const c=e&&e.code;pvmsg.textContent=c==="declined"?"Татахаас татгалзлаа.":c==="rate_limited"?"Хэсэг хүлээгээд дахин оролдоно уу.":c==="host_unavailable"?"Энэ апп файл хадгалж чадахгүй. Компьютерийн хөтчөөс нээнэ үү.":"Татаж чадсангүй."};
+function loadLib(){return window.html2pdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function savePDF(){
+  const b=document.getElementById("pdfbtn");b.disabled=true;pvmsg.textContent="PDF бэлтгэж байна...";
+  let host;
+  try{await loadLib();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:186mm;background:#fff";host.innerHTML=printHTML(true);document.body.appendChild(host);
+    const blob=await window.html2pdf().set({margin:[12,12,12,12],image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".cr",".avoid",".pr"]}}).from(host.firstElementChild).outputPdf("blob");
+    pvmsg.textContent="";await downloads.save({filename:fname("pdf"),data:blob});pvmsg.textContent="PDF хадгаллаа. Нээгээд хэвлэнэ үү."}
+  catch(e){if(e&&e.code)saveErr(e);else pvmsg.textContent="PDF үүсгэж чадсангүй. «Хэвлэх файл (HTML)»-ыг ашиглана уу."}
+  if(host)host.remove();b.disabled=false;
+}
+async function saveHTML(){
+  const doc=`<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мэргэжлийн тайлан</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Manrope:wght@700;800&display=swap"><style>body{margin:0;background:#9aa5a8}@media screen{.rp{margin:10mm auto;box-shadow:0 2px 14px rgba(0,0,0,.35)}}${RPCSS}</style></head><body>${printHTML(false)}<script>addEventListener("load",function(){setTimeout(function(){window.print()},600)})<\/script></body></html>`;
+  try{await downloads.save({filename:fname("html"),data:doc});pvmsg.textContent="Файл хадгаллаа. Нээхэд хэвлэх цонх автоматаар гарна (A4, захын зай: үгүй)."}catch(e){saveErr(e)}
+}
+pv.addEventListener("click",e=>{const t=e.target.closest("button");if(e.target===pv){closePrint();return}if(!t)return;if(t.id==="pvclose")closePrint();if(t.id==="pdfbtn")savePDF();if(t.id==="htmlbtn")saveHTML()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pv.hidden)closePrint()});
+
+async function runAI(){
+  const btn=document.getElementById("aibtn"),out=document.getElementById("aitext"),m=document.getElementById("aimsg");
+  if(!sample||!btn)return;btn.disabled=true;m.textContent="Бичиж байна...";
+  const res=compute(),p=profile(),q=quality();
+  const liked=realItems().filter(i=>st.items[i.id]>=5).map(i=>i.n),disliked=realItems().filter(i=>st.items[i.id]===1).map(i=>i.n);
+  const data={анги:st.grade,холланд_код:hcode(p),профайл_0_100:p,нийцтэй_байдал:consistency(p)[0],хариултын_чанар:q.ok?"сайн":q.flags,маш_дуртай:liked,огт_дургүй:disliked,ур_чадвар_1_5:Object.fromEntries(SKILLS.map(s=>[s.n,st.skills[s.id]])),хичээлийн_дүн_1_5:Object.fromEntries(SUBJECTS.filter(s=>st.grades[s.id]).map(s=>[s.n,+st.grades[s.id]])),ажлын_хэв_маяг:[st.team,st.place],хүсэл_мөрөөдөл:st.dream||"бичээгүй",
+    тохирох_чиглэл:res.map(r=>({нэр:r.c.n,тохироо:r.total,код:r.c.code,эрэлт:r.c.dem,зардал:COST[r.c.cost],элсэлтийн_босго:thFor(r.c.id).slice(0,5).map(t=>t.uni+(t.prog?" "+t.prog:"")+": "+t.score+(t.year?" ("+t.year+")":""))})),ерөнхий_босго:GENERAL,
+    эцэг_эх:st.parentDone?{чадварын_үнэлгээ:Object.fromEntries(SKILLS.map(s=>[s.n,st.pSkills[s.id]])),нийцэл_хувь:pAgree(),хүссэн_чиглэл:st.pWants.map(x=>nameOf(CAREERS,x)),санхүү:st.pMoney,байршил:st.pLoc,дэмжлэг:st.pSupport}:"бөглөөгүй"};
+  const prompt="Чи Монголын ерөнхий боловсролын сургуулийн мэргэжлийн чиг баримжааны зөвлөх. Доорх өгөгдөлд тулгуурлан сурагч болон эцэг эхэд зориулсан зөвлөмжийг монгол хэлээр, дулаахан, ойлгомжтой, 200–280 үгтэй бич. Бүтэц: 1) сурагчийн давуу тал (Холландын хэв шинж, маш дуртай үйл ажиллагаа, дүнгээр), 2) эхний 2–3 чиглэл яагаад тохирох, хүсэл мөрөөдөлтэй нь хэрхэн холбогдох, 3) эцэг эхийн үнэлгээ, хүлээлттэй нийцэл эсвэл зөрүүг хэрхэн ярилцах, 4) ойрын 3 сарын 3 тодорхой алхам (аль хичээлд анхаарах, элсэлтийн босго оноонд хүрэхэд юу хийх гэх мэт). Босго оноог зөвхөн өгөгдөлд байгаагаар дурд. Хариултын чанарт анхаарах зүйл байвал эхэнд нь эелдгээр дурд. Нэг мэргэжил оноож болохгүй, шийдвэрийг сурагч өөрөө гаргана гэдгийг сануул. Тоо, сургуулийн нэр зохиож болохгүй. Markdown тэмдэгт бүү ашигла, энгийн догол мөрөөр бич.\n\nӨгөгдөл:\n"+JSON.stringify(data);
+  try{const r=await sample(prompt,{onText:({text})=>{out.textContent=text},modelTier:"default"});st.ai=r.text;st.aiState="";m.textContent="";btn.textContent="Дахин бичүүлэх"}
+  catch(e){if(e&&e.code==="not_granted"){btn.hidden=true;m.textContent="AI тайлбар зөвшөөрөгдөөгүй байна."}else m.textContent=e&&e.code==="rate_limited"?"Хэт олон хүсэлт ирлээ. Хэсэг хүлээгээд дахин оролдоно уу.":"AI тайлбар гаргаж чадсангүй. Дахин оролдоно уу."}
+  btn.disabled=false;
+}
+const TEACHER="dorjbat2dkxl@moes.edu.mn";
+function emailHTML(){
+  const res=compute(),p=profile(),code=hcode(p),q=quality(),e=esc,G="#17853a",D="#0b3a1e";
+  const td='style="padding:6px 8px;border:1px solid #d6e2d6;vertical-align:top;font-size:14px"';
+  let h=`<div style="font-family:Arial,Helvetica,sans-serif;color:#122016;max-width:640px;margin:0 auto;line-height:1.5">
+  <div style="background:${D};color:#fff;padding:18px 20px;border-bottom:5px solid #f6c400"><div style="font-size:13px;opacity:.85">Баатар ван С.Наваан-Юндэнгийн нэрэмжит Түнхэл ЕБС · «Мэргэжил сонголт»</div><div style="font-size:21px;font-weight:bold;margin-top:4px">Мэргэжлийн чиг баримжааны хувь хүний тайлан</div></div>
+  <div style="padding:18px 20px;background:#fff">
+  <p style="margin:0 0 12px">Сайн байна уу, <b>${e(st.reg.name)}</b>${st.reg.cls?" ("+e(st.reg.cls)+")":""}. Таны ${today()}-ний өдөр бөглөсөн судалгааны тайланг хүргэж байна.</p>
+  <p style="margin:0 0 6px"><b>Холландын код:</b> ${code} (${code.split("").map(c=>CODES[c]).join(", ")}) · <b>Хариултын чанар:</b> ${q.ok?"сайн":"анхаарах зүйлтэй"}</p>
+  <table style="border-collapse:collapse;width:100%;margin:8px 0 16px">${order(p).map(c=>`<tr><td ${td}>${CODES[c]} (${c})</td><td ${td}><div style="background:#e3f3e6;height:10px;border-radius:5px"><div style="background:${G};height:10px;width:${p[c]}%;border-radius:5px"></div></div></td><td ${td} align="right"><b>${p[c]}</b></td></tr>`).join("")}</table>
+  <h3 style="color:${D};font-size:17px;margin:18px 0 8px">Тохирох чиглэлүүд</h3>`;
+  h+=res.map((r,i)=>{const c=r.c,th=thFor(c.id).slice(0,4);return `<div style="border:1px solid #d6e2d6;border-left:5px solid ${G};padding:10px 12px;margin:0 0 10px"><div style="font-weight:bold;font-size:15px">${i+1}. ${c.n} <span style="color:${G}">${r.total}%</span></div>
+    <div style="font-size:14px;margin-top:4px"><b>Анхаарах хичээл:</b> ${c.subj.map(s=>nameOf(SUBJECTS,s)).join(", ")}<br><b>Хаана суралцах:</b> ${c.study}<br><b>Хөгжүүлэх чадвар:</b> ${c.dev.join("; ")}<br><b>Эрэлт:</b> ${c.dem} (урьдчилсан) · <b>Зардал:</b> ${COST[c.cost]}${th.length?"<br><b>Элсэлтийн босго:</b> "+th.map(t=>e((t.prog||t.uni)+": "+t.score)).join("; "):""}</div></div>`}).join("");
+  if(st.ai)h+=`<h3 style="color:${D};font-size:17px;margin:18px 0 8px">Хиймэл оюун ухааны зөвлөмж</h3><p style="white-space:pre-wrap;margin:0;font-size:14px">${e(st.ai)}</p>`;
+  h+=`<p style="font-size:13px;color:#566357;margin-top:18px">Энэ бол мэргэжил оноолт биш, санал. Эцсийн шийдвэрийг сурагч эцэг эхтэйгээ ярилцаж гаргана. Асуулт байвал анги удирдсан багш эсвэл ${TEACHER} хаягаар холбогдоно уу.</p></div></div>`;
+  return h;
+}
+async function save(){
+  st.saved="";const p=profile(),q=quality(),top=compute();
+  const rec={at:new Date().toISOString(),grade:st.grade,code:hcode(p),prof:p,cons:consistency(p)[0],quality:q.ok,flags:q.flags,items:Object.assign({},st.items),skills:Object.assign({},st.skills),grades:Object.assign({},st.grades),top:top.slice(0,3).map(r=>r.c.id),preConf:st.preConf,postConf:st.postConf,useful:st.useful,hours:+st.hours||0,mins:st.mins,secItems:st.tItems,sources:st.sources,parent:st.parentDone,pAgree:pAgree(),pWants:st.pWants,match:st.parentDone&&st.pWants.length?st.pWants.some(w=>has(top.map(r=>r.c.id),w)):null};
+  rec.id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  rec.reg={name:st.reg.name.trim(),cls:st.reg.cls.trim(),email:st.reg.email.trim(),pemail:st.reg.pemail.trim()};
+  rec.mail={subject:"Мэргэжлийн чиг баримжааны тайлан — "+rec.reg.name,html:emailHTML(),text:reportText()};rec.sent=false;
+  if(SA){st.saved="Энэ хувилбарт хариулт хадгалагдахгүй. Тайлангаа «Хэвлэх тайлан» товчоор PDF болгож хадгална уу.";render();return}
+  if(!db||!uid){st.saved="Энэ төхөөрөмжөөс хадгалах боломжгүй байна (Claude-д нэвтэрсэн, хуудсанд оролцох эрхтэй байх шаардлагатай). Тайлангаа хуулж багшдаа өгнө үү.";render();return}
+  try{const ref=db.doc("responses/"+uid);const s=await ref.get();const prev=s.exists?(s.data().attempts||[]):[];await ref.set({attempts:prev.concat([rec]).slice(-40)});st.saved="Хадгаллаа. Тайланг багш баталгаажуулсны дараа "+rec.reg.email+(rec.reg.pemail?", "+rec.reg.pemail:"")+" хаяг руу илгээнэ. Баярлалаа!";loadDash()}
+  catch(e){st.saved="Хадгалж чадсангүй. Хуудсанд оролцох эрх (Contributor) байх шаардлагатай."}
+  render();
+}
+
+app.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ip){st.msg="";st.ip=Math.max(0,Math.min(4,(st.ip||0)+(+t.dataset.ip)));render();app.scrollIntoView({block:"start"});return}
+  if(t.dataset.go){go(+t.dataset.go);return}
+  if(t.dataset.print){openPrint();return}
+  if(t.dataset.skip){st.parentDone=false;st.pRated=false;st.pSkills=sk3();st.pWants=[];st.pMoney="";st.pSupport="";st.pLoc="";go(5);return}
+  if(t.id==="again"){st=fresh();render();app.scrollIntoView({block:"start"});return}
+  if(t.id==="aibtn"){runAI();return}
+  if(t.id==="save"){save();return}
+  if(t.id==="ratesend"){t.disabled=true;saveRating();return}
+  if(t.id==="copy"){const m=document.getElementById("copymsg");try{navigator.clipboard.writeText(reportText()).then(()=>m.textContent="Тайлан хууллаа.",()=>m.textContent="Хуулж чадсангүй.")}catch(err){m.textContent="Хуулж чадсангүй."}return}
+  const k=t.dataset.t,id=t.dataset.id;if(!k)return;st.msg="";focusKey=t.dataset.k;
+  if(k==="it"){st.items[id]=+t.dataset.v;render();return}
+  if(k==="rt"||k==="np"){if(k==="rt")st.rate[id]=+t.dataset.v;else st.rate.nps=+id;st.rateSent="";const y=window.scrollY;render();window.scrollTo(0,y);const f=app.querySelector(`[data-k="${focusKey}"]`);if(f)try{f.focus({preventScroll:true})}catch(e){}return}
+  const lim={src:[st.sources,3,"Хамгийн ихдээ 3 эх сурвалж."],pw:[st.pWants,2,"Хамгийн ихдээ 2."]};
+  if(lim[k]){if(!toggle(lim[k][0],id,lim[k][1]))st.msg=lim[k][2]}
+  else{const map={grade:"grade",team:"team",place:"place",hours:"hours",pm:"pMoney",psu:"pSupport",pl:"pLoc"},num={pre:"preConf",post:"postConf",use:"useful"};
+    if(map[k])st[map[k]]=id;else if(num[k])st[num[k]]=+id}
+  render();
+});
+app.addEventListener("input",e=>{const el=e.target,d=el.dataset||{};
+  if(d.sk){st.skills[d.sk]=+el.value;const o=document.getElementById("sko-"+d.sk);if(o)o.textContent=el.value}
+  if(d.ps){st.pSkills[d.ps]=+el.value;st.pRated=true;const o=document.getElementById("pso-"+d.ps);if(o)o.textContent=el.value}
+  if(el.id==="dream")st.dream=el.value;
+  if(el.id==="rcm")st.rate.comment=el.value;
+  const rk={rn:"name",rc:"cls",re:"email",rpe:"pemail"}[el.id];if(rk){st.reg[rk]=el.value;regUI()}});
+function regUI(){const b=app.querySelector("[data-go='2']");if(b)b.disabled=!canStart();const m=document.getElementById("regmsg");if(m)m.textContent=canStart()||!st.consent?"":(SA?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}
+app.addEventListener("change",e=>{const el=e.target;
+  if(el.id==="consent"){st.consent=el.checked;regUI()}
+  if(el.dataset&&el.dataset.gr){st.grades[el.dataset.gr]=el.value;const y=window.scrollY;render();const n=document.getElementById(el.id);if(n)n.focus({preventScroll:true});window.scrollTo(0,y)}
+  if(el.dataset&&el.dataset.ps)st.pRated=true});
+
+/* dashboard */
+const dash=document.getElementById("dash");
+const SAMPLE=(()=>{const a=[],tops=[["it","eng","mine"],["teach","social","media"],["health","social","agri"],["biz","law","tour"],["agri","mine","eng"],["design","it","media"]];
+  for(let i=0;i<24;i++){const pre=[2,3,2,1,3,2][i%6];a.push({grade:["10","11","12"][i%3],code:["IRC","SAE","ISR","ECS","RIS","AIR"][i%6],cons:["Өндөр","Өндөр","Дунд","Өндөр","Бага","Дунд"][i%6],quality:i%7!==0,top:tops[i%6],preConf:pre,postConf:Math.min(5,pre+[1,2,1,1][i%4]),useful:[4,5,4,3][i%4],hours:[3,7,1,12][i%4],mins:16+(i%5),parent:i%3!==0,pAgree:i%3===0?null:[72,81,64,90][i%4],match:i%3===0?null:i%2===0})}return a})();
+function dashHTML(all,isSample){
+  const N=all.length,rows=all.filter(r=>r.quality!==false),n=rows.length||1,avg=f=>rows.reduce((a,r)=>a+(+r[f]||0),0)/n;
+  const pre=avg("preConf"),post=avg("postConf"),mins=avg("mins"),hrs=avg("hours"),use=avg("useful");
+  const pa=rows.filter(r=>r.pAgree!=null),pav=pa.length?Math.round(pa.reduce((a,r)=>a+r.pAgree,0)/pa.length):null;
+  const pm=rows.filter(r=>r.match!==null&&r.match!==undefined),mp=pm.length?Math.round(100*pm.filter(r=>r.match).length/pm.length):null;
+  const cnt={};rows.forEach(r=>(r.top||[]).slice(0,1).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const tops=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=tops.length?tops[0][1]:1;
+  const cc={};rows.forEach(r=>{const c=(r.code||"")[0];if(c)cc[c]=(cc[c]||0)+1});
+  const x=v=>((v-1)/4*100).toFixed(1);
+  return (isSample?`<span class="tag">Жишээ өгөгдөл — бодит хариулт хадгалагдахад автоматаар солигдоно. Илтгэлд бүү ашигла.</span>`:"")+
+  `<div class="kpis"><div class="kpi"><b>${rows.length}/${N}</b><span>чанарын шаардлага хангасан хариулт (тооцоонд зөвхөн эдгээрийг ашиглана)</span></div>
+  <div class="kpi"><b>${pre.toFixed(1)} → ${post.toFixed(1)}</b><span>шийдвэрт итгэх байдал (1–5), өмнө → дараа</span></div>
+  <div class="kpi"><b>${Math.round(mins)} мин</b><span>системд зарцуулсан дундаж (өмнө нь ${hrs.toFixed(1)} цаг хайдаг байсан)</span></div>
+  <div class="kpi"><b>${pav===null?"—":pav+"%"}</b><span>сурагч, эцэг эхийн чадварын үнэлгээний нийцэл${mp===null?"":"; хүлээлт давхцсан "+mp+"%"}</span></div></div>
+  <div class="dash2"><div class="card"><h3>Итгэлийн өөрчлөлт</h3><p>Хэрэгцээт байдлын дундаж үнэлгээ ${use.toFixed(1)}/5.</p>
+  <div class="dumb"><div class="ln"><div class="seg" style="left:${x(Math.min(pre,post))}%;width:${Math.abs(x(post)-x(pre))}%"></div><div class="dot" style="left:${x(pre)}%;background:var(--muted)"></div><div class="dot" style="left:${x(post)}%;background:var(--accent)"></div></div>
+  <div class="ax"><span>1 огт шийдээгүй</span><span>5 бүрэн итгэлтэй</span></div><p class="note" style="margin:0">Саарал — тестийн өмнө, ногоон — дараа</p></div>
+  <h3 style="margin-top:18px">Холландын хэв шинжийн тархалт</h3>`+HEX.split("").map(c=>{const v=cc[c]||0;return `<div class="hb"><span>${CODES[c]}</span><div class="bar"><b style="width:${v/n*100}%"></b></div><b>${v}</b></div>`}).join("")+`</div>
+  <div class="card"><h3>Хамгийн тохирсон чиглэл</h3><p>Сурагч бүрийн 1-р байрын чиглэл.</p>`+tops.map(([id,v])=>`<div class="hb"><span>${esc(nameOf(CAREERS,id))}</span><div class="bar"><b style="width:${v/mx*100}%"></b></div><b>${v}</b></div>`).join("")+
+  (isSample?"":`<div class="nav2"><span></span><button class="btn" id="csv">CSV хуулах</button></div><p class="note" id="csvmsg"></p>`)+`</div></div>`+(isSample?"":mailPanel(all));
+}
+function mailPanel(all){
+  const rows=all.filter(r=>r.reg&&r.reg.email&&r.mail).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const pend=rows.filter(r=>!r.sent);
+  return `<div class="card" style="margin-top:14px"><h3>Тайлан илгээх</h3><p>Тайлан сурагч${"/эцэг эхийн"} имэйл рүү таны Gmail-ээр илгээгдэж, хуулбар нь ${TEACHER} хаяг руу очно.${mcp?"":" <span class=\"warn\">Gmail холболт энэ төхөөрөмж дээр нээгдээгүй байна.</span>"}</p>
+  <div class="nav2" style="margin-top:10px"><span class="muted" style="font-size:14px">${pend.length} тайлан хүлээгдэж байна · ${rows.length-pend.length} илгээсэн</span><button class="btn primary" id="sendall"${pend.length&&mcp?"":" disabled"}>Бүгдийг илгээх (${pend.length})</button></div>
+  <p class="note" id="mailmsg" aria-live="polite"></p>
+  <div class="scroll" style="margin-top:8px"><table class="mailt"><thead><tr><th>Сурагч</th><th>Имэйл</th><th>Огноо</th><th>Төлөв</th></tr></thead><tbody>${rows.length?rows.slice(0,100).map(r=>`<tr><td data-l="Сурагч">${esc(r.reg.name)}${r.reg.cls?" · "+esc(r.reg.cls):""}</td><td data-l="Имэйл">${esc(r.reg.email)}${r.reg.pemail?"<br>"+esc(r.reg.pemail):""}</td><td data-l="Огноо">${esc(String(r.at||"").slice(0,10))}</td><td data-l="Төлөв">${r.sent?`<span class="ok">Илгээсэн</span>`:`<button class="mini" data-send="${esc(r.id)}"${mcp?"":" disabled"}>Илгээх</button>`}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Имэйлтэй хариулт одоогоор алга.</td></tr>`}</tbody></table></div></div>`;
+}
+let mcp=null,sending=false;
+async function sendOne(r){
+  const to=[r.reg.email].concat(r.reg.pemail?[r.reg.pemail]:[]);
+  await mcp.callTool("Gmail","send_message",{to,cc:[TEACHER],subject:r.mail.subject,htmlBody:r.mail.html,body:r.mail.text});
+  const ref=db.doc("responses/"+r._doc);const s=await ref.get();const arr=(s.exists?s.data().attempts||[]:[]).slice();
+  const k=arr.findIndex(a=>a.id===r.id);if(k>-1){arr[k]=Object.assign({},arr[k],{sent:true,sentAt:new Date().toISOString()});await ref.set({attempts:arr})}
+}
+async function sendMany(list){
+  if(sending||!mcp)return;sending=true;const m=document.getElementById("mailmsg");let ok=0,err="";
+  for(const r of list){if(m)m.textContent=`Илгээж байна: ${ok+1}/${list.length} (${r.reg.name})`;
+    try{await sendOne(r);ok++}catch(e){err=e&&e.code==="not_granted"?"Gmail ашиглах зөвшөөрөл өгөөгүй байна.":(e&&e.message)||"алдаа";break}}
+  sending=false;await loadDash();const m2=document.getElementById("mailmsg");if(m2)m2.textContent=ok+" тайлан илгээлээ."+(err?" Зогссон: "+err:"");
+}
+let RATES=[];
+const RSAMPLE=Array.from({length:18},(_,i)=>({overall:[5,4,4,5,3,4][i%6],ease:[5,5,4,4,4,3][i%6],accuracy:[4,4,3,5,4,4][i%6],design:[5,4,5,5,4,4][i%6],nps:[10,9,8,7,9,6,10,5,9][i%9],comment:"",at:""}));
+function rateDash(list,isSample){
+  const n=list.length;const ad=document.getElementById("ratedash");if(!ad)return;
+  if(!n){ad.innerHTML=`<div class="card"><h3>Сайтын үнэлгээ</h3><p>Одоогоор үнэлгээ ирээгүй байна. Сурагчид тайлангийн доор сайтыг үнэлнэ.</p></div>`;return}
+  const av=k=>list.reduce((a,r)=>a+(+r[k]||0),0)/n;
+  const np=list.filter(r=>r.nps>=0),pro=np.filter(r=>r.nps>=9).length,det=np.filter(r=>r.nps<=6).length,nps=np.length?Math.round(100*(pro-det)/np.length):0;
+  const cm=list.filter(r=>r.comment).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,8);
+  ad.innerHTML=(isSample?`<span class="tag">Жишээ үнэлгээ — бодит үнэлгээ ирэхэд солигдоно.</span>`:"")+`<div class="dash2"><div class="card"><h3>Сайтын үнэлгээ</h3><p>${n} хүн үнэлсэн. Дундаж оноо (5-аас).</p>`+
+  RATE.map(([k,t])=>{const v=av(k);return `<div class="hb"><span>${t}</span><div class="bar"><b style="width:${v/5*100}%"></b></div><b>${v.toFixed(1)}</b></div>`}).join("")+
+  `<div class="kpis" style="margin:14px 0 0"><div class="kpi"><b>${nps>0?"+":""}${nps}</b><span>Санал болгох индекс (NPS): ${pro} дэмжигч, ${det} шүүмжлэгч</span></div></div></div>
+  <div class="card"><h3>Сэтгэгдэл</h3>${cm.length?cm.map(r=>`<div class="rcm">${esc(r.comment)}<div class="muted" style="font-size:13px">${"★".repeat(+r.overall||0)} · ${esc(String(r.at||"").slice(0,10))}</div></div>`).join(""):`<p>Сэтгэгдэл одоогоор алга.</p>`}
+  ${isSample?"":`<div class="nav2"><span></span><button class="btn" id="ratecsv">Үнэлгээ CSV хуулах</button></div><p class="note" id="ratecsvmsg"></p>`}</div></div>`;
+}
+async function loadRatings(){
+  if(!db){rateDash(RSAMPLE,true);return}
+  try{const q=await db.collection("ratings").get();const L=[];q.docs.forEach(d=>(d.data().list||[]).forEach(r=>L.push(r)));RATES=L;L.length?rateDash(L,false):rateDash([],false)}
+  catch(e){rateDash(RSAMPLE,true)}
+}
+document.getElementById("ratedash").addEventListener("click",e=>{if(e.target.id!=="ratecsv")return;
+  const f=["at","grade","code","top","quality","overall","ease","accuracy","design","nps","comment"];
+  const csv=[f.join(",")].concat(RATES.map(r=>f.map(k=>'"'+String(r[k]==null?"":r[k]).replace(/"/g,'""')+'"').join(","))).join("\n");
+  const m=document.getElementById("ratecsvmsg");try{navigator.clipboard.writeText(csv).then(()=>m.textContent="CSV хууллаа.",()=>m.textContent="Хуулж чадсангүй.")}catch(err){m.textContent="Хуулж чадсангүй."}});
+rateDash(RSAMPLE,true);
+let realRows=[];
+function showDash(rows,note){if(rows.length){realRows=rows;dash.innerHTML=dashHTML(rows,false)}else{dash.innerHTML=dashHTML(SAMPLE,true)+(note?`<p class="note">${esc(note)}</p>`:"")}}
+showDash([],"Бодит өгөгдлийг ачаалж байна...");
+async function loadDash(){
+  if(!db){showDash([],"Бодит өгөгдөл зөвхөн хуудасны эзэн, засварлагч багшид харагдана.");return}
+  try{const q=await db.collection("responses").get();const rows=[];q.docs.forEach(d=>(d.data().attempts||[]).forEach((a,i)=>rows.push(Object.assign({},a,{_doc:d.id,_i:i}))));showDash(rows,rows.length?"":"Одоогоор хадгалсан хариулт алга.")}
+  catch(e){showDash([],"Бодит өгөгдөл зөвхөн хуудасны эзэн, засварлагч багшид харагдана.")}
+  loadRatings();
+}
+dash.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.id==="sendall"){sendMany(realRows.filter(r=>r.reg&&r.reg.email&&r.mail&&!r.sent));return}
+  if(t.dataset.send){const r=realRows.find(x=>x.id===t.dataset.send);if(r)sendMany([r]);return}
+  if(t.id!=="csv")return;
+  const base=["at","grade","quality","sent","flags","code","cons","top","preConf","postConf","useful","hours","mins","secItems","parent","pAgree","match"];
+  const ext=[...HEX.split("").map(c=>"prof_"+c),...realItems().map(i=>"item_"+i.id),"item_chk",...SKILLS.map(s=>"skill_"+s.id),...SUBJECTS.map(s=>"grade_"+s.id)];
+  const val=(r,k)=>{if(k==="name")return(r.reg||{}).name;if(k==="class")return(r.reg||{}).cls;if(k==="email")return(r.reg||{}).email;if(k==="parent_email")return(r.reg||{}).pemail;if(k.startsWith("prof_"))return(r.prof||{})[k.slice(5)];if(k.startsWith("item_"))return(r.items||{})[k.slice(5)];if(k.startsWith("skill_"))return(r.skills||{})[k.slice(6)];if(k.startsWith("grade_"))return(r.grades||{})[k.slice(6)];return r[k]};
+  const f=["name","class","email","parent_email"].concat(base,ext);
+  const csv=[f.join(",")].concat(realRows.map(r=>f.map(k=>{const v=val(r,k);return '"'+String(Array.isArray(v)?v.join("; "):v==null?"":v).replace(/"/g,'""')+'"'}).join(","))).join("\n");
+  const m=document.getElementById("csvmsg");try{navigator.clipboard.writeText(csv).then(()=>m.textContent="CSV хууллаа. Google Sheets-д буулгана уу.",()=>m.textContent="Хуулж чадсангүй.")}catch(err){m.textContent="Хуулж чадсангүй."}});
+
+/* thresholds */
+const THEMB=[{"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Зураг авалт (дэд бакалавр, 021101)", "dirs": ["media", "design"], "subj": "ЭШ-1: Монгол хэл / Нийгэм судлал / Физик · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Дуу чимээний технологи (дэд бакалавр, 021102)", "dirs": ["media"], "subj": "ЭШ-1: Монгол хэл / Нийгэм судлал / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021102"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Тайзны дэлгэцийн дизайн технологи (дэд бакалавр, 021103)", "dirs": ["design", "media"], "subj": "ЭШ-1: Монгол хэл / Нийгэм судлал / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021103"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "График дизайн (дэд бакалавр, 021105)", "dirs": ["design"], "subj": "ЭШ-1: Математик / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021105"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Анимейшн, мультимедиа дизайн (дэд бакалавр, 021106)", "dirs": ["design", "it"], "subj": "ЭШ-1: Математик / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021106"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Кино, медиа үйлдвэрлэл (дэд бакалавр, 021107)", "dirs": ["media"], "subj": "ЭШ-1: Монгол хэл / Нийгэм судлал / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021107"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Интерьер дизайн (дэд бакалавр, 021204)", "dirs": ["design"], "subj": "ЭШ-1: Математик / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Гар урлал (дэд бакалавр, 021401)", "dirs": ["design"], "subj": "ЭШ-1: Түүх / Нийгэм судлал · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a021401"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Гоо заслын урлаг, технологи (дэд бакалавр, 028803)", "dirs": ["design", "tour"], "subj": "ЭШ-1: Монгол хэл / Нийгэм судлал · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a028803"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Нийлүүлэлтийн сүлжээ, логистик (дэд бакалавр, 041308)", "dirs": ["biz"], "subj": "ЭШ-1: Математик · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a041308"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Геодези (дэд бакалавр, 053201)", "dirs": ["eng", "mine"], "subj": "ЭШ-1: Математик / Физик / Газарзүй · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a053201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цаг уур судлал (дэд бакалавр, 053210)", "dirs": ["agri"], "subj": "ЭШ-1: Математик / Физик / Газарзүй · ЭШ-2: Нийгэм судлал / Англи хэл / Монгол хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a053210"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Химийн лабораторийн техникч (дэд бакалавр, 058805)", "dirs": ["mine", "eng"], "subj": "ЭШ-1: Хими / Математик · ЭШ-2: Физик / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a058805"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Компьютерын сүлжээ (дэд бакалавр, 061201)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Кибер аюулгүй байдал (дэд бакалавр, 061202)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061202"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мультимедиа технологи (дэд бакалавр, 061203)", "dirs": ["it", "design"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061203"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Өгөгдлийн ухаан (дэд бакалавр, 061204)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Компьютерын ухаан (дэд бакалавр, 061301)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061301"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Программ хангамж (дэд бакалавр, 061302)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061302"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мэдээллийн систем (дэд бакалавр, 061303)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061303"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мэдээллийн технологи (дэд бакалавр, 061304)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061304"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "IoT / Юмсын интернэт технологи (дэд бакалавр, 061901)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a061901"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Химийн инженерчлэл (дэд бакалавр, 071101)", "dirs": ["eng"], "subj": "ЭШ-1: Хими / Математик · ЭШ-2: Физик / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хүрээлэн буй орчны инженерчлэл (дэд бакалавр, 071201)", "dirs": ["eng", "agri"], "subj": "ЭШ-1: Хими / Математик / Физик · ЭШ-2: Англи хэл / Биологи", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Бэлчээр хамгаалал, нөхөн сэргээлт (дэд бакалавр, 071202)", "dirs": ["agri"], "subj": "ЭШ-1: Математик / Биологи / Хими · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071202"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хүрээлэн буй орчны хяналт үнэлгээ (дэд бакалавр, 071203)", "dirs": ["agri"], "subj": "ЭШ-1: Математик / Биологи · ЭШ-2: Хими / Нийгэм судлал", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071203"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Экологийн технологи (дэд бакалавр, 071204)", "dirs": ["agri", "eng"], "subj": "ЭШ-1: Математик / Биологи / Хими · ЭШ-2: Англи хэл / Газарзүй", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Сэргээгдэх эрчим хүч (дэд бакалавр, 071301)", "dirs": ["eng", "mine"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071301"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Дулааны цахилгаан станцын инженерчлэл (дэд бакалавр, 071303)", "dirs": ["eng", "mine"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071303"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хөргөлтийн технологи ба кондиционерийн систем (дэд бакалавр, 071308)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071308"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цахилгааны инженерчлэл (дэд бакалавр, 071309)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071309"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цахилгаан хангамж (дэд бакалавр, 071310)", "dirs": ["eng", "mine"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071310"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цөмийн инженерчлэл (дэд бакалавр, 071312)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071312"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Электроникийн инженерчлэл (дэд бакалавр, 071401)", "dirs": ["eng", "it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071401"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Үйлдвэрлэлийн автоматжуулалт (дэд бакалавр, 071402)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071402"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Төмөр замын автоматик ба телемеханик, холбоо (дэд бакалавр, 071403)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071403"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Компьютерын инженерчлэл (дэд бакалавр, 071404)", "dirs": ["it", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071404"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Холбооны технологи (дэд бакалавр, 071406)", "dirs": ["it", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071406"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мэдээлэл холбооны сүлжээний инженерчлэл (дэд бакалавр, 071407)", "dirs": ["it"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071407"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Утасгүй холбооны инженерчлэл (дэд бакалавр, 071408)", "dirs": ["it", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071408"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Механик инженерчлэл (дэд бакалавр, 071501)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071501"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Металлурги, металлын технологи (дэд бакалавр, 071502)", "dirs": ["mine", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071502"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Гидромеханик инженерчлэл (дэд бакалавр, 071510)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071510"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Авто инженерчлэл (дэд бакалавр, 071601)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071601"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Нисэх техникийн механик (дэд бакалавр, 071604)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071604"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Зүтгүүр, зүтгүүрийн аж ахуй (дэд бакалавр, 071606)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071606"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Вагон, вагоны аж ахуй (дэд бакалавр, 071607)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071607"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Төмөр замын барилга, зам, замын аж ахуй (дэд бакалавр, 071608)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071608"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Төмөр замын машин ашиглалт (дэд бакалавр, 071609)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a071609"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хоол зүй, шим судлал (дэд бакалавр, 072102)", "dirs": ["health", "tour"], "subj": "ЭШ-1: Математик / Хими · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072102"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хүнсний чанар, аюулгүй байдал (дэд бакалавр, 072103)", "dirs": ["agri", "health"], "subj": "ЭШ-1: Математик / Хими · ЭШ-2: Нийгэм судлал / Англи хэл / Биологи", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072103"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Материал судлал, инженерчлэл (дэд бакалавр, 072201)", "dirs": ["eng"], "subj": "ЭШ-1: Хими / Физик / Математик · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хэвлэл, медиа үйлдвэрлэлийн технологи (дэд бакалавр, 072203)", "dirs": ["media", "design"], "subj": "ЭШ-1: Математик / Нийгэм судлал · ЭШ-2: Физик / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072203"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мод боловсруулах үйлдвэрлэлийн технологи (дэд бакалавр, 072204)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Нийгэм судлал · ЭШ-2: Физик / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Бараа, түүхий эдийн судлал, технологи (дэд бакалавр, 072205)", "dirs": ["biz"], "subj": "ЭШ-1: Математик / Физик / Биологи · ЭШ-2: Хими / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072205"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хувцас үйлдвэрлэлийн технологи, загвар зохион бүтээлт (дэд бакалавр, 072301)", "dirs": ["design"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072301"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Арьс боловсруулалт, үйлдвэрлэлийн технологи (дэд бакалавр, 072302)", "dirs": ["eng", "agri"], "subj": "ЭШ-1: Математик / Нийгэм судлал · ЭШ-2: Хими / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072302"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Текстилийн инженерчлэл (дэд бакалавр, 072303)", "dirs": ["eng", "design"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072303"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Уул уурхайн ашиглалтын технологи (дэд бакалавр, 072401)", "dirs": ["mine"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Англи хэл / Газарзүй", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072401"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Ашигт малтмалын баяжуулалтын технологи (дэд бакалавр, 072404)", "dirs": ["mine"], "subj": "ЭШ-1: Хими / Физик / Математик · ЭШ-2: Газарзүй / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072404"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Өрөмдлөгийн инженерчлэл (дэд бакалавр, 072405)", "dirs": ["mine"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072405"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Газрын тосны инженерчлэл (дэд бакалавр, 072406)", "dirs": ["mine", "eng"], "subj": "ЭШ-1: Математик / Физик / Хими · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072406"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хийн инженерчлэл (дэд бакалавр, 072408)", "dirs": ["mine", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a072408"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Архитектур (дэд бакалавр, 073104)", "dirs": ["design", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a073104"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Барилгын инженерчлэл (дэд бакалавр, 073204)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a073204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Нано шинжлэх ухаан, инженерчлэл (дэд бакалавр, 078801)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Хими · ЭШ-2: Физик / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a078801"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Био-инженерчлэл (дэд бакалавр, 078804)", "dirs": ["eng", "health"], "subj": "ЭШ-1: Математик / Физик / Биологи · ЭШ-2: Хими / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a078804"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Робот ба хиймэл оюун ухаан (дэд бакалавр, 078806)", "dirs": ["it", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a078806"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Эмнэлгийн тоног төхөөрөмжийн ашиглалт (дэд бакалавр, 078810)", "dirs": ["health", "eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Нийгэм судлал / Англи хэл", "score": "490 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a078810"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цахилгаан электроник (дэд бакалавр, 078813)", "dirs": ["eng"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Англи хэл / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a078813"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мал аж ахуй (дэд бакалавр, 081101)", "dirs": ["agri"], "subj": "ЭШ-1: Хими / Биологи / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a081101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Агрономи (дэд бакалавр, 081109)", "dirs": ["agri"], "subj": "ЭШ-1: Хими / Математик / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a081109"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Жимс ногооны аж ахуй (дэд бакалавр, 081201)", "dirs": ["agri"], "subj": "ЭШ-1: Хими / Биологи / Газарзүй · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a081201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цэцэрлэгжүүлэлт, цэцгийн аж ахуй (дэд бакалавр, 081202)", "dirs": ["agri", "design"], "subj": "ЭШ-1: Газарзүй / Математик · ЭШ-2: Биологи / Нийгэм судлал", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a081202"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Ойн аж ахуй (дэд бакалавр, 082101)", "dirs": ["agri"], "subj": "ЭШ-1: Хими / Биологи / Физик · ЭШ-2: Математик / Нийгэм судлал", "score": "440 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a082101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мал эмнэлэг (дэд бакалавр, 084101)", "dirs": ["agri"], "subj": "ЭШ-1: Биологи / Математик · ЭШ-2: Хими / Нийгэм судлал / Англи хэл", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a084101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Нүүр амны техникч (дэд бакалавр, 091102)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091102"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Нүүр амны эрүүл ахуйч (дэд бакалавр, 091103)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091103"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Анагаах ухаан (дэд бакалавр, 091201)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Математик · ЭШ-2: Биологи / Физик", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Сувилахуй (дэд бакалавр, 091301)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "410 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091301"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Эх барихуй (дэд бакалавр, 091302)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "410 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091302"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Дүрс оношилгооны технологи (дэд бакалавр, 091402)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Математик · ЭШ-2: Биологи / Физик", "score": "440 / 440", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091402"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Эмнэлзүйн лабораторийн технологи (дэд бакалавр, 091403)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "410 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091403"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Протез, ортопедын техникч (дэд бакалавр, 091505)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "440 / 410", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091505"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Эм найруулагч (дэд бакалавр, 091602)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "410 / 410", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091602"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Уламжлалт анагаах ухааны сувилахуй (дэд бакалавр, 091702)", "dirs": ["health"], "subj": "ЭШ-1: Хими / Биологи · ЭШ-2: Ур чадварын шалгалт", "score": "410 / 410", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a091702"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Морин спорт (дэд бакалавр, 101403)", "dirs": ["tour"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a101403"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Аялал жуулчлал (дэд бакалавр, 101501)", "dirs": ["tour"], "subj": "ЭШ-1: Газарзүй / Математик / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a101501"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хуурай замын цэргийн сургалт (дэд бакалавр, 103101)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Агаарын цэргийн сургалт (дэд бакалавр, 103102)", "dirs": ["law", "eng"], "subj": "ЭШ-1: Физик / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103102"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Кибер аюулгүй байдлын цэргийн сургалт (дэд бакалавр, 103103)", "dirs": ["it", "law"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103103"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Барилга-инженерийн цэргийн сургалт (дэд бакалавр, 103104)", "dirs": ["eng", "law"], "subj": "ЭШ-1: Математик / Физик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103104"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Батлан хамгаалах (дэд бакалавр, 103105)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 490", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103105"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Цагдаа судлал (дэд бакалавр, 103201)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103201"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Шүүхийн шийдвэр гүйцэтгэл (дэд бакалавр, 103202)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103202"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Мөрдөх алба (дэд бакалавр, 103203)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103203"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Шинжлэн магадлах ухаан (дэд бакалавр, 103204)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103204"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Онцгой байдал-гамшиг судлал (дэд бакалавр, 103205)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103205"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Шалган нэвтрүүлэх алба (дэд бакалавр, 103206)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103206"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Гэмт явдал судлал (дэд бакалавр, 103207)", "dirs": ["law", "social"], "subj": "ЭШ-1: Нийгэм судлал · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103207"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хувийн аюулгүй байдал (дэд бакалавр, 103211)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Математик · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103211"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хил судлал (дэд бакалавр, 103902)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103902"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Дотоодын цэрэг судлал (дэд бакалавр, 103903)", "dirs": ["law"], "subj": "ЭШ-1: Нийгэм судлал / Монгол хэл / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103903"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Хил хамгаалалтын инженерийн байгууламж, техник хэрэгслийн ашиглалт (дэд бакалавр, 103904)", "dirs": ["law", "eng"], "subj": "ЭШ-1: Нийгэм судлал / Математик / Англи хэл · ЭШ-2: Ур чадварын шалгалт", "score": "450 / 500", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103904"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Экологийн аюулгүй байдал (дэд бакалавр, 103906)", "dirs": ["law", "agri"], "subj": "ЭШ-1: Хими · ЭШ-2: Физик / Газарзүй", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a103906"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Тээврийн үйлчилгээ (дэд бакалавр, 104101)", "dirs": ["tour", "biz"], "subj": "ЭШ-1: Нийгэм судлал · ЭШ-2: Монгол хэл / Англи хэл", "score": "450 / 450", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a104101"}, {"uni": "УБ дахь бүх дээд сургууль", "own": "", "prog": "Агаарын тээврийн үйлчилгээ (дэд бакалавр, 104102)", "dirs": ["tour"], "subj": "ЭШ-1: Англи хэл / Нийгэм судлал · ЭШ-2: Ур чадварын шалгалт", "score": "490 / 480", "year": "2026–2027", "src": "https://www.yolo.mn/news/12147", "id": "a104102"}, {"uni": "АШУҮИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна", "dirs": ["health"], "subj": "", "score": "440–490", "year": "2025–2026", "src": "https://news.mn/r/2800532/", "id": "ashuuis25"}, {"uni": "Томоохон их, дээд сургуулиуд (ерөнхий)", "own": "", "prog": "Бакалавр", "dirs": ["all"], "subj": "", "score": "450–500", "year": "2026–2027", "src": "https://updown.mn/922389.html", "id": "g2026"}, {"uni": "Орон нутгийн салбар сургууль (ерөнхий)", "own": "", "prog": "Дэд бакалавр, бакалавр", "dirs": ["all"], "subj": "", "score": "430", "year": "2026–2027", "src": "https://updown.mn/922389.html", "id": "g2026local"}, {"uni": "ХААИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна", "dirs": ["agri"], "subj": "", "score": "450–480", "year": "2024–2025", "src": "http://times.mn/abj", "id": "haais24"}, {"uni": "МУБИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна", "dirs": ["teach", "social"], "subj": "", "score": "420–480", "year": "2024–2025", "src": "http://times.mn/abj", "id": "mubis24"}, {"uni": "МУИС (Улаанбаатар)", "own": "Улсын", "prog": "Бакалаврын бүх хөтөлбөр", "dirs": ["it", "eng", "law", "biz", "media", "social", "tour"], "subj": "Суурь, дагалдах шалгалт тус бүр", "score": "490", "year": "2025–2026", "src": "https://news.mn/r/2797170/", "id": "muis25"}, {"uni": "МУИС (орон нутгийн салбар)", "own": "Улсын", "prog": "Бакалаврын хөтөлбөр", "dirs": ["it", "law", "biz", "media", "social", "tour"], "subj": "", "score": "430", "year": "2025–2026", "src": "https://news.mn/r/2797170/", "id": "muis25local"}, {"uni": "СЭЗИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна (дундаж оноо)", "dirs": ["biz"], "subj": "", "score": "510–650", "year": "2025–2026", "src": "https://news.mn/r/2800532/", "id": "sezis25"}, {"uni": "ШУТИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна", "dirs": ["it", "eng", "mine", "design"], "subj": "", "score": "450–480", "year": "2024–2025", "src": "http://times.mn/abj", "id": "shutis24"}, {"uni": "СУИС", "own": "Улсын", "prog": "Хөтөлбөрөөс хамаарна", "dirs": ["design", "media"], "subj": "Ур чадварын шалгалттай хөтөлбөрүүд бий", "score": "440–480", "year": "2024–2025", "src": "http://times.mn/abj", "id": "suis24"}];
+const GENERAL="2026–2027 оны хичээлийн жилд Боловсролын яамнаас томоохон их, дээд сургуулийн бакалаврын хөтөлбөрт 450–500, орон нутгийн салбар сургуульд 430 оноо гэж тогтоосон.";
+let TH=[],thDb=false,thEdit=null;
+const dirName=id=>id==="all"?"Бүх чиглэл":nameOf(CAREERS,id);
+const thRank=r=>(r.dirs||[]).includes("all")?0:/^УБ дахь/.test(r.uni||"")?2:1;
+function thFor(cid){return TH.filter(r=>(r.dirs||[]).some(d=>d===cid||d==="all")).sort((a,b)=>thRank(a)-thRank(b)||String(a.uni).localeCompare(String(b.uni))||String(a.prog).localeCompare(String(b.prog)))}
+function thLine(r){return `${esc(r.uni)}${r.own?" ("+esc(r.own)+")":""}${r.prog?" · "+esc(r.prog):""}: <b>${esc(r.score)}</b>${r.subj?" · "+esc(r.subj):""}${r.year?" · "+esc(r.year):""}`}
+function thHTML(cid){const rows=thFor(cid);
+  if(!rows.length)return `<dt>Элсэлтийн босго</dt><dd>${GENERAL}</dd>`;
+  return `<dt>Элсэлтийн босго</dt><dd><ul>${rows.slice(0,8).map(r=>"<li>"+thLine(r)+"</li>").join("")}</ul>${rows.length>8?`<span class="muted" style="font-size:13.5px">+${rows.length-8} хөтөлбөр «Элсэлтийн босго оноо» хэсэгт</span>`:""}</dd>`}
+const thBody=document.getElementById("thbody"),thMsg=document.getElementById("thmsg"),thDir=document.getElementById("thdir"),thQ=document.getElementById("thq");
+thDir.innerHTML='<option value="">Бүх чиглэл</option>'+CAREERS.map(c=>`<option value="${c.id}">${c.n}</option>`).join("");
+document.getElementById("thdirs").innerHTML=[{id:"all",n:"Бүх чиглэл"}].concat(CAREERS).map(c=>`<label class="ck"><input type="checkbox" value="${c.id}"> ${c.n}</label>`).join("");
+function renderTH(){
+  const d=thDir.value,q=thQ.value.trim().toLowerCase();
+  const rows=(d?thFor(d):TH.slice().sort((a,b)=>String(a.uni).localeCompare(String(b.uni)))).filter(r=>!q||[r.uni,r.prog,r.subj].join(" ").toLowerCase().includes(q));
+  document.getElementById("thcount").textContent=TH.length?rows.length+" / "+TH.length+" мөр":"";
+  thBody.innerHTML=rows.length?rows.map(r=>`<tr><td data-l="Сургууль">${esc(r.uni)}</td><td data-l="Өмч">${esc(r.own)}</td><td data-l="Хөтөлбөр">${esc(r.prog)}</td><td data-l="Чиглэл">${(r.dirs||[]).map(x=>esc(dirName(x))).join(", ")}</td><td data-l="Шалгалт">${esc(r.subj)}</td><td data-l="Босго" class="sc">${esc(r.score)}</td><td data-l="Он">${esc(r.year)}</td><td data-l="Эх сурвалж">${/^https:\/\//.test(r.src||"")?`<a href="${esc(r.src)}" target="_blank" rel="noopener">холбоос</a>`:esc(r.src)}</td><td data-l=""><button class="mini" data-ed="${esc(r.id)}">Засах</button><button class="mini" data-del="${esc(r.id)}">Устгах</button></td></tr>`).join("")
+    :`<tr><td colspan="9" class="muted">${TH.length?"Шүүлтэд тохирох мөр алга.":thDb?"Одоогоор мэдээлэл оруулаагүй байна.":"Мэдээллийг ачаалж байна..."}</td></tr>`;
+}
+thDir.addEventListener("change",renderTH);thQ.addEventListener("input",renderTH);
+const F=id=>document.getElementById(id);
+function fillForm(r){thEdit=r?r.id:null;F("fu").value=r?r.uni||"":"";F("fo").value=r?r.own||"Улсын":"Улсын";F("fp").value=r?r.prog||"":"";F("fs").value=r?r.subj||"":"";F("fsc").value=r?r.score||"":"";F("fy").value=r?r.year||"":"";F("fsrc").value=r?r.src||"":"";
+  document.querySelectorAll("#thdirs input").forEach(i=>i.checked=!!r&&(r.dirs||[]).includes(i.value));F("thsave").textContent=r?"Өөрчлөлт хадгалах":"Нэмэх"}
+async function thWrite(id,data){if(!db){thMsg.textContent="Өгөгдлийн сан энэ төхөөрөмж дээр нээгдээгүй байна.";return false}
+  try{if(data)await db.doc("thresholds/"+id).set(data);else await db.doc("thresholds/"+id).delete();return true}
+  catch(e){thMsg.textContent="Хадгалж чадсангүй. Зөвхөн хуудасны эзэн, засварлагч багш өөрчилнө.";return false}}
+const newId=()=>"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+document.getElementById("thform").addEventListener("submit",async e=>{e.preventDefault();
+  const dirs=[...document.querySelectorAll("#thdirs input:checked")].map(i=>i.value);
+  const r={uni:F("fu").value.trim(),own:F("fo").value,prog:F("fp").value.trim(),dirs,subj:F("fs").value.trim(),score:F("fsc").value.trim(),year:F("fy").value.trim(),src:F("fsrc").value.trim()};
+  if(!r.uni||!r.score||!dirs.length){thMsg.textContent="Сургууль, босго оноо, дор хаяж нэг чиглэл заавал.";return}
+  if(await thWrite(thEdit||newId(),r)){thMsg.textContent="Хадгаллаа.";fillForm(null)}});
+F("thclear").addEventListener("click",()=>{fillForm(null);thMsg.textContent=""});
+thBody.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.ed){fillForm(TH.find(r=>r.id===t.dataset.ed));document.getElementById("thedit").open=true;F("fu").focus()}
+  if(t.dataset.del){if(t.dataset.sure){if(await thWrite(t.dataset.del,null))thMsg.textContent="Устгалаа."}else{t.dataset.sure="1";t.textContent="Итгэлтэй юу?"}}});
+function dirIds(s){return String(s||"").split(/[;,]/).map(x=>x.trim()).filter(Boolean).map(x=>{const l=x.toLowerCase();if(l==="all"||l.startsWith("бүх"))return"all";const c=CAREERS.find(c=>c.id===l||c.n.toLowerCase()===l||c.n.toLowerCase().startsWith(l));return c?c.id:null}).filter(Boolean)}
+F("thimport").addEventListener("click",async()=>{
+  const lines=F("thpaste").value.split(/\r?\n/).map(l=>l.split("\t")).filter(c=>c.length>=6&&c[0].trim()&&!/^сургууль$/i.test(c[0].trim()));
+  if(!lines.length){thMsg.textContent="Мөр олдсонгүй. Google Sheets-ээс 8 баганатай хүснэгт хуулж буулгана уу.";return}
+  let ok=0,bad=0;for(const c of lines){const dirs=dirIds(c[3]);if(!dirs.length){bad++;continue}
+    const r={uni:c[0].trim(),own:/хув/i.test(c[1])?"Хувийн":"Улсын",prog:(c[2]||"").trim(),dirs,subj:(c[4]||"").trim(),score:(c[5]||"").trim(),year:(c[6]||"").trim(),src:(c[7]||"").trim()};
+    if(await thWrite(newId(),r))ok++;else break}
+  thMsg.textContent=ok+" мөр нэмлээ"+(bad?", чиглэл танигдаагүй "+bad+" мөр алгаслаа.":".");if(ok)F("thpaste").value=""});
+renderTH();
+/* ЭЕШ сорилго */
+const EXSRC2024="https://math6000test.mn/eesh2024.html";
+const K24={A:"EDCAADCBDEAACDEAACBBDEDAACDEAACBDEAA",B:"BCDCBDEDAACDEAADCBDEDAACBDCBDEAACBDE",C:"BCDCBAAEDCAAEDCBCDEAADCBCDEAADCBCDEA",D:"ACBDEDCBCBCDCDAACDEAADCBBCDEAADCBCDE"};
+const P24={A:[["2.1",{a:"3",b:"7",c:"1",d:"4",e:"7",f:"1",g:"1",h:"4"}],["2.2",{a:"5",bc:"11",d:"8",ef:"10",gh:"33"}],["2.3",{a:"6",bc:"24",de:"92",fg:"11"}]],
+ B:[["2.1",{a:"1",b:"2",c:"1",d:"5",e:"8",f:"1",g:"1",h:"5"}],["2.2",{a:"8",bc:"11",d:"7",ef:"12",gh:"55"}],["2.3",{a:"4",bc:"16",de:"11",fg:"15"}]],
+ C:[["2.1",{a:"3",b:"7",c:"1",d:"4",e:"7",f:"1",g:"1",h:"4"}],["2.2",{a:"8",bc:"11",d:"7",ef:"12",gh:"55"}],["2.3",{a:"6",bc:"24",de:"92",fg:"11"}]],
+ D:[["2.1",{a:"1",b:"2",c:"1",d:"5",e:"8",f:"1",g:"1",h:"5"}],["2.2",{a:"5",bc:"11",d:"8",ef:"10",gh:"33"}],["2.3",{a:"4",bc:"16",de:"11",fg:"15"}]]};
+const SCH="8x1,20x2,8x3";
+const BUILT=[
+ ...["A","B","C","D"].map(v=>({id:"e24"+v,sub:"Математик",t:"ЭШ 2024 · "+v+" хувилбар",src:EXSRC2024,key:K24[v],sch:SCH,p2:P24[v],note:"Түлхүүр: БҮТ-ийн «Математик 2024 – Элсэлтийн шалгалтын хариу». 2-р хэсгийн 2.4 бодлогын хариу олдоогүй тул оруулаагүй."})),
+ {id:"e25A",sub:"Математик",t:"ЭШ 2025 · A хувилбар (1–23)",src:"https://eec.mn/tasks",key:"BADBBECADBADAEBDADADEDA-------------",sch:SCH,p2:[],note:"Даалгавар, түлхүүр: БҮТ-ийн «Шалгалтын сан». Албан эх сурвалжид 24–36-р даалгаврын хариу ороогүй тул 1–23-ыг дүгнэнэ."},
+ {id:"m24A",sub:"Монгол хэл",t:"ЭШ 2024 · A хувилбар",key:"AEDCBCDEAACBDEADCEDBCDEAADCBCBDEAADCEDAC",sch:"40x1",cnt:true,min:80,p2:[["2.1", {"a": "3", "b": "4", "c": "1", "d": "4", "e": "2"}], ["2.2", {"a": "1", "b": "2", "c": "4"}]],note:"Түлхүүр: БҮТ-ийн «Монгол хэл 2024 – Элсэлтийн шалгалтын хариу». Онооны хуваарь түлхүүрт байхгүй тул 40 сонгох даалгаврыг зөв хариултын тоогоор, 2-р хэсгийн харгалзуулах даалгавар (2.1, 2.2-ын a–c)-ыг нүдээр дүгнэнэ. Даалгаврын цаасан хувилбарыг багшаас авна."},
+ {id:"m24B",sub:"Монгол хэл",t:"ЭШ 2024 · B хувилбар",key:"ACDEBCDEADCBCDEACDEADCBCDEAACCBBDDEADCBD",sch:"40x1",cnt:true,min:80,p2:[["2.1", {"a": "1", "b": "2", "c": "4", "d": "4", "e": "3"}], ["2.2", {"a": "4", "b": "1", "c": "2"}]],note:"Түлхүүр: БҮТ-ийн «Монгол хэл 2024 – Элсэлтийн шалгалтын хариу». Онооны хуваарь түлхүүрт байхгүй тул 40 сонгох даалгаврыг зөв хариултын тоогоор, 2-р хэсгийн харгалзуулах даалгавар (2.1, 2.2-ын a–c)-ыг нүдээр дүгнэнэ. Даалгаврын цаасан хувилбарыг багшаас авна."},
+ {id:"m24C",sub:"Монгол хэл",t:"ЭШ 2024 · C хувилбар",key:"BCDEAACDEDAACDBCBCDEAADCEDBCDAAEDCAEDCAE",sch:"40x1",cnt:true,min:80,p2:[["2.1", {"a": "1", "b": "2", "c": "4", "d": "4", "e": "3"}], ["2.2", {"a": "4", "b": "1", "c": "2"}]],note:"Түлхүүр: БҮТ-ийн «Монгол хэл 2024 – Элсэлтийн шалгалтын хариу». Онооны хуваарь түлхүүрт байхгүй тул 40 сонгох даалгаврыг зөв хариултын тоогоор, 2-р хэсгийн харгалзуулах даалгавар (2.1, 2.2-ын a–c)-ыг нүдээр дүгнэнэ. Даалгаврын цаасан хувилбарыг багшаас авна."},
+ {id:"m24D",sub:"Монгол хэл",t:"ЭШ 2024 · D хувилбар",key:"BCDAAEDCBCDAAEDCDEDCBBBEBEAEADEDCAEDCBDE",sch:"40x1",cnt:true,min:80,p2:[["2.1", {"a": "3", "b": "4", "c": "1", "d": "4", "e": "2"}], ["2.2", {"a": "1", "b": "2", "c": "4"}]],note:"Түлхүүр: БҮТ-ийн «Монгол хэл 2024 – Элсэлтийн шалгалтын хариу». Онооны хуваарь түлхүүрт байхгүй тул 40 сонгох даалгаврыг зөв хариултын тоогоор, 2-р хэсгийн харгалзуулах даалгавар (2.1, 2.2-ын a–c)-ыг нүдээр дүгнэнэ. Даалгаврын цаасан хувилбарыг багшаас авна."},
+ {"id": "en0", "sub": "Англи хэл", "t": "ЭШ 2024 · A хувилбар", "src": "https://eec.mn/tasks", "key": "EDACDBEDACBDECAEAACBDEBBBBDEDDEACDBDEAEDEACBDAE", "pts": "11111122222222223311111111122213312222111111333", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "en1", "sub": "Англи хэл", "t": "ЭШ 2024 · B хувилбар", "src": "https://eec.mn/tasks", "key": "ACBEADCBDCEAC---CBCBDE---DEBAACDEACBEDACBDEA----", "pts": "111111222222200033111100011222233222221111110000", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "en2", "sub": "Англи хэл", "t": "ЭШ 2025 · A хувилбар", "src": "https://eec.mn/tasks", "key": "BCDEACEDABCDAABEBEAB-DEBE-----BEBDCEDBCCEAEA--E", "pts": "11111111122223331111011110000033322233111111002", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "en3", "sub": "Англи хэл", "t": "ЭШ 2025 · B хувилбар", "src": "https://eec.mn/tasks", "key": "ABCADEABDCCDCADDEDABAADBA-----EEAAADECAAEDED--A", "pts": "11111111122223331111111110000033322233111111002", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "ru4", "sub": "Орос хэл", "t": "ЭШ 2024 · А хувилбар", "src": "https://eec.mn/tasks", "key": "AEDCBCDEAACBDE-AEDCBCDEAACBEEACDEACBCABED", "pts": "11111112333333011111111111113333333333333", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "ru5", "sub": "Орос хэл", "t": "ЭШ 2024 · Б хувилбар", "src": "https://eec.mn/tasks", "key": "DCBDCBCDAAEDCBCDAAEDCBCDEAADCBCDEAACDCABE", "pts": "11111112333333111111111111113333333333333", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "ru6", "sub": "Орос хэл", "t": "ЭШ 2025 · А хувилбар", "src": "https://eec.mn/tasks", "key": "B-CDBEBDDABDAEABADBCECDEEDBCBDABDECD", "pts": "101222222333221111112222222223332222", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "ru7", "sub": "Орос хэл", "t": "ЭШ 2025 · Б хувилбар (1–26)", "src": "https://eec.mn/tasks", "key": "DBCADEEBDACBAEBDAAECDBCEAA-----------", "pts": "1112222223332211111122222100000000000", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "hi8", "sub": "Түүх", "t": "ЭШ 2024 · A хувилбар", "src": "https://eec.mn/tasks", "key": "ACDBEAACBDEDACDEABBDEEDAACDEACBBDAEDCDAEDCBDEADECBDEACCB", "pts": "12121121111112211211212122121122111112121121112212111211", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "hi9", "sub": "Түүх", "t": "ЭШ 2024 · B хувилбар", "src": "https://eec.mn/tasks", "key": "EEACBCBDACECDEADCBCDEACBBDEAACBBDEEAADECBAEDCAEDBEBEAEAD", "pts": "12121121111112211211212122121122111112121121112212111211", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "hi10", "sub": "Түүх", "t": "ЭШ 2025 · A хувилбар (1–25)", "src": "https://eec.mn/tasks", "key": "ADEBEACEBEDEBEDABCDBEDEED-------------------", "pts": "12111221121212111212211120000000000000000000", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "so11", "sub": "Нийгэм судлал", "t": "ЭШ 2024 · A хувилбар", "src": "https://eec.mn/tasks", "key": "EDCDEACBDECBDEAACDEAACBDEAACDEAACBBCDEAADCBEDAACDEAACDED", "pts": "11111221211122112211121122211222211211112222112111222121", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "so12", "sub": "Нийгэм судлал", "t": "ЭШ 2024 · Б хувилбар", "src": "https://eec.mn/tasks", "key": "ACDECBCBDEAACDEACDEBCBDEAADCBDEAADCBDEAACDEAADCBDEDCBDEA", "pts": "11121221211112112211121122211222211211112222112111222121", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "so13", "sub": "Нийгэм судлал", "t": "ЭШ 2025 · А хувилбар", "src": "https://eec.mn/tasks", "key": "CDADCBEAEBADCCEBAADBDCEDADBAACBABACECABEDBDEEDCDBADEABED", "pts": "11221122211112211111112112121112221121121221112111121222", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {"id": "so14", "sub": "Нийгэм судлал", "t": "ЭШ 2025 · Б хувилбар", "src": "https://eec.mn/tasks", "key": "ABCADEEBDACBAEBDABEBEBDEABABDCDEDDADCDA-CACACECAACEDACEE", "pts": "11221122211112211111112112121112221221101221122111121222", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks). Санд хариугүй даалгаврыг дүгнэхгүй."},
+ {"id": "bi15", "sub": "Биологи", "t": "ЭШ 2026", "src": "https://eec.mn/tasks", "key": "ACCBCACBDBADAEDADAEADEABACDECEBEBABDACDDADEDCACDED", "pts": "11122212222211222211221211212112112122121112112121", "p2": [], "min": 80, "note": "Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (eec.mn/tasks)."},
+ {id:"f24A",sub:"Физик",t:"ЭШ 2024 · A хувилбар",src:"https://eec.mn/tasks",key:"EDCBCDAAEDCBCDEAACBDEAACDEBBCBCDAAEDCBCDEAADCB",pts:"2222121212212212122121212121222222122122211212",p2:[],note:"Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (Физик-2024). 46 сонгох даалгавар, нийт 76 оноо."},
+ {id:"f24B",sub:"Физик",t:"ЭШ 2024 · B хувилбар",src:"https://eec.mn/tasks",key:"EDCBCDAADCBCDEAADCBCDAAEDCBCDAAEDCBCDAAEDCDEDC",pts:"2222121212212212122121212121222222121122211212",p2:[],note:"Даалгавар, түлхүүр, оноо: БҮТ-ийн «Шалгалтын сан» (Физик-2024-B). 46 сонгох даалгавар, нийт 75 оноо. 2-р хэсэг ороогүй."}];
+let EXT=[],ex={id:"",ans:{},p2:{},graded:false,t:6000,run:false};let exTick=null;
+try{const sv=JSON.parse(localStorage.getItem("ex_state")||"null");if(sv&&sv.id)ex=Object.assign(ex,sv,{run:false})}catch(e){}
+const exSave=()=>{try{localStorage.setItem("ex_state",JSON.stringify(Object.assign({},ex,{run:false})))}catch(e){}};
+const allTests=()=>BUILT.concat(EXT);
+const curT=()=>allTests().find(t=>t.id===ex.id)||allTests()[0];
+function pts(sch,n){const a=[];String(sch||SCH).split(",").forEach(p=>{const m=p.trim().match(/^(\d+)\s*[x×]\s*(\d+)$/);if(m)for(let i=0;i<+m[1];i++)a.push(+m[2])});while(a.length<n)a.push(a[a.length-1]||1);return a}
+const exSel=document.getElementById("exsel"),exSheet=document.getElementById("exsheet");
+function exOptions(){const c=curT(),subs=[...new Set(allTests().map(t=>t.sub||"Математик"))];exSel.innerHTML=subs.map(s=>`<optgroup label="${esc(s)}">`+allTests().filter(t=>(t.sub||"Математик")===s).map(t=>`<option value="${esc(t.id)}"${t.id===c.id?" selected":""}>${esc(s+" · "+t.t)}</option>`).join("")+"</optgroup>").join("")}
+const NQ=t=>Math.max(1,(t.key||"").length);
+const PT=t=>t.pts?String(t.pts).split("").map(Number):pts(t.sch,NQ(t));
+function exRender(){
+  const t=curT();ex.id=t.id;const key=(t.key||"").toUpperCase(),P=PT(t),N=NQ(t);
+  const src=document.getElementById("exsrc");if(/^https:\/\//.test(t.src||"")){src.href=t.src;src.hidden=false}else src.hidden=true;
+  document.getElementById("exinfo").textContent=(t.note||"")+(t.cnt?"":t.pts?" Даалгавар бүрийн оноог хуудсан дээр харуулав.":" Оноо: 1–8 тус бүр "+P[0]+", 9–28 тус бүр "+P[8]+", 29–36 тус бүр "+P[35]+" оноо.");
+  document.getElementById("exh2").textContent="ЭЕШ-ын сорилго: "+(t.sub||"Математик").toLowerCase();
+  let h=`<h3>1-р хэсэг. Сонгох даалгавар</h3><div class="mcg">`;
+  for(let i=0;i<N;i++){const k=key[i],has=/[A-E]/.test(k||""),a=ex.ans[i+1]||"";const cls=!has?" nokey":ex.graded&&a?(a===k?" ok":" bad"):ex.graded&&has?" bad":"";
+    h+=`<div class="mc${cls}"><span class="no">${i+1}.</span>${"ABCDE".split("").map(L=>`<button type="button" data-q="${i+1}" data-v="${L}" aria-pressed="${a===L}" class="${ex.graded&&has&&L===k?"key":""}"${has?"":" disabled"} aria-label="${i+1}-р даалгавар ${L}">${L}</button>`).join("")}<span class="pt">${has?(t.cnt?"":P[i]+" оноо"):"түлхүүргүй"}</span></div>`}
+  h+=`</div>`;
+  if(t.p2&&t.p2.length){h+=`<h3 style="margin-top:20px">2-р хэсэг. Нөхөх даалгавар</h3><p class="note" style="margin-top:0">Хариултын хуудсанд бичсэн тоогоо нүд бүрт оруулна.</p><div class="p2">`+t.p2.map(([nm,bl])=>`<div class="pr2"><b>${esc(nm)}</b><div class="blanks">${Object.keys(bl).map(b=>{const id=nm+"_"+b,v=ex.p2[id]||"",c=ex.graded?(v.trim()===bl[b]?"ok":"bad"):"";return `<label>${esc(b)} = <input data-p2="${esc(id)}" class="${c}" value="${esc(v)}" inputmode="numeric" maxlength="4" aria-label="${esc(nm)} ${esc(b)}"></label>`}).join("")}</div></div>`).join("")+`</div>`}
+  exSheet.innerHTML=h;exScore();exTimer();exHist();if(typeof exAttUI==="function")exAttUI();
+}
+function exCalc(){const t=curT(),key=(t.key||"").toUpperCase(),P=PT(t);let got=0,max=0,n=0,ok=0;const by={};
+  for(let i=0;i<NQ(t);i++){const k=key[i];if(!/[A-E]/.test(k||""))continue;n++;max+=P[i];const g=by[P[i]]||(by[P[i]]={got:0,max:0});g.max+=P[i];if(ex.ans[i+1]===k){ok++;got+=P[i];g.got+=P[i]}}
+  let b2=0,b2ok=0;(t.p2||[]).forEach(([nm,bl])=>Object.keys(bl).forEach(b=>{b2++;if((ex.p2[nm+"_"+b]||"").trim()===bl[b])b2ok++}));
+  return {got,max,n,ok,by,b2,b2ok,answered:Object.keys(ex.ans).length}}
+function exScore(){const el=document.getElementById("exscore");const c=exCalc();
+  if(!ex.graded){el.innerHTML=`<h3>Оноо</h3><p class="muted" style="font-size:14px">${c.answered} даалгавар бөглөсөн. Бодож дуусмагц «Дуусгах» дарна уу.</p><div class="nav2" style="justify-content:center"><button class="btn primary" id="exgrade">Дуусгах</button></div>`;return}
+  const pc=c.max?Math.round(100*c.got/c.max):0;
+  const tc=curT().cnt;el.innerHTML=`<h3>${tc?"Үр дүн":"Оноо"}</h3><b>${tc?c.ok+"/"+c.n:c.got+"/"+c.max}</b><p>${pc}%${tc?" зөв":" · "+c.ok+"/"+c.n+" зөв"}</p><div class="sbars" style="text-align:left;margin-top:8px">`+(tc?[]:Object.keys(c.by)).map(p=>{const g=c.by[p];return `<div class="hb"><span>${p} оноотой</span><div class="bar"><b style="width:${g.max?g.got/g.max*100:0}%"></b></div><b>${g.got}/${g.max}</b></div>`}).join("")+`</div>`+(c.b2?`<p style="margin-top:8px">2-р хэсэг: <b>${c.b2ok}/${c.b2}</b> нүд зөв</p>`:"")+`<p class="note" style="font-size:12.5px">Энэ нь 1-р хэсгийн түүхий оноо. БҮТ-ийн 200–800 хэмжээст оноо биш.</p><div class="nav2" style="justify-content:center"><button class="btn" id="exagain">Дахин бодох</button></div>`}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function exTimer(){const e=document.getElementById("extime");e.textContent=fmt(Math.max(0,ex.t));e.style.color=ex.t<600?"#c2412d":"";document.getElementById("exstart").textContent=ex.run?"Түр зогсоох":"Эхлүүлэх"}
+function exStartStop(){ex.run=!ex.run;clearInterval(exTick);if(ex.run)exTick=setInterval(()=>{ex.t--;if(ex.t<=0){ex.t=0;ex.run=false;clearInterval(exTick);exGrade()}exTimer();if(ex.t%15===0)exSave()},1000);exTimer()}
+function exHist(){let L=[];try{L=JSON.parse(localStorage.getItem("ex_hist")||"[]")}catch(e){}const el=document.getElementById("exhist");
+  el.innerHTML=`<h3 style="margin-bottom:6px">Миний өмнөх дүн</h3>`+(L.length?L.slice(-6).reverse().map(r=>`<div class="hb" style="grid-template-columns:minmax(0,1fr) auto"><span style="font-size:13.5px">${esc(r.t)}<br><span class="muted">${esc(r.d)}</span></span><b>${esc(r.s)}</b></div>`).join(""):`<p class="muted" style="font-size:14px">Энэ төхөөрөмж дээр дүгнэсэн сорил алга.</p>`)}
+function exGrade(){ex.graded=true;ex.run=false;clearInterval(exTick);const c=exCalc();const d=new Date();
+  try{const L=JSON.parse(localStorage.getItem("ex_hist")||"[]");L.push({t:curT().t,d:d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate()),s:c.got+"/"+c.max});localStorage.setItem("ex_hist",JSON.stringify(L.slice(-30)))}catch(e){}
+  exSave();exRender();document.getElementById("exscore").scrollIntoView({block:"nearest"})}
+function exReset(){clearInterval(exTick);ex=Object.assign(ex,{ans:{},p2:{},graded:false,t:(curT().min||100)*60,run:false});exSave();exRender()}
+exSel.addEventListener("change",()=>{ex.id=exSel.value;exReset();if(typeof pdfClose==="function")pdfClose()});
+document.getElementById("sorilgo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.q){if(ex.graded)return;const q=+b.dataset.q;ex.ans[q]=ex.ans[q]===b.dataset.v?undefined:b.dataset.v;if(!ex.ans[q])delete ex.ans[q];
+    const row=b.closest(".mc");row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(ex.ans[q]===x.dataset.v)));exSave();exScore();return}
+  if(b.id==="exgrade"){exGrade();return}
+  if(b.id==="exagain"||b.id==="exreset"){exReset();return}
+  if(b.id==="exstart"){exStartStop();return}});
+exSheet.addEventListener("input",e=>{const id=e.target.dataset&&e.target.dataset.p2;if(id&&!ex.graded){ex.p2[id]=e.target.value;exSave()}});
+document.getElementById("kform").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("kmsg");
+  const t={sub:F("ksub").value,min:+F("kmin").value||80,t:F("kt").value.trim(),src:F("ksrc").value.trim(),key:F("kkey").value.replace(/\s/g,"").toUpperCase(),sch:F("ksch").value.trim()||SCH};
+  if(!t.t||!/^[A-E\-]{5,80}$/.test(t.key)){m.textContent="Нэр болон 5–60 тэмдэгттэй түлхүүр (A–E эсвэл -) оруулна уу.";return}
+  if(!db){m.textContent="Өгөгдлийн сан энэ төхөөрөмж дээр нээгдээгүй.";return}
+  try{await db.doc("examkeys/"+newId()).set(t);m.textContent="Хадгаллаа.";e.target.reset();F("ksch").value=SCH}catch(err){m.textContent="Хадгалж чадсангүй. Зөвхөн эзэн, засварлагч багш нэмнэ."}});
+/* in-site PDF viewer */
+let PDFS={},pdfDoc=null,pdfZoom=1,assets=null;
+const pdfv=document.getElementById("pdfv"),pages=document.getElementById("pdfpages"),exgrid=document.getElementById("exgrid");
+function pdfLib(){return window.pdfjsLib?Promise.resolve(window.pdfjsLib):new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok(window.pdfjsLib)};s.onerror=no;document.head.appendChild(s)})}
+async function pdfOpen(src,name){
+  exgrid.classList.add("withpdf");pages.innerHTML='<div class="pmsg">Даалгаврыг ачаалж байна...</div>';document.getElementById("pinfo").textContent=name||"";
+  try{const lib=await pdfLib();const data=src instanceof Blob?new Uint8Array(await src.arrayBuffer()):src;pdfDoc=await lib.getDocument(typeof data==="string"?{url:data}:{data}).promise;pdfZoom=1;await pdfDraw()}
+  catch(e){pages.innerHTML='<div class="pmsg">PDF файлыг нээж чадсангүй.</div>'}
+}
+async function pdfDraw(){if(!pdfDoc)return;pages.innerHTML="";const W=Math.max(280,pages.clientWidth-24),dpr=Math.min(2,window.devicePixelRatio||1);document.getElementById("pzl").textContent=Math.round(pdfZoom*100)+"%";
+  for(let i=1;i<=pdfDoc.numPages;i++){const pg=await pdfDoc.getPage(i);const v0=pg.getViewport({scale:1});const sc=W/v0.width*pdfZoom;const vp=pg.getViewport({scale:sc*dpr});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+"px";c.style.height=(vp.height/dpr)+"px";c.setAttribute("aria-label",i+"-р хуудас");pages.appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}}
+function pdfClose(){exgrid.classList.remove("withpdf");pdfDoc=null;pages.innerHTML=""}
+document.getElementById("pzi").addEventListener("click",()=>{pdfZoom=Math.min(3,pdfZoom+.2);pdfDraw()});
+document.getElementById("pzo").addEventListener("click",()=>{pdfZoom=Math.max(.5,pdfZoom-.2);pdfDraw()});
+document.getElementById("pclose").addEventListener("click",pdfClose);
+document.getElementById("exfile").addEventListener("change",e=>{const f=e.target.files[0];if(f)pdfOpen(f,f.name);e.target.value=""});
+document.getElementById("exatt").addEventListener("click",()=>{const a=PDFS[ex.id];if(a)pdfOpen("/_blob/"+a.id,a.name)});
+function exAttUI(){const a=PDFS[ex.id];document.getElementById("exatt").hidden=!a;document.getElementById("attdel").hidden=!a;
+  document.getElementById("exopentxt").textContent=a?"Энэ сорилын даалгавар хавсаргагдсан байна. Хариултын хуудастайгаа зэрэгцүүлэн бодно.":"Даалгаврын PDF-ийг («Эх сурвалж»-аас татаж авсан) сонгоод хариултын хуудастайгаа зэрэгцүүлэн бодно."}
+document.getElementById("exmodebtn").addEventListener("click",e=>{const s=document.getElementById("sorilgo");const on=!s.classList.contains("exmode");s.classList.toggle("exmode",on);e.target.textContent=on?"Горимоос гарах":"Шалгалтын горим";document.body.style.overflow=on?"hidden":"";if(on)s.scrollTop=0;setTimeout(pdfDraw,50)});
+let pdfRO=new ResizeObserver(()=>{clearTimeout(pdfRO.t);pdfRO.t=setTimeout(pdfDraw,250)});pdfRO.observe(pages);
+document.getElementById("attfile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";const m=document.getElementById("attmsg");if(!f)return;
+  if(!assets||!db){m.textContent="Файл хавсаргах эрх энэ төхөөрөмж дээр алга (зөвхөн хуудасны эзэн, засварлагч).";return}
+  m.textContent="Хуулж байна...";try{const r=await assets.upload(f);await db.doc("exampdfs/"+ex.id).set({id:r.id,name:f.name});m.textContent="«"+curT().t+"» сорилд хавсаргалаа."}catch(err){m.textContent=(err&&err.message)||"Хавсаргаж чадсангүй."}});
+document.getElementById("attdel").addEventListener("click",async()=>{const m=document.getElementById("attmsg");try{await db.doc("exampdfs/"+ex.id).delete();m.textContent="Хавсралтыг салгалаа."}catch(e){m.textContent="Устгаж чадсангүй."}});
+exOptions();exRender();
+
+
+render();
+
+(async()=>{
+  if(!window.claude||!window.claude.use){
+    downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:/\.html$/.test(filename)?"text/html":"application/octet-stream"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return {status:"saved"}}};
+    TH=THEMB;thDb=true;renderTH();return}
+  try{sample=await window.claude.use("sample")}catch(e){sample=null}
+  if(sample&&st.step===5)render();
+  try{downloads=await window.claude.use("downloads")}catch(e){downloads=null}
+  try{mcp=await window.claude.use("mcp")}catch(e){mcp=null}
+  try{db=await window.claude.use("db");const u=await window.claude.use("user");if(u)uid=await u.id()}catch(e){}
+  loadDash();
+  const thT=setTimeout(()=>{if(!thDb){thDb=true;renderTH()}},10000);
+  if(!db){clearTimeout(thT);thDb=true;renderTH();thMsg.textContent="Хүснэгтийг харахын тулд Claude-д нэвтэрсэн байх шаардлагатай.";return}
+  try{assets=await window.claude.use("assets")}catch(e){assets=null}
+  try{db.collection("exampdfs").onSnapshot(s=>{PDFS={};s.docs.forEach(d=>PDFS[d.id]=d.data());exAttUI()},()=>{})}catch(e){}
+  try{db.collection("examkeys").onSnapshot(s=>{EXT=s.docs.map(d=>Object.assign({id:d.id,p2:[]},d.data()));exOptions();if(EXT.some(t=>t.id===ex.id))exRender()},()=>{})}catch(e){}
+  try{db.collection("thresholds").onSnapshot(s=>{clearTimeout(thT);TH=s.docs.map(d=>Object.assign({id:d.id},d.data()));thDb=true;renderTH();if(st.step===5&&!document.getElementById("aibtn")?.disabled)render()},()=>{clearTimeout(thT);thDb=true;renderTH()})}catch(e){thDb=true;renderTH()}
+})();
+}
+</script>
+</body>
+</html>
