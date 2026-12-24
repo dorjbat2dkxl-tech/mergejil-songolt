@@ -6,7 +6,7 @@
 <title>Мэргэжил сонголт</title>
 <meta name="claude:search" content="Ахлах ангийн сурагчдад мэргэжлийн чиг баримжаа олгох вэб систем. Сурагч, эцэг эхийн судалгаа бөглөж, Холландын сонирхлын хэв шинж, ур чадвар, хичээлийн амжилтад тулгуурласан 3–5 мэргэжлийн санал, хиймэл оюун ухааны тайлбартай тайлан авна. Нүүрэнд асуулга бөглөх, AI санал авах, сургууль ба босго харах, тайлангаа хадгалах гэсэн 4 алхамтай зам бий. Багш нар туршилтын өмнөх ба дараах үр дүнг самбараар харна. Career advisor, RIASEC тест, мэргэжлийн зөвлөх.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap">
 <style>
 /* VOICE everyday school tool from Түнхэл ЕБС, warm and trustworthy
    IDEA the school's own emblem: an open green book, a pen, a rising yellow sun
@@ -32,8 +32,8 @@ p{margin:0}ul{margin:0;padding-left:1.1em}li{margin:2px 0}a{color:inherit}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .muted{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sa #dashboard,.sa #thedit,.sa #kedit,.resume{border:2px solid var(--accent,#f6c400);background:#fffbe8}.resume h4{margin:0 0 6px}
-.sa a[href="#dashboard"],.sa:not(.nf) .ratebox,.sa:not(.nf) .regmail{display:none!important}
+.resume{border:2px solid var(--accent,#f6c400);background:#fffbe8}.resume h4{margin:0 0 6px}
+.sa #dashboard,.sa #thedit,.sa #kedit,.sa a[href="#dashboard"],.sa:not(.nf) .ratebox,.sa:not(.nf) .regmail{display:none!important}
 </style>
 </head>
 <body>
@@ -50,9 +50,11 @@ header.nav{position:sticky;top:0;z-index:9;background:var(--surface);border-bott
 </style>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top"><img id="brandlogo" src="logo.jpg" alt="Түнхэл ЕБС-ийн бэлгэ тэмдэг" width="42" height="42"><span><b>Мэргэжил сонголт</b><small>Түнхэл ЕБС</small></span></a>
-  <nav aria-label="Үндсэн цэс">
-    <a href="#road">4 алхам</a><a href="#why">Үндэслэл</a><a href="#advisor">Зөвлөх</a><a href="#research">Судалгаа</a><a href="#thresholds">Босго оноо</a><a href="#sorilgo">ЭЕШ сорилго</a><a href="#dashboard">Самбар</a><a href="#ethics">Ёс зүй</a><a href="#privacy">Нууцлал</a>
+  <nav aria-label="Үндсэн цэс" id="mainnav">
+    <a href="#advisor">Тест</a><a href="#thresholds">Босго оноо</a><a href="#sorilgo">ЭЕШ сорилго</a><a href="#road">4 алхам</a><a href="#why">Яагаад</a><a href="#research">Судалгаа</a><a href="#dashboard">Самбар</a><a href="#ethics">Ёс зүй</a><a href="#privacy">Нууцлал</a>
   </nav>
+  <a class="btn primary navcta" href="#advisor">Тест эхлэх</a>
+  <button class="navtoggle" type="button" aria-controls="mainnav" aria-expanded="false" aria-label="Цэс нээх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
 <style>
@@ -83,22 +85,23 @@ header.nav{position:sticky;top:0;z-index:9;background:var(--surface);border-bott
 @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.emblem{margin-bottom:20px}}
 </style>
 <main id="top">
-<section class="hero">
-  <svg class="deco" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#f6c400" stroke-width="10" stroke-linecap="round" opacity=".16"><path d="M1000 210 1010 120"/><path d="M1060 222 1100 140"/><path d="M940 222 900 140"/><path d="M1110 255 1170 195"/><path d="M890 255 830 195"/></g><path d="M870 300a130 70 0 0 1 260 0" fill="none" stroke="#f6c400" stroke-width="22" opacity=".14"/><g fill="none" stroke="#3fae5b" stroke-width="14" opacity=".18"><path d="M700 380v190l300 30"/><path d="M740 340v190l260 30"/><path d="M1300 380v190l-300 30"/><path d="M1260 340v190l-260 30"/></g></svg>
+<section class="hero2">
   <div class="wrap">
   <div>
-    <div class="emblem"><span class="ring"><img src="logo.jpg" alt="Баатар ван С.Наваан-Юндэнгийн нэрэмжит Түнхэл ерөнхий боловсролын сургуулийн бэлгэ тэмдэг"></span><p>Баатар ван С.Наваан-Юндэнгийн нэрэмжит<b>Түнхэл ерөнхий боловсролын сургууль</b></p></div>
-    <h1>Мэргэжлээ <em>бодит мэдээлэлд</em> тулгуурлан өөрөө сонго.</h1>
-    <p class="lead">Сурагчийн сонирхол, ур чадвар, хичээлийн амжилт, эцэг эхийн санал болон хөдөлмөрийн зах зээлийн эрэлтийг нэгтгэн шинжилж, тохирох 3–5 чиглэлийг яагаад тохирохтой нь хамт санал болгоно.</p>
-    <div class="actions"><a class="btn sun" href="#advisor">Судалгаа эхлүүлэх</a><a class="btn ghost" href="#road">4 алхам</a></div>
+    <div class="school"><img src="logo.jpg" alt="Түнхэл ЕБС-ийн бэлгэ тэмдэг" width="52" height="52"><span>Баатар ван С.Наваан-Юндэнгийн нэрэмжит<b>Түнхэл ерөнхий боловсролын сургууль</b></span></div>
+    <h1>Чамд аль мэргэжил тохирох вэ?</h1>
+    <p class="lead">Сонирхол, чадвар, хичээлийн дүнгээ оруулаад тохирох 3–5 чиглэл, яагаад тохирох шалтгаан, их сургуулийн босго оноогоо нэг дор хар. Эцэг эх чинь ч санал нэмж болно.</p>
+    <div class="actions"><a class="btn sun" href="#advisor">Тест эхлэх</a><a class="btn ghost" href="#sorilgo">ЭЕШ сорилго бөглөх</a></div>
+    <ul class="facts"><li><b>15–20</b>минут</li><li><b>12</b>мэргэжлийн чиглэл</li><li><b>117</b>хөтөлбөрийн босго оноо</li></ul>
     <p class="by">«Өгөгдөл, хиймэл оюун ухааныг багшлахуй, суралцахуйд үр дүнтэй ашиглах нь» илтгэлийн туршилтын систем, 2027</p>
   </div>
-  <div class="sample" aria-label="Жишээ үр дүн">
-    <span class="tag">Жишээ тайлан</span>
-    <p class="muted" style="font-size:13.5px">Холландын код: I–R–C (Судлаач, Практик, Зохион байгуулагч)</p>
-    <div class="row"><span class="nm">Мэдээллийн технологи, программ</span><span class="num">86%</span><div class="bar"><b style="width:86%"></b></div><span class="why">Судлах сонирхол, логик сэтгэлгээ хүчтэй. Математик, мэдээлэл зүйд сайн.</span></div>
-    <div class="row"><span class="nm">Инженер, барилга, техник</span><span class="num">79%</span><div class="bar"><b style="width:79%"></b></div><span class="why">Гар ур, техникийн сонирхол давхцана.</span></div>
-    <div class="row"><span class="nm">Уул уурхай, эрчим хүчний техникч</span><span class="num">72%</span><div class="bar"><b style="width:72%"></b></div><span class="why">Практик ажил, физикийн мэдлэг тохирно.</span></div>
+  <div>
+    <div class="hex" role="group" aria-label="Холландын 6 хэв шинж">
+      <svg viewBox="0 0 440 440" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5"><polygon points="176.0,143.8 264.0,143.8 308.0,220.0 264.0,296.2 176.0,296.2 132.0,220.0"/><line x1="220" y1="220" x2="140.0" y2="81.4"/><line x1="220" y1="220" x2="300.0" y2="81.4"/><line x1="220" y1="220" x2="380.0" y2="220.0"/><line x1="220" y1="220" x2="300.0" y2="358.6"/><line x1="220" y1="220" x2="140.0" y2="358.6"/><line x1="220" y1="220" x2="60.0" y2="220.0"/></g><g stroke-width="5" stroke-linecap="round" opacity=".9"><line x1="140.0" y1="81.4" x2="300.0" y2="81.4" stroke="var(--tR)"/><line x1="300.0" y1="81.4" x2="380.0" y2="220.0" stroke="var(--tI)"/><line x1="380.0" y1="220.0" x2="300.0" y2="358.6" stroke="var(--tA)"/><line x1="300.0" y1="358.6" x2="140.0" y2="358.6" stroke="var(--tS)"/><line x1="140.0" y1="358.6" x2="60.0" y2="220.0" stroke="var(--tE)"/><line x1="60.0" y1="220.0" x2="140.0" y2="81.4" stroke="var(--tC)"/></g></svg>
+      <button type="button" class="v" data-hx="R" aria-pressed="false" style="left:31.82%;top:18.51%;--c:var(--tR)"><i>R</i><span>Практик</span></button><button type="button" class="v" data-hx="I" aria-pressed="false" style="left:68.18%;top:18.51%;--c:var(--tI)"><i>I</i><span>Судлаач</span></button><button type="button" class="v" data-hx="A" aria-pressed="false" style="left:86.36%;top:50.00%;--c:var(--tA)"><i>A</i><span>Бүтээлч</span></button><button type="button" class="v" data-hx="S" aria-pressed="false" style="left:68.18%;top:81.49%;--c:var(--tS)"><i>S</i><span>Нийгмийн</span></button><button type="button" class="v" data-hx="E" aria-pressed="false" style="left:31.82%;top:81.49%;--c:var(--tE)"><i>E</i><span>Удирдагч</span></button><button type="button" class="v" data-hx="C" aria-pressed="false" style="left:13.64%;top:50.00%;--c:var(--tC)"><i>C</i><span>Зохион байгуулагч</span></button>
+      <div class="mid" aria-live="polite"><b id="hxname">Холландын 6 хэв шинж</b><p id="hxdesc">Хүн бүр эдгээрийн хослол. Өнгө бүр дээр дарж үзээрэй.</p></div>
+    </div>
+    <p class="hexdesc" id="hxdesc2">Өнгө бүр дээр дарж ямар мэргэжил тохирохыг үзээрэй.</p><div class="hexjobs" id="hxjobs"></div>
   </div>
 </div></section>
 
@@ -527,10 +530,201 @@ footer img{grid-row:span 3;width:84px;height:84px;border-radius:50%}
 
 <form name="burtgel" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Нэр"><input name="Анги"><input name="Имэйл"><input name="Эцэг эхийн имэйл"><input name="Холландын код"><textarea name="Тохирох чиглэл"></textarea><input name="Хариултын чанар"><input name="Эцэг эхийн хэсэг"><input name="Шийдвэртээ итгэлтэй (1-5)"><input name="Тайлан хэрэгтэй байсан (1-5)"><input name="Зарцуулсан хугацаа"><textarea name="AI зөвлөмж"></textarea><textarea name="Бүтэн тайлан"></textarea><textarea name="Судалгааны өгөгдөл (шинжилгээнд)"></textarea></form>
 <form name="unelgee" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Нэр"><input name="Анги"><input name="Холландын код"><input name="Тэргүүн чиглэл"><input name="Ерөнхий үнэлгээ"><input name="Ашиглахад хялбар"><input name="Чиглэл тохирсон"><input name="Дизайн"><input name="Санал болгох (0-10)"><textarea name="Сэтгэгдэл"></textarea></form>
+<style id="v2">
+/* ===== v2 «Зургаан өнгө» — сурагчдад зориулсан эрч хүчтэй загвар
+   SIGNATURE Холландын зургаан өнцөгт: R I A S E C хэв шинж бүр өөрийн өнгөтэй, нүүр хэсэг, тайлан, картуудад давтагдана
+   COLOUR ойн ногоон #0b3b24, сургуулийн ногоон #13924a, нарны шар #ffc414, гэрэлтэй ногоон дэвсгэр #f2f8f3
+   TYPE Rubik 700/800 (гарчиг) + Inter (бичвэр) */
+:root{--bg:light-dark(#f2f8f3,#08140d);--surface:light-dark(#fff,#10211a);--ink:light-dark(#10241a,#e9f4ec);--muted:light-dark(#4f6357,#9fb7a7);--line:light-dark(#d5e4d9,#21392b);
+  --accent:light-dark(#13924a,#4fd17f);--accent-ink:light-dark(#fff,#04170b);--accent-soft:light-dark(#dff2e5,#123020);--band:light-dark(#0b3b24,#051209);--sun:#ffc414;
+  --tR:#f2622e;--tI:#2f6cf0;--tA:#9b4de0;--tS:#e8a300;--tE:#e23d78;--tC:#0fa89a;
+  --fd:"Rubik","Segoe UI",system-ui,sans-serif;--fb:"Inter","Segoe UI",system-ui,sans-serif;--r:12px}
+body{font-size:16.5px}
+h1,h2,h3{letter-spacing:-.01em}
+.btn{border-radius:999px;font-weight:600;padding:10px 22px}
+.btn.primary{box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.primary:hover{filter:none;background:color-mix(in srgb,var(--accent) 88%,#000)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#1d1600;font-weight:700;box-shadow:0 3px 0 #b88a00}
+.btn.sun:hover{filter:none;background:#ffd23f}
+
+/* --- толгой цэс --- */
+header.nav{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav .wrap{flex-wrap:nowrap;gap:16px;padding-block:9px}
+.brand b{font-weight:800;font-size:18px}
+.nav nav{gap:4px;font-size:14.5px;flex-wrap:nowrap}
+.nav nav a{padding:7px 11px;border-radius:999px;white-space:nowrap}
+.nav nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.navcta{margin-left:6px;min-height:40px;padding:8px 18px;white-space:nowrap}
+.navtoggle{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;place-items:center}
+.navtoggle svg{width:22px;height:22px}
+@media(max-width:1020px){
+  .navtoggle{display:grid}
+  .navcta{margin-left:0}
+  .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:10px max(16px,5vw) 16px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(8,40,22,.12)}
+  header.nav.open nav{display:flex}
+  .nav nav a{padding:12px 14px;font-size:16px;border-radius:12px}
+}
+@media(max-width:480px){.navcta{display:none}.brand small{display:none}}
+
+/* --- нүүр хэсэг --- */
+.hero2{background:var(--band);color:#fff;padding-block:clamp(40px,6vw,72px) clamp(44px,6vw,80px);position:relative;overflow:hidden}
+.hero2::before{content:"";position:absolute;inset:auto -10% -45% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,20,.16),transparent);pointer-events:none}
+.hero2 .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero2 .school{display:flex;align-items:center;gap:12px;font-size:14px;color:#cfe7d6;line-height:1.35}
+.hero2 .school img{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--sun);flex:none}
+.hero2 .school b{display:block;color:#fff;font-weight:600}
+.hero2 h1{font:800 clamp(38px,6.2vw,72px)/1.02 var(--fd);margin-top:26px;letter-spacing:-.02em;max-width:12ch}
+.hero2 .lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:#d9eadf;margin-top:18px;max-width:46ch}
+.hero2 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero2 .btn.sun{font-size:16.5px;min-height:52px;padding:12px 28px}
+.hero2 .btn.ghost{min-height:52px;border-color:rgba(255,255,255,.4)}
+.hero2 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding:0;list-style:none}
+.hero2 .facts li{margin:0;font-size:14px;color:#b9d6c3;line-height:1.3}
+.hero2 .facts b{display:block;font:800 26px/1.1 var(--fd);color:#fff}
+.hero2 .by{margin-top:26px;font-size:13px;color:#9cc2a9;max-width:56ch}
+@media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.hero2 h1{max-width:none}}
+
+/* зургаан өнцөгт */
+.hex{position:relative;width:min(100%,440px);margin-inline:auto}
+.hex svg{display:block;width:100%;height:auto}
+.hex .v{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:#fff;cursor:pointer;font:600 13px var(--fb)}
+.hex .v i{display:grid;place-items:center;width:clamp(46px,9vw,60px);aspect-ratio:1;border-radius:50%;background:var(--c);font:800 clamp(18px,3.4vw,24px) var(--fd);font-style:normal;color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14);transition:transform .15s,box-shadow .15s}
+.hex .v span{white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.hex .v:hover i{transform:scale(1.07)}
+.hex .v[aria-pressed=true] i{box-shadow:0 0 0 4px #fff,0 0 0 9px var(--c);transform:scale(1.1)}
+.hex .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;text-align:center}
+.hex .mid b{display:block;font:800 clamp(17px,2.6vw,22px)/1.15 var(--fd);color:#fff}
+.hex .mid p{font-size:clamp(12.5px,1.4vw,14px);line-height:1.45;color:#d2e6d8;margin-top:6px}
+.hexjobs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;min-height:34px}
+.hexjobs span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff}
+@media(max-width:420px){.hex .v span{font-size:11.5px}}
+
+/* --- хэсгүүдийн дараалал: сурагчдад хэрэгтэйг эхэнд --- */
+main{display:flex;flex-direction:column}
+main>section{order:50}
+main>.hero2{order:0}#road{order:1}#advisor{order:2}#thresholds{order:3}#sorilgo{order:4}#why{order:5}#how{order:6}#research{order:7}#roadmap{order:8}#dashboard{order:9}#ethics{order:10}#privacy{order:11}
+.head h2,.block h2{font-weight:800}
+.head h2::before{background:linear-gradient(var(--tR),var(--tI),var(--tA),var(--tS),var(--tE),var(--tC))!important;width:6px!important;border-radius:3px}
+
+/* 4 алхам */
+.jsteps li{border-radius:18px;border-width:2px}
+.jsteps li:nth-child(1){border-color:color-mix(in srgb,var(--tR) 35%,var(--line))}.jsteps li:nth-child(1) .n{background:var(--tR)}
+.jsteps li:nth-child(2){border-color:color-mix(in srgb,var(--tI) 35%,var(--line))}.jsteps li:nth-child(2) .n{background:var(--tI)}
+.jsteps li:nth-child(3){border-color:color-mix(in srgb,var(--tA) 35%,var(--line))}.jsteps li:nth-child(3) .n{background:var(--tA)}
+.jsteps li:nth-child(4){border-color:color-mix(in srgb,var(--tC) 35%,var(--line))}.jsteps li:nth-child(4) .n{background:var(--tC)}
+.jsteps .n{box-shadow:none!important;color:#fff!important}
+.jsteps li::after{display:none}
+@media(max-width:900px){.jsteps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.jsteps{grid-template-columns:1fr}.jsteps li{flex-direction:row;flex-wrap:wrap;align-items:center}.jsteps li h3{flex:1;margin:0}.jsteps li p,.jsteps li .t,.jsteps li a.btn{flex-basis:100%}}
+
+/* --- судалгаа бөглөх --- */
+.phead{border-radius:20px 20px 0 0}
+.pbar{height:10px;border-radius:5px}
+.pbar b{background:linear-gradient(90deg,var(--tR),var(--tS),var(--tC),var(--tI),var(--tA))!important}
+.steps{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;padding-bottom:2px}
+.steps::-webkit-scrollbar{display:none}
+.steps span{white-space:nowrap;border-radius:999px}
+.q{border-radius:18px;border-width:2px;padding:18px clamp(14px,2.6vw,22px) 20px;transition:border-color .2s}
+.q.done{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent-soft) 35%,var(--surface))}
+.qh h4{font-size:17.5px;font-weight:700}
+.qn{font-family:var(--fd)}
+.chip{border-radius:999px!important;transition:background .12s,border-color .12s,transform .1s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:700}
+.scale{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px}
+.scale .chip{min-height:50px;width:auto!important;height:auto!important;font:700 18px var(--fd)!important;border-width:2px!important}
+.scale .chip:nth-child(1)[aria-pressed=true]{background:#7a8a80!important;border-color:#7a8a80!important}
+.scale .chip:nth-child(2)[aria-pressed=true]{background:#5c9c74!important;border-color:#5c9c74!important}
+.scale .chip:nth-child(3)[aria-pressed=true]{background:#2f9a5c!important;border-color:#2f9a5c!important}
+.nav2 .btn.primary{min-width:150px}
+input[type=range]{accent-color:var(--accent)}
+.tin,select,input[type=search],textarea{border-radius:12px!important}
+
+/* --- тайлан --- */
+.profwrap{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:20px;align-items:center;margin-top:10px}
+.radar{width:100%;max-width:300px;margin-inline:auto;display:block}
+@media(max-width:640px){.profwrap{grid-template-columns:1fr}}
+.prof .pr span{display:flex;align-items:center;gap:8px}
+.prof .pr span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--accent));flex:none}
+.prof .pr .bar b{background:var(--c,var(--accent))!important}
+.res{border-radius:18px;border:2px solid var(--line);border-left:8px solid var(--c,var(--accent));background:var(--surface);padding:18px 20px}
+.res .top{grid-template-columns:1fr auto}
+.res h4{font-size:19px;font-weight:800}
+.res .num{font-size:26px;color:var(--c,var(--accent))}
+.res .bar b{background:var(--c,var(--accent))!important}
+.codes{display:flex;gap:4px;margin-top:6px}
+.codes i{font:800 12px/22px var(--fd);font-style:normal;width:22px;height:22px;text-align:center;border-radius:6px;color:#fff;background:var(--c)}
+.res dl{grid-template-columns:160px 1fr}
+@media(max-width:600px){.res dl{grid-template-columns:1fr;gap:2px}.res dd{margin-bottom:10px}}
+.res details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14.5px;margin-top:4px}
+.rank1{position:relative}
+.rank1::after{content:"Хамгийн тохирох";position:absolute;top:-12px;right:18px;background:var(--sun);color:#1d1600;font:700 12.5px var(--fb);padding:3px 10px;border-radius:999px}
+
+/* --- босго онооны хүснэгт --- */
+.thmore{margin-top:12px}
+@media(max-width:760px){
+  .tht thead{display:none}
+  .tht,.tht tbody,.tht tr,.tht td{display:block;width:100%}
+  .tht tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .tht td{border:0!important;padding:2px 0!important;display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:14.5px}
+  .tht td::before{content:attr(data-l);color:var(--muted);font-size:13px}
+  .tht td[data-l=""]{display:none}
+  .tht td:empty{display:none!important}
+  .tht td.sc{font:800 18px var(--fd);color:var(--accent)}
+}
+
+/* --- ЭЕШ сорилго утсан дээр --- */
+@media(max-width:520px){.mc button{width:40px;height:40px}.mc{gap:4px}}
+
+
+/* Ликерт асуултууд */
+.lik{border-radius:16px!important;border-width:2px!important;padding:14px 16px!important;gap:10px!important}
+.lik.todo{border-left:6px solid var(--sun)!important}
+.lik:not(.todo){border-color:color-mix(in srgb,var(--accent) 40%,var(--line))!important}
+.lik .opts{display:grid!important;grid-template-columns:repeat(5,minmax(44px,1fr));gap:8px!important}
+.lik .opts button{width:auto!important;height:46px!important;border-radius:12px!important;border:2px solid var(--line)!important;background:var(--surface)!important;font:700 17px var(--fd)!important;color:var(--ink)!important;transition:background .12s,transform .1s}
+.lik .opts button:active{transform:scale(.95)}
+.lik .opts button[aria-pressed=true]{color:#fff!important;border-color:transparent!important}
+.lik .opts button:nth-child(1)[aria-pressed=true]{background:#6b7c73!important}
+.lik .opts button:nth-child(2)[aria-pressed=true]{background:#5aa27a!important}
+.lik .opts button:nth-child(3)[aria-pressed=true]{background:#d39b00!important}
+.lik .opts button:nth-child(4)[aria-pressed=true]{background:#18a04a!important}
+.lik .opts button:nth-child(5)[aria-pressed=true]{background:#0c6e34!important}
+.likhead{border-radius:14px!important}
+.hexdesc{display:none;text-align:center;color:#d2e6d8;font-size:14.5px;margin-top:10px}
+@media(max-width:560px){.hex .mid p{display:none}.hexdesc{display:block}.hex .mid{width:40%}.hex .mid b{font-size:15px}}
+.brand b{white-space:nowrap}
+.profwrap .pr{display:grid!important;grid-template-columns:minmax(120px,170px) 1fr 36px!important;gap:10px!important;align-items:center;margin:9px 0}
+.profwrap .pr>b{color:var(--c);font:800 16px var(--fd);text-align:right}
+.profwrap .pr .bar{margin:0!important}
+@media(max-width:420px){.profwrap .pr{grid-template-columns:1fr 36px!important}.profwrap .pr .bar{grid-column:1/-1;grid-row:2}}
+.profwrap .pr>span,.profwrap .pr>.bar,.profwrap .pr>b{grid-column:auto!important;grid-row:auto!important;width:auto!important}
+@media(max-width:420px){.profwrap .pr>.bar{grid-column:1/-1!important;grid-row:2!important}}
+.sa .tht th:last-child,.sa .tht td[data-l=""]{display:none}
+/* --- хар горим, хөдөлгөөн --- */
+@media(prefers-reduced-motion:reduce){.hex .v i,.chip{transition:none}}
+</style>
 <script src="data/survey.js"></script>
 <script src="data/careers.js"></script>
 <script src="data/thresholds.js"></script>
 <script src="data/exams.js"></script>
+<script>
+/* v2: цэс, нүүрний зургаан өнцөгт */
+(function(){
+  const hd=document.querySelector("header.nav"),tg=hd&&hd.querySelector(".navtoggle");
+  if(tg){tg.addEventListener("click",()=>{const o=hd.classList.toggle("open");tg.setAttribute("aria-expanded",o);tg.setAttribute("aria-label",o?"Цэс хаах":"Цэс нээх")});
+    hd.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{hd.classList.remove("open");tg.setAttribute("aria-expanded","false")}));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hd.classList.contains("open")){hd.classList.remove("open");tg.setAttribute("aria-expanded","false");tg.focus()}})}
+  const D={R:["Практик","Гар, багаж, техникээр бодит зүйл бүтээх, гадаа ажиллах дуртай."],I:["Судлаач","Учир шалтгааныг судлах, бодлого бодох, туршилт хийх дуртай."],A:["Бүтээлч","Зураг, хөгжим, үгээр шинэ санаа бүтээх дуртай."],S:["Нийгмийн","Хүмүүст туслах, заах, халамжлах дуртай."],E:["Удирдагч","Багийг удирдах, санаагаа хэрэгжүүлэх, бусдыг итгүүлэх дуртай."],C:["Зохион байгуулагч","Мэдээллийг цэгцлэх, нарийн нямбай, журмын дагуу ажиллах дуртай."]};
+  const jobs=document.getElementById("hxjobs"),nm=document.getElementById("hxname"),ds=document.getElementById("hxdesc");
+  const CAR=(window.MSD&&window.MSD.CAREERS)||[];
+  function pick(L){document.querySelectorAll(".hex .v").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hx===L));
+    nm.textContent=D[L][0]+" ("+L+")";ds.textContent=D[L][1];const d2=document.getElementById("hxdesc2");if(d2)d2.textContent=D[L][1];
+    const list=CAR.filter(c=>c.code[0]===L).concat(CAR.filter(c=>c.code[1]===L)).slice(0,4);
+    jobs.innerHTML=list.map(c=>"<span>"+c.n.replace(/[<>&]/g,"")+"</span>").join("")}
+  document.querySelectorAll(".hex .v").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.hx)));
+})();
+</script>
 <script>
 {
 const SA=!window.claude;if(SA)document.documentElement.classList.add("sa");
@@ -686,16 +880,22 @@ function parentBlock(res){
   if(st.pLoc==="local")h+=`<p>Ойрхон суралцуулахыг илүүд үзсэн тул аймгийн МСҮТ, коллежийн хөтөлбөрүүдийг давхар харна уу.</p>`;
   return h+"</div>";
 }
+function radar(p){const C=150,R=105,A={R:-120,I:-60,A:0,S:60,E:120,C:180},pt=(k,f)=>{const a=A[k]*Math.PI/180;return [C+R*f*Math.cos(a),C+R*f*Math.sin(a)]};
+  const ring=f=>HEX.split("").map(k=>pt(k,f).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const poly=HEX.split("").map(k=>pt(k,Math.max(.04,p[k]/100)).map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<svg class="radar" viewBox="0 0 300 300" role="img" aria-label="Сонирхлын хэв шинжийн зургаан өнцөгт: ${HEX.split("").map(k=>CODES[k]+" "+p[k]).join(", ")}"><g fill="none" stroke="var(--line)" stroke-width="1">${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}"/>`).join("")}${HEX.split("").map(k=>{const [x,y]=pt(k,1);return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`}).join("")}</g>
+  <polygon points="${poly}" fill="color-mix(in srgb,var(--accent) 22%,transparent)" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+  ${HEX.split("").map(k=>{const [x,y]=pt(k,Math.max(.04,p[k]/100)),[lx,ly]=pt(k,1.2);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--t${k})" stroke="var(--surface)" stroke-width="2"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-family="var(--fd)" font-weight="800" font-size="15" fill="var(--t${k})">${k}</text>`}).join("")}</svg>`}
 function vResult(){
   const res=compute(),p=profile(),code=hcode(p),cs=consistency(p),q=quality();
   let h=`<h3>Хувь хүний тайлан</h3><p class="sub">Энэ бол мэргэжил оноолт биш, тохироогоор эрэмбэлсэн санал. Тохироо = сонирхол, чадвар 60%, хичээлийн дүн 30%, ажлын хэв маяг 10%.</p><div class="nav2" style="margin-top:12px"><span></span><button class="btn primary" data-print="1">Хэвлэх тайлан (A4, PDF)</button></div>`;
   h+=`<div class="box" style="margin-top:14px;background:${q.ok?"var(--good-soft)":"var(--warn-soft)"};border-color:${q.ok?"var(--good)":"var(--warn)"}"><h4>Хариултын чанар: ${q.ok?"сайн":"анхаарах зүйлтэй"}</h4>${q.ok?"<p>Хариулт найдвартай, тайланг итгэлтэй ашиглаж болно.</p>":"<ul>"+q.flags.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul><p>Тайланг болгоомжтой ашиглах, шаардлагатай бол дахин бөглөхийг зөвлөж байна.</p>"}</div>`;
-  h+=`<h4>Сонирхлын хэв шинж: ${code.split("").map(c=>CODES[c]).join(", ")} (${code})</h4><p class="sub">Нийцтэй байдал: <b>${cs[0]}</b> (${cs[1]}). Ялгарал: ${q.diff} оноо.</p><div class="prof">`+order(p).map(c=>`<div class="pr"><span>${CODES[c]} (${c})</span><div class="bar"><b style="width:${p[c]}%"></b></div><b>${p[c]}</b></div>`).join("")+"</div>";
-  h+=`<h4>Тохирох ${res.length} чиглэл</h4>`+res.map(r=>{const c=r.c,w=[];
+  h+=`<h4>Сонирхлын хэв шинж: ${code.split("").map(c=>CODES[c]).join(", ")} (${code})</h4><p class="sub">Нийцтэй байдал: <b>${cs[0]}</b> (${cs[1]}). Ялгарал: ${q.diff} оноо.</p><div class="profwrap">`+radar(p)+`<div class="prof">`+order(p).map(c=>`<div class="pr" style="--c:var(--t${c})"><span>${CODES[c]} (${c})</span><div class="bar"><b style="width:${p[c]}%"></b></div><b>${p[c]}</b></div>`).join("")+"</div></div>";
+  h+=`<h4 style="margin-top:22px">Тохирох ${res.length} чиглэл</h4>`+res.map((r,ri)=>{const c=r.c,w=[];
     if(r.hits.length)w.push("дуртай үйл ажиллагаа: "+r.hits.slice(0,2).join(", ").toLowerCase());
     if(r.strong.length)w.push("хүчтэй чадвар: "+r.strong.slice(0,2).join(", ").toLowerCase());
     if(r.sh.length)w.push("сайн дүнтэй хичээл: "+r.sh.join(", "));
-    return `<div class="res"><div class="top"><h4>${c.n}</h4><span class="num">${r.total}%</span><div class="bar"><b style="width:${r.total}%"></b></div></div><dl>
+    return `<div class="res${ri===0?" rank1":""}" style="--c:var(--t${c.code[0]})"><div class="top"><div><h4>${c.n}</h4><div class="codes" aria-label="Чиглэлийн код ${c.code}">${c.code.split("").map(l=>`<i style="--c:var(--t${l})" title="${CODES[l]}">${l}</i>`).join("")}</div></div><span class="num">${r.total}%</span><div class="bar"><b style="width:${r.total}%"></b></div></div><dl>
     <dt>Яагаад тохирох вэ</dt><dd>${w.length?w.map(x=>esc(x)).join(". ")+".":"Таны хэв шинж ("+code+") энэ чиглэлийн код ("+c.code+")-той хэсэгчлэн нийцэж байна."}</dd>
     <dt>Анхаарах хичээл</dt><dd>${c.subj.map(s=>nameOf(SUBJECTS,s)).join(", ")}${r.weak.length?` <span class="pill warn">${r.weak.join(", ")}: дүнгээ ахиулах</span>`:""}</dd>
     <dt>Хаана суралцах</dt><dd>${c.study}</dd>
@@ -1051,15 +1251,19 @@ function thFor(cid){return TH.filter(r=>(r.dirs||[]).some(d=>d===cid||d==="all")
 function thLine(r){return `${esc(r.uni)}${r.own?" ("+esc(r.own)+")":""}${r.prog?" · "+esc(r.prog):""}: <b>${esc(r.score)}</b>${r.subj?" · "+esc(r.subj):""}${r.year?" · "+esc(r.year):""}`}
 function thHTML(cid){const rows=thFor(cid);
   if(!rows.length)return `<dt>Элсэлтийн босго</dt><dd>${GENERAL}</dd>`;
-  return `<dt>Элсэлтийн босго</dt><dd><ul>${rows.slice(0,8).map(r=>"<li>"+thLine(r)+"</li>").join("")}</ul>${rows.length>8?`<span class="muted" style="font-size:13.5px">+${rows.length-8} хөтөлбөр «Элсэлтийн босго оноо» хэсэгт</span>`:""}</dd>`}
+  return `<dt>Элсэлтийн босго</dt><dd><ul>${rows.slice(0,3).map(r=>"<li>"+thLine(r)+"</li>").join("")}</ul>${rows.length>3?`<details><summary>Бусад ${Math.min(rows.length,12)-3} хөтөлбөр</summary><ul>${rows.slice(3,12).map(r=>"<li>"+thLine(r)+"</li>").join("")}</ul>${rows.length>12?`<span class="muted" style="font-size:13.5px">+${rows.length-12} хөтөлбөр «Элсэлтийн босго оноо» хэсэгт</span>`:""}</details>`:""}</dd>`}
 const thBody=document.getElementById("thbody"),thMsg=document.getElementById("thmsg"),thDir=document.getElementById("thdir"),thQ=document.getElementById("thq");
 thDir.innerHTML='<option value="">Бүх чиглэл</option>'+CAREERS.map(c=>`<option value="${c.id}">${c.n}</option>`).join("");
 document.getElementById("thdirs").innerHTML=[{id:"all",n:"Бүх чиглэл"}].concat(CAREERS).map(c=>`<label class="ck"><input type="checkbox" value="${c.id}"> ${c.n}</label>`).join("");
+let thAll=false;
 function renderTH(){
   const d=thDir.value,q=thQ.value.trim().toLowerCase();
   const rows=(d?thFor(d):TH.slice().sort((a,b)=>String(a.uni).localeCompare(String(b.uni)))).filter(r=>!q||[r.uni,r.prog,r.subj].join(" ").toLowerCase().includes(q));
   document.getElementById("thcount").textContent=TH.length?rows.length+" / "+TH.length+" мөр":"";
-  thBody.innerHTML=rows.length?rows.map(r=>`<tr><td data-l="Сургууль">${esc(r.uni)}</td><td data-l="Өмч">${esc(r.own)}</td><td data-l="Хөтөлбөр">${esc(r.prog)}</td><td data-l="Чиглэл">${(r.dirs||[]).map(x=>esc(dirName(x))).join(", ")}</td><td data-l="Шалгалт">${esc(r.subj)}</td><td data-l="Босго" class="sc">${esc(r.score)}</td><td data-l="Он">${esc(r.year)}</td><td data-l="Эх сурвалж">${/^https:\/\//.test(r.src||"")?`<a href="${esc(r.src)}" target="_blank" rel="noopener">холбоос</a>`:esc(r.src)}</td><td data-l=""><button class="mini" data-ed="${esc(r.id)}">Засах</button><button class="mini" data-del="${esc(r.id)}">Устгах</button></td></tr>`).join("")
+  const lim=thAll||q?rows.length:15,shown=rows.slice(0,lim);
+  let mb=document.getElementById("thmore");if(!mb){mb=document.createElement("button");mb.id="thmore";mb.type="button";mb.className="btn thmore";thBody.closest(".scroll").after(mb);mb.addEventListener("click",()=>{thAll=!thAll;renderTH();if(!thAll)thBody.closest(".scroll").scrollIntoView({block:"nearest"})})}
+  mb.hidden=rows.length<=15||!!q;mb.textContent=thAll?"Хураах":"Бүх "+rows.length+" хөтөлбөрийг харах";
+  thBody.innerHTML=shown.length?shown.map(r=>`<tr><td data-l="Сургууль">${esc(r.uni)}</td><td data-l="Өмч">${esc(r.own)}</td><td data-l="Хөтөлбөр">${esc(r.prog)}</td><td data-l="Чиглэл">${(r.dirs||[]).map(x=>esc(dirName(x))).join(", ")}</td><td data-l="Шалгалт">${esc(r.subj)}</td><td data-l="Босго" class="sc">${esc(r.score)}</td><td data-l="Он">${esc(r.year)}</td><td data-l="Эх сурвалж">${/^https:\/\//.test(r.src||"")?`<a href="${esc(r.src)}" target="_blank" rel="noopener">холбоос</a>`:esc(r.src)}</td><td data-l=""><button class="mini" data-ed="${esc(r.id)}">Засах</button><button class="mini" data-del="${esc(r.id)}">Устгах</button></td></tr>`).join("")
     :`<tr><td colspan="9" class="muted">${TH.length?"Шүүлтэд тохирох мөр алга.":thDb?"Одоогоор мэдээлэл оруулаагүй байна.":"Мэдээллийг ачаалж байна..."}</td></tr>`;
 }
 thDir.addEventListener("change",renderTH);thQ.addEventListener("input",renderTH);
