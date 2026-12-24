@@ -32,7 +32,8 @@ p{margin:0}ul{margin:0;padding-left:1.1em}li{margin:2px 0}a{color:inherit}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .muted{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.sa #dashboard,.sa #thedit,.sa #kedit,.sa a[href="#dashboard"],.sa:not(.nf) .ratebox,.sa:not(.nf) .regmail{display:none!important}
+.sa #dashboard,.sa #thedit,.sa #kedit,.resume{border:2px solid var(--accent,#f6c400);background:#fffbe8}.resume h4{margin:0 0 6px}
+.sa a[href="#dashboard"],.sa:not(.nf) .ratebox,.sa:not(.nf) .regmail{display:none!important}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@ header.nav{position:sticky;top:0;z-index:9;background:var(--surface);border-bott
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top"><img id="brandlogo" src="logo.jpg" alt="Түнхэл ЕБС-ийн бэлгэ тэмдэг" width="42" height="42"><span><b>Мэргэжил сонголт</b><small>Түнхэл ЕБС</small></span></a>
   <nav aria-label="Үндсэн цэс">
-    <a href="#road">4 алхам</a><a href="#why">Үндэслэл</a><a href="#advisor">Зөвлөх</a><a href="#research">Судалгаа</a><a href="#thresholds">Босго оноо</a><a href="#sorilgo">ЭЕШ сорилго</a><a href="#dashboard">Самбар</a><a href="#ethics">Ёс зүй</a>
+    <a href="#road">4 алхам</a><a href="#why">Үндэслэл</a><a href="#advisor">Зөвлөх</a><a href="#research">Судалгаа</a><a href="#thresholds">Босго оноо</a><a href="#sorilgo">ЭЕШ сорилго</a><a href="#dashboard">Самбар</a><a href="#ethics">Ёс зүй</a><a href="#privacy">Нууцлал</a>
   </nav>
 </div></header>
 
@@ -481,9 +482,24 @@ footer img{grid-row:span 3;width:84px;height:84px;border-radius:50%}
     <div class="task"><b>Хэд хэдэн чиглэл санал болгоно</b><span>Нэг мэргэжил биш, тайлбартай 3–5 чиглэл.</span></div>
     <div class="task"><b>Хүсэл, чадвар хоёрыг тулгана</b><span>Эцэг эхийн хүлээлт хүүхдийн хүсэлтэй зөрж байгаа эсэхийг харуулна.</span></div>
     <div class="task"><b>Бодит нөхцөлийг тооцно</b><span>Эрэлтээс гадна суралцах зардал, байршил, боловсролын боломж.</span></div>
-    <div class="task"><b>Хувийн мэдээллийг хамгаална</b><span>Нэр, регистр асуухгүй. Зөвшөөрөлтэй, нэргүйгээр хадгална. Хувь хүний мэдээлэл хамгаалах тухай хуульд нийцүүлнэ.</span></div>
+    <div class="task"><b>Хувийн мэдээллийг хамгаална</b><span>Регистрийн дугаар асуухгүй. Нэр, имэйлийг зөвшөөрөлтэйгээр, зөвхөн багш хардаг байдлаар хадгална. Судалгааны нэгтгэлд нэргүйгээр ашиглана. <a href="#privacy" style="color:inherit;text-decoration:underline">Нууцлалын бодлого</a></span></div>
   </div>
 </div></section>
+<section id="privacy" class="wrap" style="padding-block:40px">
+  <h2>Нууцлалын бодлого</h2>
+  <p class="sub">Сүүлд шинэчилсэн: 2026 оны 12-р сар. Энэ сайтыг Түнхэл ЕБС-ийн «Өгөгдөл, хиймэл оюун ухааныг багшлахуй, суралцахуйд үр дүнтэй ашиглах нь» илтгэлийн баг ажиллуулдаг.</p>
+  <div class="pgrid">
+    <div><h4>Юу цуглуулдаг вэ</h4><p>Нэр, анги, сурагч болон эцэг эхийн имэйл, судалгааны хариулт (сонирхол, чадвар, хичээлийн дүн, эцэг эхийн үнэлгээ), гарсан тайлан, сайтад өгсөн үнэлгээ. Регистрийн дугаар, гэрийн хаяг, утасны дугаар асуудаггүй.</p></div>
+    <div><h4>Юунд ашигладаг вэ</h4><p>Сурагчид мэргэжлийн чиг баримжаа өгөх, анги удирдсан багш сурагчтай ярилцах, илтгэлийн судалгаанд нэгтгэл гаргах. Судалгааны нэгтгэлд нэр, имэйлийг хасаж, зөвхөн нэргүй тоон дүнг ашиглана.</p></div>
+    <div><h4>Хэн хардаг вэ</h4><p>Зөвхөн анги удирдсан багш болон илтгэлийн багийн гишүүд. Мэдээллийг гуравдагч этгээдэд худалдахгүй, дамжуулахгүй.</p></div>
+    <div><h4>Хаана хадгалагддаг вэ</h4><p>Илгээсэн мэдээлэл сайтын хостинг үйлчилгээ болох Netlify-ийн (АНУ) сервер дээр хадгалагдана. Бөглөж байх үеийн хариулт зөвхөн таны төхөөрөмжид түр хадгалагдаж, илгээсний дараа устна.</p></div>
+    <div><h4>AI зөвлөмж</h4><p>«AI зөвлөмж гаргах» дарахад нэр, имэйлийг илгээхгүй. Зөвхөн хариултын нэгтгэл (код, дүн, сонгосон чиглэл) хиймэл оюун ухааны үйлчилгээ рүү илгээгдэнэ. «Хүсэл мөрөөдөл» талбарт хувийн мэдээлэл бүү бичнэ үү.</p></div>
+    <div><h4>Хэдий хугацаанд хадгалах вэ</h4><p>2026–2027 хичээлийн жил дуусахад (2027 оны 6-р сар) хувийн мэдээллийг устгаж, зөвхөн нэргүй нэгтгэлийг үлдээнэ.</p></div>
+    <div><h4>Таны эрх</h4><p>Өөрийн мэдээллийг харах, засуулах, устгуулах хүсэлтээ <a href="mailto:dorjbat2dkxl@moes.edu.mn">dorjbat2dkxl@moes.edu.mn</a> хаягаар эсвэл анги удирдсан багшдаа хэлнэ үү. Оролцох нь сайн дурын бөгөөд хүссэн үедээ татгалзаж болно.</p></div>
+    <div><h4>Хууль</h4><p>Монгол Улсын «Хүний хувийн мэдээлэл хамгаалах тухай хууль»-ийн дагуу 18 нас хүрээгүй сурагч эцэг эх, асран хамгаалагчийн зөвшөөрөлтэйгээр оролцоно.</p></div>
+  </div>
+</section>
+<style>#privacy .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 24px;margin-top:18px}#privacy h4{margin:0 0 4px}#privacy p{margin:0;font-size:15px;line-height:1.55}</style>
 </main>
 
 <footer><div class="wrap">
@@ -550,7 +566,7 @@ const CAREERS=[
 const SIDE={solo:0,mix:.5,team:1,indoor:0,outdoor:1};
 const sk3=()=>({logic:3,hands:3,create:3,language:3,people:3,leadk:3,organize:3});
 const r0=()=>({overall:0,ease:0,accuracy:0,design:0,nps:-1,comment:""});
-const fresh=()=>({ip:0,step:1,consent:false,rate:r0(),rateSent:"",reg:{name:"",cls:"",email:"",pemail:""},grade:"",preConf:0,hours:"",sources:[],items:{},skills:sk3(),grades:{},team:"",place:"",dream:"",pSkills:sk3(),pRated:false,pWants:[],pMoney:"",pSupport:"",pLoc:"",parentDone:false,postConf:0,useful:0,t0:0,tItems:0,mins:0,ai:"",aiState:"",saved:"",msg:""});
+const fresh=()=>({ip:0,step:1,consent:false,pconsent:false,rate:r0(),rateSent:"",reg:{name:"",cls:"",email:"",pemail:""},grade:"",preConf:0,hours:"",sources:[],items:{},skills:sk3(),grades:{},team:"",place:"",dream:"",pSkills:sk3(),pRated:false,pWants:[],pMoney:"",pSupport:"",pLoc:"",parentDone:false,postConf:0,useful:0,t0:0,tItems:0,mins:0,ai:"",aiState:"",saved:"",msg:""});
 const hd=window.claude?.hot?.data?.st;let st=Object.assign(fresh(),hd&&hd.items&&hd.reg&&hd.rate?hd:{});
 window.claude?.hot?.snapshot?.(()=>({st}));
 const app=document.getElementById("app");
@@ -611,7 +627,7 @@ let qn=0;const Q=(t,hint,body,done)=>`<div class="q${done?" done":""}"><div clas
 const msg=()=>st.msg?`<p class="note warn">${esc(st.msg)}</p>`:"";
 
 const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||"").trim());
-const canStart=()=>st.consent&&st.reg.name.trim().length>=2&&(SA&&!NF||okMail(st.reg.email))&&(SA&&!NF||!st.reg.pemail.trim()||okMail(st.reg.pemail));
+const canStart=()=>st.consent&&st.pconsent&&st.reg.name.trim().length>=2&&(SA&&!NF||okMail(st.reg.email))&&(SA&&!NF||!st.reg.pemail.trim()||okMail(st.reg.pemail));
 function vConsent(){
   return `<h3>Эхлэхийн өмнө</h3><p class="sub">Судалгаа 3 хэсэгтэй, 15–20 минут үргэлжилнэ. Оролцох нь сайн дурын. Регистрийн дугаар асуухгүй. Судалгааны нэгтгэлд хариултыг нэргүйгээр ашиглана.</p>
   <ul class="sub" style="margin-top:10px"><li>Зөв, буруу хариулт гэж байхгүй. Бусдын хүсэл биш, өөрийнхөө бодлоор хариулна уу.</li><li>Хичээлийн дүнгээ сурагчийн дэвтэр, e-school-оос харж оруулбал тайлан илүү оновчтой болно.</li><li>Систем хариултын чанарыг автоматаар шалгаж, анхаарах зүйл байвал тайланд бичнэ.</li></ul>
@@ -622,8 +638,9 @@ function vConsent(){
     <div class="regmail"><label for="re">Сурагчийн имэйл</label><input id="re" class="tin" type="email" autocomplete="email" value="${esc(st.reg.email)}" placeholder="name@gmail.com"></div>
     <div class="regmail"><label for="rpe">Эцэг эхийн имэйл <small class="muted">(заавал биш)</small></label><input id="rpe" class="tin" type="email" value="${esc(st.reg.pemail)}" placeholder="parent@gmail.com"></div>
   </div>
-  <label class="consent"><input type="checkbox" id="consent"${st.consent?" checked":""}><span>Судалгааны зорилгыг ойлгосон, оролцохыг зөвшөөрч байна. Нэр, имэйл хаягийг зөвхөн тайлан илгээх зорилгоор хадгалж, зөвхөн хариуцсан багш нар харна. 18 нас хүрээгүй сурагч эцэг эх, асран хамгаалагчийн зөвшөөрөлтэйгээр бөглөнө.</span></label>
-  <p class="note warn" id="regmsg">${canStart()||!st.consent?"":(SA&&!NF?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}</p>
+  <label class="consent"><input type="checkbox" id="consent"${st.consent?" checked":""}><span>Судалгааны зорилгыг ойлгосон, оролцохыг зөвшөөрч байна. Миний нэр, анги, имэйл, хариултыг зөвхөн анги удирдсан багш болон судалгааны баг харна. <a href="#privacy">Нууцлалын бодлого</a></span></label>
+  <label class="consent"><input type="checkbox" id="pconsent"${st.pconsent?" checked":""}><span>Би 18 нас хүрсэн, эсвэл миний эцэг эх, асран хамгаалагч энэ судалгаанд оролцохыг зөвшөөрсөн.</span></label>
+  <p class="note warn" id="regmsg">${canStart()||!st.consent||!st.pconsent?"":(SA&&!NF?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}</p>
   <div class="nav2"><span></span><button class="btn primary" data-go="2"${canStart()?"":" disabled"}>Эхлэх</button></div>`;
 }
 const CH=[[0,8],[8,16],[16,24],[24,31]];
@@ -737,7 +754,18 @@ function vEval(){
   h+=`<div class="nav2"><button class="btn" data-go="5">Тайлан руу буцах</button><span><button class="btn" id="again">Шинэ сурагч</button><button class="btn primary" id="save"${st.postConf&&st.useful?"":" disabled"}>Хариултаа илгээх</button></span></div>`;
   return h;
 }
+/* автомат хадгалалт: хариулт энэ төхөөрөмжид хадгалагдана */
+const LSK="mergejil_progress_v1";let resumeData=null,lsTimer=0;
+function lsGet(){try{const v=JSON.parse(localStorage.getItem(LSK)||"null");return v&&v.st&&v.st.items?v:null}catch(e){return null}}
+function lsClear(){try{localStorage.removeItem(LSK)}catch(e){}}
+function lsSave(){clearTimeout(lsTimer);lsTimer=setTimeout(()=>{if(resumeData||st.step<2)return;try{localStorage.setItem(LSK,JSON.stringify({at:Date.now(),st:Object.assign({},st,{msg:"",saved:"",rateSent:""})}))}catch(e){}},300)}
+resumeData=hd?null:lsGet();if(resumeData&&resumeData.st.step<2)resumeData=null;
+function resumeBox(){const r=resumeData,d=new Date(r.at),nm=r.st.reg&&r.st.reg.name?esc(r.st.reg.name)+", ":"";
+  return `<div class="box resume" role="alert"><h4>${nm}өмнө эхэлсэн судалгаа байна</h4><p>${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}-д хадгалагдсан, ${r.st.step}-р алхам хүртэл бөглөсөн. Үргэлжлүүлэх үү?</p><div class="nav2" style="margin-top:10px"><button class="btn" id="rsnew">Шинээр эхлэх</button><button class="btn primary" id="rsgo">Үргэлжлүүлэх</button></div></div>`}
+app.addEventListener("input",lsSave);app.addEventListener("change",lsSave);
 function render(){
+  if(resumeData){app.innerHTML=resumeBox();return}
+  lsSave();
   app.innerHTML=stepper()+[vConsent,vInterest,vSkills,vParent,vResult,vEval][st.step-1]();
   if(focusKey){const el=app.querySelector(`[data-k="${focusKey}"]`);if(el)try{el.focus({preventScroll:true})}catch(e){}focusKey=null}
 }
@@ -890,10 +918,10 @@ async function save(){
   rec.id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   rec.reg={name:st.reg.name.trim(),cls:st.reg.cls.trim(),email:st.reg.email.trim(),pemail:st.reg.pemail.trim()};
   rec.mail={subject:"Мэргэжлийн чиг баримжааны тайлан — "+rec.reg.name,html:emailHTML(),text:reportText()};rec.sent=false;
-  if(NF){try{const P=profile(),T=compute();await nfPost("burtgel",{"Нэр":rec.reg.name,"Анги":rec.reg.cls||st.grade,"Имэйл":rec.reg.email,"Эцэг эхийн имэйл":rec.reg.pemail||"—","Холландын код":rec.code,"Тохирох чиглэл":T.slice(0,3).map((r,i)=>(i+1)+". "+r.c.n+" — "+r.total+"%").join("\n"),"Хариултын чанар":q.ok?"Сайн":"Анхаарах: "+q.flags.join("; "),"Эцэг эхийн хэсэг":st.parentDone?"Бөглөсөн":"Бөглөөгүй","Шийдвэртээ итгэлтэй (1-5)":st.postConf+"/5","Тайлан хэрэгтэй байсан (1-5)":st.useful+"/5","Зарцуулсан хугацаа":st.mins+" минут","AI зөвлөмж":st.ai||"Гаргаагүй","Бүтэн тайлан":rec.mail.text});st.saved="Хадгаллаа. Таны бүртгэл, тайлангийн хураангуй багшид илгээгдлээ. Тайлангаа «Хэвлэх тайлан» товчоор PDF болгож хадгална уу. Баярлалаа!"}catch(e){st.saved="Илгээж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу."}render();return}
+  if(NF){try{const P=profile(),T=compute();await nfPost("burtgel",{"Нэр":rec.reg.name,"Анги":rec.reg.cls||st.grade,"Имэйл":rec.reg.email,"Эцэг эхийн имэйл":rec.reg.pemail||"—","Холландын код":rec.code,"Тохирох чиглэл":T.slice(0,3).map((r,i)=>(i+1)+". "+r.c.n+" — "+r.total+"%").join("\n"),"Хариултын чанар":q.ok?"Сайн":"Анхаарах: "+q.flags.join("; "),"Эцэг эхийн хэсэг":st.parentDone?"Бөглөсөн":"Бөглөөгүй","Шийдвэртээ итгэлтэй (1-5)":st.postConf+"/5","Тайлан хэрэгтэй байсан (1-5)":st.useful+"/5","Зарцуулсан хугацаа":st.mins+" минут","AI зөвлөмж":st.ai||"Гаргаагүй","Бүтэн тайлан":rec.mail.text});lsClear();st.saved="Хадгаллаа. Таны бүртгэл, тайлангийн хураангуй багшид илгээгдлээ. Тайлангаа «Хэвлэх тайлан» товчоор PDF болгож хадгална уу. Баярлалаа!"}catch(e){st.saved="Илгээж чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу."}render();return}
   if(SA){st.saved="Энэ хувилбарт хариулт хадгалагдахгүй. Тайлангаа «Хэвлэх тайлан» товчоор PDF болгож хадгална уу.";render();return}
   if(!db||!uid){st.saved="Энэ төхөөрөмжөөс хадгалах боломжгүй байна (Claude-д нэвтэрсэн, хуудсанд оролцох эрхтэй байх шаардлагатай). Тайлангаа хуулж багшдаа өгнө үү.";render();return}
-  try{const ref=db.doc("responses/"+uid);const s=await ref.get();const prev=s.exists?(s.data().attempts||[]):[];await ref.set({attempts:prev.concat([rec]).slice(-40)});st.saved="Хадгаллаа. Тайланг багш баталгаажуулсны дараа "+rec.reg.email+(rec.reg.pemail?", "+rec.reg.pemail:"")+" хаяг руу илгээнэ. Баярлалаа!";loadDash()}
+  try{const ref=db.doc("responses/"+uid);const s=await ref.get();const prev=s.exists?(s.data().attempts||[]):[];await ref.set({attempts:prev.concat([rec]).slice(-40)});lsClear();st.saved="Хадгаллаа. Тайланг багш баталгаажуулсны дараа "+rec.reg.email+(rec.reg.pemail?", "+rec.reg.pemail:"")+" хаяг руу илгээнэ. Баярлалаа!";loadDash()}
   catch(e){st.saved="Хадгалж чадсангүй. Хуудсанд оролцох эрх (Contributor) байх шаардлагатай."}
   render();
 }
@@ -904,7 +932,9 @@ app.addEventListener("click",e=>{
   if(t.dataset.go){go(+t.dataset.go);return}
   if(t.dataset.print){openPrint();return}
   if(t.dataset.skip){st.parentDone=false;st.pRated=false;st.pSkills=sk3();st.pWants=[];st.pMoney="";st.pSupport="";st.pLoc="";go(5);return}
-  if(t.id==="again"){st=fresh();render();app.scrollIntoView({block:"start"});return}
+  if(t.id==="rsgo"){const r=resumeData.st;resumeData=null;st=Object.assign(fresh(),r);if(st.t0)st.t0=Date.now()-Math.min(Date.now()-st.t0,45*60000);render();app.scrollIntoView({block:"start"});return}
+  if(t.id==="rsnew"){resumeData=null;lsClear();st=fresh();render();return}
+  if(t.id==="again"){lsClear();st=fresh();render();app.scrollIntoView({block:"start"});return}
   if(t.id==="aibtn"){runAI();return}
   if(t.id==="save"){save();return}
   if(t.id==="ratesend"){t.disabled=true;saveRating();return}
@@ -924,9 +954,10 @@ app.addEventListener("input",e=>{const el=e.target,d=el.dataset||{};
   if(el.id==="dream")st.dream=el.value;
   if(el.id==="rcm")st.rate.comment=el.value;
   const rk={rn:"name",rc:"cls",re:"email",rpe:"pemail"}[el.id];if(rk){st.reg[rk]=el.value;regUI()}});
-function regUI(){const b=app.querySelector("[data-go='2']");if(b)b.disabled=!canStart();const m=document.getElementById("regmsg");if(m)m.textContent=canStart()||!st.consent?"":(SA&&!NF?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}
+function regUI(){const b=app.querySelector("[data-go='2']");if(b)b.disabled=!canStart();const m=document.getElementById("regmsg");if(m)m.textContent=canStart()||!st.consent||!st.pconsent?"":(SA&&!NF?"Нэрээ оруулна уу.":"Нэр болон зөв имэйл хаяг оруулна уу.")}
 app.addEventListener("change",e=>{const el=e.target;
   if(el.id==="consent"){st.consent=el.checked;regUI()}
+  if(el.id==="pconsent"){st.pconsent=el.checked;regUI()}
   if(el.dataset&&el.dataset.gr){st.grades[el.dataset.gr]=el.value;const y=window.scrollY;render();const n=document.getElementById(el.id);if(n)n.focus({preventScroll:true});window.scrollTo(0,y)}
   if(el.dataset&&el.dataset.ps)st.pRated=true});
 
