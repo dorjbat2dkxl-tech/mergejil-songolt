@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Судалгааны шинжилгээ — Мэргэжил сонголт</title>
+<style>
+:root{--bg:#f4f6f0;--surface:#fff;--ink:#122016;--muted:#566357;--line:#dbe3d6;--accent:#17853a;--soft:#e3f3e6;--band:#0b3a1e;--sun:#f6c400;--warn:#8a5a00;--warn-soft:#fff4d6;--bad:#a3302a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+header{background:var(--band);color:#fff;border-bottom:5px solid var(--sun)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:16px}
+header img{width:48px;height:48px;border-radius:50%;background:#fff}
+header h1{margin:0;font-size:21px;line-height:1.2}
+header p{margin:2px 0 0;font-size:13px;color:#cfe5d3}
+header a{color:#fff;margin-left:auto;font-size:14px}
+main{padding-block:24px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+h2{margin:0 0 6px;font-size:19px;color:var(--band)}
+h3{margin:18px 0 8px;font-size:16px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.drop{display:block;border:2px dashed #9cc7a6;border-radius:12px;padding:26px;text-align:center;background:#f8fcf8;cursor:pointer}
+.drop.on{background:var(--soft);border-color:var(--accent)}
+.btn{font:600 14.5px inherit;font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:#f7faf6}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+.t5{background:#d7f0de;color:#0e6b31}.t4{background:#e3f3e6;color:#17853a}.t3{background:#eef6d9;color:#5a6b00}.t2{background:var(--warn-soft);color:var(--warn)}.t1{background:#fbe1df;color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 4px}
+.kpi{background:#f7faf6;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;color:var(--band);line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.note{font-size:13.5px;color:var(--muted)}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.report{white-space:pre-wrap;background:#f7faf6;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14.5px}
+svg text{font-family:inherit}
+.hidden{display:none}
+@media print{header a,.noprint{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="logo.jpg" alt="">
+  <div><h1>Судалгааны шинжилгээ</h1><p>«Мэргэжил сонголт» — илтгэлийн багт зориулсан хэрэгсэл</p></div>
+  <a href="./">← Сайт руу буцах</a>
+</div></header>
+<main class="wrap">
+
+<section class="card noprint">
+  <h2>1. Өгөгдлөө оруулах</h2>
+  <p class="sub">Netlify → Forms → <b>burtgel</b> → <b>Download as CSV</b>, эсвэл Claude хувилбарын самбараас хуулсан CSV-г энд оруулна. Файл таны компьютерээс гарахгүй, шинжилгээ зөвхөн энэ хөтөч дээр хийгдэнэ.</p>
+  <label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv" hidden>
+    <b>CSV файлаа энд чирж оруулах</b><br><span class="note">эсвэл энд дарж сонгоно уу</span></label>
+  <div class="row">
+    <button class="btn" id="paste">CSV текст буулгах</button>
+    <button class="btn" id="demo">Жишээ өгөгдлөөр туршиж үзэх</button>
+    <label class="note"><input type="checkbox" id="excl" checked> Анхаарлын асуултад буруу хариулсныг хасах</label>
+  </div>
+  <textarea id="pastebox" class="hidden" rows="6" style="width:100%;margin-top:10px;font:13px monospace" placeholder="CSV текстээ энд буулгаад «Шинжлэх» дарна уу"></textarea>
+  <div class="row hidden" id="pastego"><button class="btn primary" id="run">Шинжлэх</button></div>
+  <p id="msg" class="note"></p>
+</section>
+
+<div id="out" class="hidden">
+<section class="card">
+  <h2>2. Түүврийн тойм</h2>
+  <div class="kpis" id="kpis"></div>
+  <div id="sampwarn"></div>
+  <div id="bygrade"></div>
+</section>
+
+<section class="card">
+  <h2>3. Тестийн найдвартай байдал (Кронбахын альфа)</h2>
+  <p class="sub">RIASEC-ийн хэв шинж бүр 5 асуулттай. Альфа нь нэг хэв шинжийн асуултууд хоорондоо хэр нийцтэй байгааг (дотоод нийцэл) харуулна. 0.70-аас дээш бол судалгаанд хангалттай гэж үздэг.</p>
+  <div id="alpha"></div>
+  <h3>Асуулт бүрийн шинжилгээ</h3>
+  <p class="sub">«Засварласан асуулт–нийлбэр хамаарал» 0.30-аас бага, эсвэл «Хасвал альфа» нь одоогийнхоос өндөр байвал тухайн асуултыг дахин томьёолохыг бодолцоно.</p>
+  <div id="items"></div>
+</section>
+
+<section class="card">
+  <h2>4. Шийдвэртээ итгэх байдал: өмнө ба дараа</h2>
+  <p class="sub">«Мэргэжлээ сонгоход хэр итгэлтэй байна вэ?» (1–5) асуултыг тест эхлэхэд ба дуусахад асуудаг. Энэ нь илтгэлийн таамаглалыг («шийдвэр гаргалтын чанар сайжирна») шалгах гол үзүүлэлт.</p>
+  <div class="kpis" id="ppk"></div>
+  <div id="ppchart"></div>
+  <div id="pptable"></div>
+</section>
+
+<section class="card">
+  <h2>5. Илтгэлд оруулах дүгнэлт</h2>
+  <p class="sub">Доорх текстийг илтгэлийн «Үр дүн» бүлэгт ашиглаж болно. Тоог шалгаж, шаардлагатай бол засаарай.</p>
+  <div class="report" id="report"></div>
+  <div class="row noprint"><button class="btn primary" id="copy">Текст хуулах</button><button class="btn" onclick="print()">Хэвлэх / PDF</button><span id="copymsg" class="note"></span></div>
+</section>
+</div>
+</main>
+
+<script src="data/survey.js"></script>
+<script>
+(function(){
+"use strict";
+const HEX="RIASEC",NAMES={R:"Практик",I:"Судлаач",A:"Бүтээлч",S:"Нийгмийн",E:"Удирдагч",C:"Зохион байгуулагч"};
+const ITEM_IDS=[];for(let k=0;k<5;k++)for(const c of HEX)ITEM_IDS.push(c+k);
+let RAW=null;try{RAW=(window.MSD||{}).RAW||null}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=(x,d=2)=>x==null||!isFinite(x)?"—":x.toFixed(d).replace(".",",");
+const pTxt=p=>p==null||!isFinite(p)?"p = —":p<0.001?"p < 0,001":"p = "+f2(p,3);
+const pfmt=p=>p==null||!isFinite(p)?"—":p<0.001?"< 0,001":f2(p,3);
+
+/* ---------- CSV ---------- */
+function parseCSV(t){t=t.replace(/^\uFEFF/,"");const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x!==""))rows.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(x=>x!==""))rows.push(row);
+  if(!rows.length)return [];const h=rows[0].map(x=>x.trim());
+  return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]==null?"":r[i]])))}
+
+const num=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:null};
+/* Нэг мөрийг нэгдсэн хэлбэрт: {items:{R0:..}, chk, pre, post, grade, hours, mins} */
+function normalize(r){
+  const keys=Object.keys(r);
+  const jk=keys.find(k=>/судалгааны өгөгдөл/i.test(k));
+  if(jk&&r[jk]){try{const j=JSON.parse(r[jk]);return {items:j.items||{},chk:j.items?num(j.items.chk):null,pre:num(j.pre),post:num(j.post),grade:j.grade||"",hours:num(j.hours),mins:num(j.mins)}}catch(e){}}
+  if(keys.some(k=>/^item_[RIASEC]\d$/.test(k))){const it={};ITEM_IDS.forEach(id=>{const v=num(r["item_"+id]);if(v!=null)it[id]=v});
+    return {items:it,chk:num(r.item_chk),pre:num(r.preConf),post:num(r.postConf),grade:r.grade||"",hours:num(r.hours),mins:num(r.mins)}}
+  return null}
+
+/* ---------- статистик ---------- */
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const variance=a=>{if(a.length<2)return NaN;const m=mean(a);return a.reduce((s,x)=>s+(x-m)*(x-m),0)/(a.length-1)};
+const sd=a=>Math.sqrt(variance(a));
+function corr(x,y){const mx=mean(x),my=mean(y);let a=0,b=0,c=0;for(let i=0;i<x.length;i++){const dx=x[i]-mx,dy=y[i]-my;a+=dx*dy;b+=dx*dx;c+=dy*dy}return b&&c?a/Math.sqrt(b*c):NaN}
+function alpha(M){/* M: n x k */const k=M[0].length;if(M.length<3||k<2)return NaN;
+  let sv=0;for(let j=0;j<k;j++)sv+=variance(M.map(r=>r[j]));const tv=variance(M.map(r=>r.reduce((s,x)=>s+x,0)));
+  return tv>0?(k/(k-1))*(1-sv/tv):NaN}
+// t тархалтын p утга (хоёр талт), регуляржсан бүрэн бус бета функцээр
+function lgamma(x){const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(const c of g)s+=c/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;
+  for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const tP=(t,df)=>ibeta(df/(df+t*t),df/2,0.5);
+const normP=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return 2*p};
+function wilcoxon(d){d=d.filter(x=>x!==0);const n=d.length;if(n<5)return null;
+  const a=d.map(x=>({x,ab:Math.abs(x)})).sort((p,q)=>p.ab-q.ab);let i=0;const rk=new Array(n);let tie=0;
+  while(i<n){let j=i;while(j+1<n&&a[j+1].ab===a[i].ab)j++;const r=(i+j)/2+1;for(let k=i;k<=j;k++)rk[k]=r;const t=j-i+1;tie+=t*t*t-t;i=j+1}
+  let wp=0;for(let k=0;k<n;k++)if(a[k].x>0)wp+=rk[k];const mu=n*(n+1)/4,sg=Math.sqrt(n*(n+1)*(2*n+1)/24-tie/48);const z=sg?(wp-mu)/sg:0;return {n,W:wp,z,p:normP(z)}}
+const level=a=>!isFinite(a)?["—","t1"]:a>=0.9?["Маш сайн","t5"]:a>=0.8?["Сайн","t4"]:a>=0.7?["Хангалттай","t3"]:a>=0.6?["Эргэлзээтэй","t2"]:["Сул","t1"];
+
+/* ---------- шинжилгээ ---------- */
+function analyze(rows){
+  let data=rows.map(normalize).filter(Boolean);
+  const total=data.length;
+  if(!total){$("msg").textContent="Шинжлэх боломжтой мөр олдсонгүй. «burtgel» маягтын CSV (2026.12.24-өөс хойших илгээлт) эсвэл самбарын CSV оруулна уу.";$("out").classList.add("hidden");return}
+  const excl=$("excl").checked;let dropped=0;
+  if(excl){const k=data.filter(d=>d.chk==null||d.chk===2);dropped=data.length-k.length;data=k}
+  const full=data.filter(d=>ITEM_IDS.every(id=>d.items[id]>=1&&d.items[id]<=5));
+  $("msg").textContent=`${total} мөр уншлаа.`;$("out").classList.remove("hidden");
+
+  /* тойм */
+  const hrs=data.map(d=>d.hours).filter(x=>x!=null),mins=data.map(d=>d.mins).filter(x=>x!=null&&x>0);
+  $("kpis").innerHTML=[[total,"Нийт илгээлт"],[dropped,"Анхаарлын асуултаар хасагдсан"],[full.length,"Альфад орсон (бүх асуулт бөглөсөн)"],[mins.length?f2(mean(mins),1)+" мин":"—","Сайтад зарцуулсан дундаж хугацаа"],[hrs.length?f2(mean(hrs),1)+" цаг":"—","Өмнө нь мэдээлэл хайсан (сурагчийн хэлснээр)"]]
+    .map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("sampwarn").innerHTML=full.length<30?`<div class="warn">Түүвэр ${full.length} байна. Кронбахын альфа болон статистикийн шалгуурыг найдвартай тооцоход дор хаяж 30, боломжтой бол 50-аас дээш сурагч хэрэгтэй. Одоогийн дүн урьдчилсан.</div>`:"";
+  const gr={};data.forEach(d=>{const g=String(d.grade||"—");gr[g]=(gr[g]||0)+1});
+  $("bygrade").innerHTML=`<h3>Ангиар</h3><table><tr><th>Анги</th><th class="n">Сурагч</th></tr>${Object.keys(gr).sort().map(g=>`<tr><td>${esc(g)}</td><td class="n">${gr[g]}</td></tr>`).join("")}</table>`;
+
+  /* альфа */
+  const res={};
+  let ah=`<table><tr><th>Хэв шинж</th><th class="n">Асуулт</th><th class="n">n</th><th class="n">Альфа</th><th>Үнэлгээ</th><th class="n">Дундаж (1–5)</th></tr>`,ih="";
+  for(const c of HEX){const ids=[0,1,2,3,4].map(k=>c+k),M=full.map(d=>ids.map(id=>d.items[id]));
+    const a=M.length>=3?alpha(M):NaN,lv=level(a),tot=M.map(r=>r.reduce((s,x)=>s+x,0));res[c]={a,n:M.length,m:M.length?mean(tot)/5:NaN};
+    ah+=`<tr><td><b>${NAMES[c]}</b> (${c})</td><td class="n">5</td><td class="n">${M.length}</td><td class="n"><b>${f2(a)}</b></td><td><span class="tag ${lv[1]}">${lv[0]}</span></td><td class="n">${f2(res[c].m)}</td></tr>`;
+    ids.forEach((id,j)=>{const it=M.map(r=>r[j]),rest=M.map(r=>r.reduce((s,x,i)=>i===j?s:s+x,0));const rit=M.length>=3?corr(it,rest):NaN;
+      const aw=M.length>=3?alpha(M.map(r=>r.filter((_,i)=>i!==j))):NaN;const flag=(isFinite(rit)&&rit<0.3)||(isFinite(aw)&&isFinite(a)&&aw>a+0.01);
+      const txt=RAW&&RAW[c]?RAW[c][j]:id;
+      ih+=`<tr${flag?' style="background:#fff8e6"':""}><td>${c}</td><td>${esc(txt)}</td><td class="n">${f2(it.length?mean(it):NaN)}</td><td class="n">${f2(it.length>1?sd(it):NaN)}</td><td class="n">${f2(rit)}</td><td class="n">${f2(aw)}</td></tr>`})}
+  ah+=`</table><p class="note">Альфа: ≥0,90 маш сайн · ≥0,80 сайн · ≥0,70 хангалттай · ≥0,60 эргэлзээтэй · &lt;0,60 сул. Дундаж нь тухайн хэв шинжийн 5 асуултын дундаж оноо.</p>`;
+  $("alpha").innerHTML=ah;
+  $("items").innerHTML=`<table><tr><th>Код</th><th>Асуулт</th><th class="n">Дундаж</th><th class="n">SD</th><th class="n">Асуулт–нийлбэр r</th><th class="n">Хасвал альфа</th></tr>${ih}</table><p class="note">Шараар тодорсон мөрүүд анхаарах асуултууд.</p>`;
+
+  /* өмнө / дараа */
+  const pairs=data.filter(d=>d.pre>=1&&d.pre<=5&&d.post>=1&&d.post<=5);
+  let pp=null;
+  if(pairs.length>=2){const pre=pairs.map(d=>d.pre),post=pairs.map(d=>d.post),diff=pairs.map(d=>d.post-d.pre);
+    const md=mean(diff),sdd=sd(diff),t=sdd>0?md/(sdd/Math.sqrt(diff.length)):NaN,df=diff.length-1,p=isFinite(t)?tP(Math.abs(t),df):NaN,dz=sdd>0?md/sdd:NaN,w=wilcoxon(diff);
+    const up=diff.filter(x=>x>0).length,eq=diff.filter(x=>x===0).length,dn=diff.filter(x=>x<0).length;
+    pp={n:pairs.length,mPre:mean(pre),mPost:mean(post),sPre:sd(pre),sPost:sd(post),md,sdd,t,df,p,dz,w,up,eq,dn};
+    $("ppk").innerHTML=[[f2(pp.mPre),"Өмнө (дундаж)"],[f2(pp.mPost),"Дараа (дундаж)"],[(md>=0?"+":"")+f2(md),"Өөрчлөлт"],[Math.round(100*up/pp.n)+"%","Итгэл нь өссөн сурагч"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+    const cnt=a=>[1,2,3,4,5].map(v=>a.filter(x=>x===v).length),cp=cnt(pre),cq=cnt(post),mx=Math.max(1,...cp,...cq);
+    const W=640,H=230,bw=34,gx=W/5;let sv=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="max-width:560px;display:block" role="img" aria-label="Өмнө ба дараах итгэлийн тархалт">`;
+    for(let v=0;v<5;v++){const x0=v*gx+gx/2;const h1=H*cp[v]/mx,h2=H*cq[v]/mx;
+      sv+=`<rect x="${x0-bw-2}" y="${H-h1}" width="${bw}" height="${h1}" rx="4" fill="#b9d9c1"/><rect x="${x0+2}" y="${H-h2}" width="${bw}" height="${h2}" rx="4" fill="#17853a"/>`;
+      sv+=`<text x="${x0-bw/2-2}" y="${H-h1-5}" font-size="12" text-anchor="middle" fill="#566357">${cp[v]||""}</text><text x="${x0+bw/2+2}" y="${H-h2-5}" font-size="12" text-anchor="middle" fill="#0b3a1e">${cq[v]||""}</text>`;
+      sv+=`<text x="${x0}" y="${H+20}" font-size="13" text-anchor="middle" fill="#122016">${v+1}</text>`}
+    sv+=`<line x1="0" y1="${H}" x2="${W}" y2="${H}" stroke="#dbe3d6"/><text x="${W/2}" y="${H+38}" font-size="12" text-anchor="middle" fill="#566357">1 — огт шийдээгүй … 5 — бүрэн итгэлтэй</text></svg>
+      <p class="note"><span style="display:inline-block;width:12px;height:12px;background:#b9d9c1;border-radius:3px"></span> Тест эхлэхэд &nbsp; <span style="display:inline-block;width:12px;height:12px;background:#17853a;border-radius:3px"></span> Тест дууссаны дараа</p>`;
+    $("ppchart").innerHTML=sv;
+    $("pptable").innerHTML=`<table><tr><th>Үзүүлэлт</th><th class="n">Утга</th></tr>
+      <tr><td>Хос (өмнө ба дараа хоёуланг хариулсан)</td><td class="n">${pp.n}</td></tr>
+      <tr><td>Өмнө: дундаж ± SD</td><td class="n">${f2(pp.mPre)} ± ${f2(pp.sPre)}</td></tr>
+      <tr><td>Дараа: дундаж ± SD</td><td class="n">${f2(pp.mPost)} ± ${f2(pp.sPost)}</td></tr>
+      <tr><td>Өссөн / өөрчлөгдөөгүй / буурсан</td><td class="n">${up} / ${eq} / ${dn}</td></tr>
+      <tr><td>Хосолсон t-шалгуур</td><td class="n">t(${df}) = ${f2(t)}, ${pTxt(p)}</td></tr>
+      <tr><td>Нөлөөний хэмжээ (Cohen's d<sub>z</sub>)</td><td class="n">${f2(dz)}</td></tr>
+      <tr><td>Уилкоксоны тэмдэгт эрэмбийн шалгуур</td><td class="n">${w?`z = ${f2(w.z)}, ${pTxt(w.p)} (n = ${w.n})`:"хангалтгүй (тэгээс ялгаатай 5-аас бага хос)"}</td></tr></table>
+      <p class="note">p &lt; 0,05 бол өөрчлөлт статистикийн хувьд ач холбогдолтой. d<sub>z</sub>: 0,2 бага · 0,5 дунд · 0,8 их нөлөө. Хариулт 1–5 гэсэн эрэмбийн хэмжүүр тул Уилкоксоны шалгуурыг давхар мэдээлэхийг зөвлөж байна.</p>`;
+  }else{$("ppk").innerHTML="";$("ppchart").innerHTML="";$("pptable").innerHTML=`<p class="note">Өмнө ба дараах хариулттай хос хангалтгүй байна.</p>`}
+
+  /* илтгэлийн текст */
+  const good=HEX.split("").filter(c=>res[c].a>=0.7),weak=HEX.split("").filter(c=>isFinite(res[c].a)&&res[c].a<0.6);
+  const rng=HEX.split("").map(c=>res[c].a).filter(isFinite);
+  let R=`Судалгаанд нийт ${total} сурагч оролцсоноос ${dropped?`анхаарлын асуултад буруу хариулсан ${dropped} сурагчийг хасч, `:""}${full.length} сурагчийн бүрэн хариултад шинжилгээ хийв.`;
+  if(rng.length)R+=`\n\nХолландын RIASEC асуулгын 6 хэв шинж (тус бүр 5 асуулт) дотоод нийцлийн хувьд Кронбахын альфа ${f2(Math.min(...rng))}–${f2(Math.max(...rng))} хооронд гарав (${HEX.split("").map(c=>NAMES[c]+" "+f2(res[c].a)).join(", ")}). ${good.length?`${good.map(c=>NAMES[c]).join(", ")} хэв шинжүүд 0,70-аас дээш буюу хангалттай найдвартай`:"Аль ч хэв шинж 0,70-д хүрээгүй"}${weak.length?`, харин ${weak.map(c=>NAMES[c]).join(", ")} хэв шинжийн асуултуудыг цаашид сайжруулах шаардлагатай байна`:""}.`;
+  if(pp)R+=`\n\nСурагчдын мэргэжлээ сонгоход итгэх байдал (1–5 оноо) тест өгөхийн өмнө дунджаар ${f2(pp.mPre)} (SD ${f2(pp.sPre)}) байсан бол тайлангаа уншсаны дараа ${f2(pp.mPost)} (SD ${f2(pp.sPost)}) болж, ${pp.md>=0?f2(pp.md)+" оноогоор өссөн":f2(-pp.md)+" оноогоор буурсан"} байна. ${pp.n} сурагчийн ${Math.round(100*pp.up/pp.n)}%-ийн итгэл нэмэгдэв. Хосолсон t-шалгуураар энэ өөрчлөлт ${pp.p<0.05?"статистикийн хувьд ач холбогдолтой":"статистикийн хувьд ач холбогдолгүй"} (t(${pp.df}) = ${f2(pp.t)}, ${pTxt(pp.p)}, Cohen d = ${f2(pp.dz)})${pp.w?`, Уилкоксоны шалгуур ч ${pp.w.p<0.05?"мөн адил дүн":"ялгаагүй дүн"} үзүүлэв (z = ${f2(pp.w.z)}, ${pTxt(pp.w.p)})`:""}. ${pp.p<0.05&&pp.md>0?"Энэ нь системийг ашигласнаар сурагчдын шийдвэр гаргалтын итгэл сайжирна гэсэн таамаглалыг дэмжиж байна.":"Таамаглалыг батлахад нэмэлт өгөгдөл шаардлагатай."}`;
+  if(mins.length)R+=`\n\nСурагчид системийг дунджаар ${f2(mean(mins),1)} минутад бөглөж, тайлангаа авсан${hrs.length?` бол өмнө нь мэргэжлийн мэдээлэл хайхад өөрсдийн хэлснээр дунджаар ${f2(mean(hrs),1)} цаг зарцуулсан байв`:""}.`;
+  if(full.length<30)R+=`\n\nАнхааруулга: түүврийн хэмжээ (${full.length}) бага тул дээрх дүн урьдчилсан шинжтэй.`;
+  $("report").textContent=R;
+}
+
+/* ---------- жишээ өгөгдөл ---------- */
+function demo(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const rows=[];
+  for(let n=0;n<48;n++){const lat={};for(const c of HEX)lat[c]=1+rnd()*4;const it={};
+    ITEM_IDS.forEach(id=>{const v=Math.round(lat[id[0]]+(rnd()-0.5)*1.6);it[id]=Math.max(1,Math.min(5,v))});it.chk=rnd()<0.06?4:2;
+    const pre=1+Math.floor(rnd()*4),post=Math.max(1,Math.min(5,pre+(rnd()<0.62?1:rnd()<0.8?0:-1)+(rnd()<0.2?1:0)));
+    rows.push({"Судалгааны өгөгдөл":JSON.stringify({items:it,pre,post,grade:["10","11","12"][n%3],hours:+(rnd()*6).toFixed(1),mins:12+Math.floor(rnd()*12)})})}
+  analyze(rows);$("msg").textContent="Жишээ (зохиомол) өгөгдөл: 48 сурагч. Өөрийн CSV-г оруулбал бодит дүн гарна."}
+
+/* ---------- UI ---------- */
+function readFile(f){const r=new FileReader();r.onload=()=>{try{analyze(parseCSV(String(r.result)))}catch(e){$("msg").textContent="Файлыг уншиж чадсангүй: "+e.message}};r.readAsText(f,"utf-8")}
+$("file").addEventListener("change",e=>{if(e.target.files[0])readFile(e.target.files[0])});
+const dp=$("drop");["dragenter","dragover"].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault();dp.classList.add("on")}));
+["dragleave","drop"].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault();dp.classList.remove("on")}));
+dp.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
+$("paste").onclick=()=>{$("pastebox").classList.toggle("hidden");$("pastego").classList.toggle("hidden")};
+$("run").onclick=()=>analyze(parseCSV($("pastebox").value));
+$("demo").onclick=demo;
+$("excl").onchange=()=>{if(window.__last)analyze(window.__last)};
+const _an=analyze;analyze=function(rows){window.__last=rows;return _an(rows)};
+$("copy").onclick=()=>{try{navigator.clipboard.writeText($("report").textContent).then(()=>$("copymsg").textContent="Хууллаа.",()=>$("copymsg").textContent="Хуулж чадсангүй.")}catch(e){$("copymsg").textContent="Хуулж чадсангүй."}};
+window.__MS_STATS={alpha,tP,wilcoxon,parseCSV,normalize};
+})();
+</script>
+</body>
+</html>

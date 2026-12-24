@@ -1,7 +1,10 @@
 [build]
   publish = "."
-  command = ""
+  command = "npm test"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "24"
