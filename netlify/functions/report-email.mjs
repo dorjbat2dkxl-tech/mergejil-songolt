@@ -35,17 +35,17 @@ function render(d, origin) {
     (pct < 100 ? `<td style="background:${L};height:${h}px;line-height:${h}px;font-size:0">&nbsp;</td>` : "") +
     `</tr></table>`;
   const tile = (label, big, small) =>
-    `<td width="33%" valign="top" style="padding:6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f9f4;border:1px solid ${B};border-radius:10px"><tr><td style="padding:12px 12px 10px">
-      <div style="font-size:12px;color:${M};text-transform:uppercase;letter-spacing:.3px">${label}</div>
-      <div style="font-size:20px;font-weight:bold;color:${D};margin-top:4px;line-height:1.2">${big}</div>
-      <div style="font-size:12.5px;color:${M};margin-top:3px;line-height:1.35">${small}</div></td></tr></table></td>`;
+    `<td width="33%" valign="top" style="padding:4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f9f4;border:1px solid ${B};border-radius:10px"><tr><td style="padding:10px 9px 9px">
+      <div style="font-size:11px;color:${M};text-transform:uppercase;letter-spacing:.3px">${label}</div>
+      <div style="font-size:17px;font-weight:bold;color:${D};margin-top:4px;line-height:1.2">${big}</div>
+      <div style="font-size:12px;color:${M};margin-top:3px;line-height:1.35">${small}</div></td></tr></table></td>`;
   const row = (k, v) => v ? `<tr><td valign="top" style="padding:3px 10px 3px 0;font-size:13px;color:${M};width:118px">${k}</td><td valign="top" style="padding:3px 0;font-size:13.5px;color:#122016">${v}</td></tr>` : "";
   const h2 = (t) => `<h2 style="margin:26px 0 10px;font-size:17px;color:${D};border-bottom:2px solid ${G};padding-bottom:6px">${t}</h2>`;
 
   let h = `<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мэргэжлийн чиг баримжааны тайлан</title></head>
 <body style="margin:0;padding:0;background:#eef3ee">
 <div style="display:none;max-height:0;overflow:hidden">${name}, таны Холландын код ${code}${top ? " · Тэргүүн чиглэл: " + top.n + " " + top.pct + "%" : ""}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3ee"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3ee"><tr><td align="center" style="padding:16px 6px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#122016;line-height:1.5">
 <tr><td style="background:${D};padding:20px 24px;border-bottom:6px solid ${Y}">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
@@ -58,7 +58,7 @@ function render(d, origin) {
   <p style="margin:0 0 6px;font-size:16px">Сайн байна уу, <b>${name}</b>${cls ? " (" + cls + ")" : ""}!</p>
   <p style="margin:0;font-size:14px;color:${M}">Таны ${date}-ны өдөр бөглөсөн «Мэргэжил сонголт» судалгааны дүнг хүргэж байна. Тайланг эцэг эхтэйгээ хамт уншиж ярилцаарай.</p>
 </td></tr>
-<tr><td style="padding:8px 18px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<tr><td style="padding:8px 14px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
   ${tile("Холландын код", code || "—", code.split("").map((c) => CODES[c]).join(" · "))}
   ${tile("Тэргүүн чиглэл", top ? top.pct + "%" : "—", top ? top.n : "")}
   ${tile("Хариултын чанар", qOk ? "Сайн" : "Анхаарах", qOk ? "Хариулт тогтвортой, найдвартай" : "Доорх тайлбарыг уншина уу")}
